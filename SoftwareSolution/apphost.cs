@@ -32,6 +32,7 @@ var frontend = builder.AddViteApp("frontend", "frontend", "start");
 var bff = builder.AddDotnetProject("bff", "Bff.Yarp/Bff.Yarp.csproj")
     .WithReference(vendors)
     .WithReference(frontend)
+    .WithEnvironment("Authentication__Schemes__OpenIdConnect__Authority", identity.GetEndpoint("http"))
     .WithHttpsEndpoint()
     .WaitFor(vendors);
 
