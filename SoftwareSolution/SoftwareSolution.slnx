@@ -5,6 +5,7 @@
   <Folder Name="/Catalog/" />
   <Folder Name="/Users/" />
   <Folder Name="/Vendors/">
+    <Project Path="VendorManagement.Tests/VendorManagement.Tests.csproj" />
     <Project Path="VendorManagement/VendorManagement.csproj" />
   </Folder>
   <Project Path="ServiceDefaults/ServiceDefaults.csproj" />

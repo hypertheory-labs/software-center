@@ -1,4 +1,3 @@
-
 import { withAuthEffects } from './auth-effects';
 import { withAuthReducers } from './auth-reducer';
 import { computed } from '@angular/core';
@@ -8,16 +7,17 @@ export const authStore = signalStore(
   withAuthEffects(),
   withAuthReducers(),
 
-
   withComputed((store) => ({
     isLoggedIn: computed(() => store.user()?.isAuthenticated === true),
-    userName: computed(() => store.user()?.name),
+    userName: computed(() => store.user()?.name?.toUpperCase()),
     isSoftwareCenterEmployee: computed(() => {
       const user = store.user();
       if (!user || !user.isAuthenticated) {
         return false;
       }
-      const roleClaims = user.claims.filter((c) => c.type === 'role').map((c) => c.value.toLowerCase());
+      const roleClaims = user.claims
+        .filter((c) => c.type === 'role')
+        .map((c) => c.value.toLowerCase());
       return roleClaims.includes('softwarecenter');
     }),
     isSoftwareCenterManager: computed(() => {
@@ -25,7 +25,9 @@ export const authStore = signalStore(
       if (!user || !user.isAuthenticated) {
         return false;
       }
-      const roleClaims = user.claims.filter((c) => c.type === 'role').map((c) => c.value.toLowerCase());
+      const roleClaims = user.claims
+        .filter((c) => c.type === 'role')
+        .map((c) => c.value.toLowerCase());
       return roleClaims.includes('softwarecenter') && roleClaims.includes('manager');
     }),
   })),
