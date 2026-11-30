@@ -20,13 +20,14 @@ public static class AuthExtensions
                     options.Cookie.Name = "__SoftwareCenterBffAuth";
                     options.Cookie.SameSite = SameSiteMode.Strict;
                     options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
+                    
                 })
                 .AddOpenIdConnect(OpenIdConnectDefaults.AuthenticationScheme, options =>
                 {
                     // options.SaveTokens = true;
                     options.MapInboundClaims = false;
 
-                    options.MetadataAddress = options.Authority + "/.well-known/openid-configuration";
+                    options.MetadataAddress = options.Authority + "/software/.well-known/openid-configuration";
                     options.ResponseMode = OpenIdConnectResponseMode.FormPost;
                     options.ResponseType = OpenIdConnectResponseType.Code;
                 });

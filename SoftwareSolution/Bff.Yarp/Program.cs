@@ -1,3 +1,4 @@
+using Bff.Yarp.Endpoints.User;
 using  Bff.Yarp.Extensions;
 using Duende.AccessTokenManagement.OpenIdConnect;
 
@@ -11,7 +12,7 @@ var app = builder.Build();
 
 app.MapDefaultEndpoints();
 app.MapReverseProxy();
-
+app.MapBffUserApi();
 app.UseAuthentication();
 app.UseAuthorization();
 app.UseStatusCodePages();
