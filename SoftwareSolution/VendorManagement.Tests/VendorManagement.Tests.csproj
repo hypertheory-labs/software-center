@@ -24,6 +24,12 @@
         </PackageReference>
         <PackageReference Include="Bobcat.Wolverine" Version="0.33.0" />
         <PackageReference Include="Bobcat.Xunit" Version="1.2.4" />
+        <PackageReference Include="NSubstitute" Version="6.2.0" />
+        <PackageReference Include="NSubstitute.Analyzers.CSharp" Version="1.0.17">
+          <PrivateAssets>all</PrivateAssets>
+          <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+        </PackageReference>
+        <PackageReference Include="Shouldly" Version="4.3.0" />
         <PackageReference Include="Testcontainers.PostgreSql" Version="4.17.0" />
         <PackageReference Include="WolverineFx.Bobcat" Version="6.66.1" />
         <PackageReference Include="WolverineFx.Bobcat.EventModel" Version="6.66.1" />
