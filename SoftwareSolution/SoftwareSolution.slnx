@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/BackendForFrontend/">
+    <Project Path="Bff.Yarp/Bff.Yarp.csproj" />
+  </Folder>
+  <Folder Name="/Vendors/">
+    <Project Path="VendorManagement/VendorManagement.csproj" />
+  </Folder>
+  <Project Path="ServiceDefaults/ServiceDefaults.csproj" />
+</Solution>
