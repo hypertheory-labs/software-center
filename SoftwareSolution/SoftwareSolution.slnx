@@ -7,6 +7,7 @@
   <Folder Name="/Vendors/">
     <Project Path="VendorManagement.Tests/VendorManagement.Tests.csproj" />
     <Project Path="VendorManagement/VendorManagement.csproj" />
+    <Project Path="VendorMessages/VendorMessages.csproj" />
   </Folder>
   <Project Path="ServiceDefaults/ServiceDefaults.csproj" />
 </Solution>
