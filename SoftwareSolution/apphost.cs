@@ -3,10 +3,16 @@
 #:package Aspire.Hosting.PostgreSQL@17.0.0
 #:package JasperFx.Aspire@3.19.1
 #:package Aspire.Hosting.Javascript@17.0.0
+#:package Aspire.Hosting.Nats@17
 
 using JasperFx.Aspire;
 
 var builder = DistributedApplication.CreateBuilder(args);
+
+var natsTransport = builder.AddNats("nats")
+// .WithVolume("/nats-data", "./nats-data/")
+// .WithArgs("-c", "/nats-data/nats.conf")
+.WithJetStream();
 
 var postgres = builder.AddPostgres( "postgres");
 
@@ -24,6 +30,7 @@ var vendors = builder.AddDotnetProject("vendors", "VendorManagement/VendorManage
      opts.IncludeMutatingCommands = true; 
 })
     .WithReference(softwareDb)
+    .WithReference(natsTransport)
     .WaitFor(softwareDb);
 
 
@@ -32,6 +39,7 @@ var frontend = builder.AddViteApp("frontend", "frontend", "start");
 var bff = builder.AddDotnetProject("bff", "Bff.Yarp/Bff.Yarp.csproj")
     .WithReference(vendors)
     .WithReference(frontend)
+    .WithReference(natsTransport)
     .WithEnvironment("Authentication__Schemes__OpenIdConnect__Authority", identity.GetEndpoint("http"))
     .WithHttpsEndpoint()
     .WaitFor(vendors);

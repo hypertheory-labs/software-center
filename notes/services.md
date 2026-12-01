@@ -1,0 +1,23 @@
+
+
+
+```mermaid
+flowchart LR
+    resource0["bff"]
+    resource1["frontend"]
+    resource2["frontend-installer"]
+    resource3["identity"]
+    resource4["nats"]
+    resource5["postgres"]
+    resource6["software"]
+    resource7["vendors"]
+    resource0 --> resource1
+    resource0 --> resource3
+    resource0 --> resource4
+    resource0 --> resource7
+    resource1 --> resource2
+    resource2 --> resource1
+    resource6 --> resource5
+    resource7 --> resource4
+    resource7 --> resource6
+```

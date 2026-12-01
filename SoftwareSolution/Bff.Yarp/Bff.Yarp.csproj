@@ -8,6 +8,7 @@
 
     <ItemGroup>
       <ProjectReference Include="..\ServiceDefaults\ServiceDefaults.csproj" />
+      <ProjectReference Include="..\VendorMessages\VendorMessages.csproj" />
     </ItemGroup>
 
     <ItemGroup>
@@ -16,6 +17,10 @@
       <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="11.0.0" />
       <PackageReference Include="Microsoft.AspNetCore.Authentication.OpenIdConnect" Version="11.0.0" />
       <PackageReference Include="Microsoft.Extensions.ServiceDiscovery.Yarp" Version="11.0.1" />
+      <PackageReference Include="WolverineFx.Http" Version="6.67.0" />
+      <PackageReference Include="WolverineFx.Nats" Version="6.67.0" />
+      <PackageReference Include="WolverineFx.Postgresql" Version="6.67.0" />
+      <PackageReference Include="WolverineFx.RuntimeCompilation" Version="6.67.0" />
       <PackageReference Include="Yarp.ReverseProxy" Version="2.3.0" />
     </ItemGroup>
 
