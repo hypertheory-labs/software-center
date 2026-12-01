@@ -10,8 +10,8 @@ using JasperFx.Aspire;
 var builder = DistributedApplication.CreateBuilder(args);
 
 var natsTransport = builder.AddNats("nats")
-// .WithVolume("/nats-data", "./nats-data/")
-// .WithArgs("-c", "/nats-data/nats.conf")
+.WithBindMount("./nats-data/nats.conf", "/etc/nats/nats.conf", true)
+.WithArgs("-c", "/etc/nats/nats.conf")
 .WithJetStream();
 
 var postgres = builder.AddPostgres( "postgres");

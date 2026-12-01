@@ -19,9 +19,9 @@ public record VendorCreateModel
 public static class Endpoints
 {
     [WolverinePost("/api/vendors")]
-    public static ( IResult, AddVendor) AddVendor(VendorCreateModel request)
+    public static ( IResult, CreateVendor) AddVendor(VendorCreateModel request)
     {
-        var command = new AddVendor(Guid.NewGuid(), request.Name, "TODO", request.Url, request.Poc);
-        return ( TypedResults.Ok(command.Id.ToString()), command);
+        var command = new CreateVendor(Guid.NewGuid(), request.Name, "TODO", request.Url, request.Poc);
+        return ( TypedResults.Ok(command.RequestId), command);
     }
 }

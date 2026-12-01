@@ -12,7 +12,7 @@ namespace VendorManagement.Tests;
 
 public class AddingVendors(VendorManagementHost app) : WolverineScenario(app.Host)
 {
-    private AddVendor _command = null!;
+    private CreateVendor _command = null!;
     
     [BobcatSpec]
     public async Task AddingAVendor()
@@ -20,7 +20,7 @@ public class AddingVendors(VendorManagementHost app) : WolverineScenario(app.Hos
 
         var id = Guid.CreateVersion7();
         await GivenNoEventsFor<Vendor>(id);
-        _command = new AddVendor(id, "Test Vendor", "jeff@hypertheory.com", "https://hypertheory.com", new PointOfContact("Jeffry Gonzalez", "jeff@hypertheory.com", "123-456-7890"));
+        _command = new CreateVendor(id, "Test Vendor", "jeff@hypertheory.com", "https://hypertheory.com", new PointOfContact("Jeffry Gonzalez", "jeff@hypertheory.com", "123-456-7890"));
 
         await WhenReceived(_command);
 

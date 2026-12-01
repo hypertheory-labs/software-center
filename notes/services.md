@@ -1,4 +1,10 @@
-
+```
+vendors.cmd.create                        # carries requestId in payload/header
+vendor-requests.evt.<requestId>.accepted
+vendor-requests.evt.<requestId>.rejected
+vendor-requests.evt.<requestId>.completed # payload includes the new vendorId
+vendors.evt.<vendorId>.created
+```
 
 
 ```mermaid

@@ -16,7 +16,9 @@ builder.Host.UseWolverine(opts =>
         {
 
         }).DefineStream("VENDORS", stream => stream.WithSubject("vendors.>"));
-    opts.PublishMessage<AddVendor>().ToNatsSubject("vendors.add");
+    opts.PublishMessage<CreateVendor>().ToNatsSubject("vendors.add");
+    opts.ListenToNatsSubject("vendor-requests.evt.>").ProcessInline();
+    opts.ListenToNatsSubject("vendor.evt.>").ProcessInline();
 });
 builder.Services.AddWolverineHttp();
 

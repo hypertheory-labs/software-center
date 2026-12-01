@@ -1,17 +1,44 @@
 using Marten;
 using VendorMessages;
+using Wolverine;
 
 namespace VendorManagement;
 
 public static class VendorHandler
 {
-    public static VendorAdded Handle(AddVendor addVendor, IDocumentSession session)
+    public static async Task<OutgoingMessages> Handle(CreateVendor createVendor, IDocumentSession session)
     {
-        session.Events.Append(addVendor.Id, new VendorCreated(addVendor.Id, addVendor.Name),
-            new VendorCreatorAssigned(addVendor.AddedBySub),
-            new VendorUrlAdded(addVendor.Url),
-            new VendorPointOfContactAdded(addVendor.Poc));
-        return new VendorAdded(addVendor.Id, addVendor.Name, addVendor.AddedBySub, addVendor.Url, addVendor.Poc);
+        var url = NormalizeUrl(createVendor.Url);
+        var exists = await session.Query<Vendor>().AnyAsync(x => x.Url == url);
+        var messages = new OutgoingMessages();
         
+        if (exists)
+        {
+            messages.Add(new VendorCreateRejected(createVendor.RequestId, $"Vendor with url {url} already exists"));
+        }
+        else
+        {
+            var vendor = new Vendor()
+            {
+                Id =Guid.NewGuid(),
+                Name = createVendor.Name,
+                Url = createVendor.Url,
+                CreatedBy = createVendor.AddedBySub,
+                Poc = createVendor.Poc,
+                NormalizedName = url
+                
+            };
+             session.Store(vendor);
+             await session.SaveChangesAsync();
+            messages.Add(new VendorCreateAccepted(vendor.Id, createVendor.RequestId));
+            messages.Add(vendor);
+        }
+        return messages;
+    }
+    
+    private static string NormalizeUrl(string url)
+    {
+        var uri = new Uri(url);
+        return uri.Host.ToLowerInvariant();
     }
 }

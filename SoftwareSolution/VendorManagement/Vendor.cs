@@ -11,31 +11,14 @@ public record Vendor
     public string Url { get; set; } = string.Empty;
     public string CreatedBy { get; set; } = string.Empty;
     
-    public PointOfContact Poc { get; set; } = new PointOfContact("","", "");
-
-    public static Vendor Create(VendorCreated vendor)
-    {
-        return new Vendor
-        {
-            Id = vendor.Id,
-            Name = vendor.Name,
-          
-        };
-    }
     
-    public static Vendor Apply(VendorCreatorAssigned vendorCreatorAssigned, Vendor vendor)
-    {
-        return vendor with { CreatedBy = vendorCreatorAssigned.Sub };
-    }
-    public static Vendor Apply(VendorUrlAdded vendorUrlAdded, Vendor vendor)
-    {
-        return vendor with { Url = vendorUrlAdded.Url };
-    }
-
-    public static Vendor Apply(VendorPointOfContactAdded vendorPointOfContactAdded, Vendor vendor)
-    {
-        return vendor with { Poc = vendorPointOfContactAdded.Poc };
-    }
+    public required PointOfContact Poc { get; set; } 
+    
+    /// <summary>
+    /// This is the normalized name, which is the fqdn of the vendor, lowercased and with spaces replaced by dashes. This is used for routing and for ensuring uniqueness of vendor names.
+    /// </summary>
+    public required string NormalizedName { get; set; }
+    
 }
 
 
