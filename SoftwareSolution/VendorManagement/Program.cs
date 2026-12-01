@@ -1,5 +1,7 @@
 using JasperFx;
+using JasperFx.Events.Projections;
 using Marten;
+using VendorManagement;
 using Wolverine;
 using Wolverine.Marten;
 
@@ -20,6 +22,7 @@ builder.UseWolverine(opts =>
 
 builder.Services.AddMarten(opts =>
     {
+        opts.Projections.Snapshot<Vendor>(SnapshotLifecycle.Inline);
 
     }).UseNpgsqlDataSource()
     .UseLightweightSessions()
