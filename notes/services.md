@@ -55,6 +55,11 @@ sequenceDiagram
 - **The stream is a convenience.** Nothing is replayed. `subscribed` means "you're live now, look
   again", and a browser that never opens the stream can still find everything out by asking:
   `GET /api/intents/{id}` and `GET /api/vendors`.
+- **Everyone's list is a copy, and only VendorManagement decides.** The page has a copy of the BFF's
+  copy. The page can hint, the BFF can say an early no, and neither can say yes.
+- **The browser makes the id when someone starts filling in the form, not when they click.** So
+  however often it's sent (a double-click, a timeout, "Send it again"), it's one request. No reply
+  means "it might have arrived", never "it failed".
 - **There's no `completed`.** An earlier sketch had it after `accepted`; by the time
   VendorManagement says yes, the vendor exists.
 
