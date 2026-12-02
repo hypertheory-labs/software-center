@@ -20,6 +20,11 @@ var identity = builder.AddContainer("identity", "ghcr.io/navikt/mock-oauth2-serv
     .WithEnvironment("JSON_CONFIG_PATH", "/app/resources/software/settings/config.json")
     .WithLifetime(ContainerLifetime.Persistent);
 
+// Another team's API, faked: what it says is in AccountsPayable/mappings.
+var payables = builder.AddContainer("accounts-payable", "wiremock/wiremock:3.13.1")
+    .WithHttpEndpoint(targetPort: 8080)
+    .WithBindMount("../AccountsPayable/mappings", "/home/wiremock/mappings", isReadOnly: true);
+
 var catalog = builder.AddDotnetProject("catalog", "../Catalog/Catalog.csproj")
     .WithJasperFxCommands(opts => opts.IncludeMutatingCommands = true)
     .WithReference(catalogDb)
@@ -35,6 +40,7 @@ var vendors = builder.AddDotnetProject("vendors", "../VendorManagement/VendorMan
 })
     .WithReference(softwareDb)
     .WithReference(natsTransport)
+    .WithReference(payables.GetEndpoint("http")) // and no WaitFor: vendors can be added without it
     // It creates the NATS streams as it starts, and the BFF can't start without them. So
     // waiting for it has to mean "ready", not just "running".
     .WithHttpHealthCheck("/health")

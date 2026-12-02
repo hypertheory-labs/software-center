@@ -33,4 +33,8 @@ public union VendorCreationResults(VendorCreateAccepted, VendorCreateRejected);
 /// stores: that's its own business, and can change without breaking anyone.
 /// </summary>
 /// <param name="Domain">The URL's host, normalized. No two vendors share one.</param>
-public record VendorSummary(Guid Id, int Version, string Name, string Url, string Domain);
+/// <param name="CanBePaid">
+/// Accounts Payable has an account for it. This goes from no to yes and never back, so an old copy can
+/// only be wrong by saying no.
+/// </param>
+public record VendorSummary(Guid Id, int Version, string Name, string Url, string Domain, bool CanBePaid = false);

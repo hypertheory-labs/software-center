@@ -84,6 +84,8 @@ public static class CreateVendorHandler
         {
             case VendorAdded added:
                 messages.Add(new VendorSummary(added.VendorId, 1, added.Name, added.Url, added.Domain.Value));
+                // Afterwards: their being down is no reason for us to say no.
+                messages.Add(new OpenPayablesAccount(added.VendorId, added.Name));
                 return (MartenOps.StartStream<Vendor>(added.VendorId, added), messages);
             case VendorRefused refused:
                 // There's no vendor for this to be about, so it's on a stream of its own, found by its domain.

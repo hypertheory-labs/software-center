@@ -6,6 +6,9 @@ using NATS.Client.Core;
 using NATS.Client.JetStream;
 using NATS.Client.JetStream.Models;
 using Testcontainers.PostgreSql;
+using WireMock.RequestBuilders;
+using WireMock.ResponseBuilders;
+using WireMock.Server;
 
 // ReSharper disable ConditionIsAlwaysTrueOrFalseAccordingToNullableAPIContract
 
@@ -23,6 +26,11 @@ public class VendorManagementHost : IAsyncLifetime
         .WithPortBinding(4222, assignRandomHostPort: true)
         .WithWaitStrategy(Wait.ForUnixContainer().UntilMessageIsLogged("Server is ready"))
         .Build();
+
+    /// <summary>Plays Accounts Payable. It says yes, unless a spec says otherwise about its own vendor.</summary>
+    public WireMockServer Payables { get; } = WireMockServer.Start();
+
+    public static string AccountFor(Guid vendorId) => $"AP-{vendorId:N}";
 
     private string NatsUrl => $"nats://{_natsContainer.Hostname}:{_natsContainer.GetMappedPublicPort(4222)}";
 
@@ -59,10 +67,15 @@ public class VendorManagementHost : IAsyncLifetime
         await using (var nats = new NatsConnection(new NatsOpts { Url = NatsUrl }))
             await new NatsJSContext(nats).CreateStreamAsync(new StreamConfig("CATALOG", ["catalog.>"]));
 
+        Payables.Given(Request.Create().UsingPut().WithPath("/vendor-accounts/*")).AtPriority(100)
+            .RespondWith(Response.Create().WithBodyAsJson(request =>
+                new { accountNumber = AccountFor(Guid.Parse(request.PathSegments[1])) }));
+
         Host = await AlbaHost.For<Program>()
             .WithConfiguration("ConnectionStrings:software", _postgresContainer.GetConnectionString())
             .WithConfiguration("ConnectionStrings:nats",
                 NatsUrl)
+            .WithConfiguration("services:accounts-payable:http:0", Payables.Url!)
             .StartAsync();
     }
 
@@ -74,6 +87,7 @@ public class VendorManagementHost : IAsyncLifetime
             Host.Dispose();
         }
 
+        Payables.Dispose();
         await _postgresContainer.DisposeAsync();
         await _natsContainer.DisposeAsync();
     }

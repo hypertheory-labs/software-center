@@ -14,8 +14,20 @@ builder.AddNpgsqlDataSource("software");
 builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddSingleton(new RemovalPatience(
     builder.Configuration.GetValue("RemovalPatience", TimeSpan.FromMinutes(1))));
+// Wolverine does the trying again, because it remembers to after a restart. Two things retrying is one too many.
+#pragma warning disable EXTEXP0001
+builder.Services.AddHttpClient(nameof(AccountsPayable), http =>
+{
+    http.BaseAddress = new Uri("http://accounts-payable");
+    http.Timeout = TimeSpan.FromSeconds(10);
+}).RemoveAllResilienceHandlers();
+#pragma warning restore EXTEXP0001
+builder.Services.AddSingleton<AccountsPayable>();
 builder.UseWolverine(opts =>
 {
+    // Otherwise it guesses, and under test it can guess the test project and find no handlers.
+    opts.ApplicationAssembly = typeof(Vendor).Assembly;
+
     opts.UseNats(builder.Configuration.GetConnectionString("nats") ??
                  throw new Exception("No connection string found"))
         .AutoProvision()
@@ -34,12 +46,14 @@ builder.UseWolverine(opts =>
         .UseJetStream("CATALOG", "vendor-removals");
     opts.PublishMessage<CloseVendor>().ToNatsSubject("catalog.cmd.close");
     opts.PublishMessage<ReopenVendor>().ToNatsSubject("catalog.cmd.reopen");
-    // The reminder is kept in the database, so a restart doesn't forget it.
+    // What we've told ourselves to do later is kept in the database, so a restart doesn't forget it.
     opts.LocalQueueFor<RemovalTookTooLong>().UseDurableInbox();
+    opts.LocalQueueFor<OpenPayablesAccount>().UseDurableInbox();
+    opts.LocalQueueFor<PayablesAccountIsOpen>().UseDurableInbox();
 
     opts.PublishMessagesToNatsSubject<VendorCreateAccepted>(v => $"vendor-requests.evt.{v.RequestId}.accepted");
     opts.PublishMessagesToNatsSubject<VendorCreateRejected>(v => $"vendor-requests.evt.{v.RequestId}.rejected");
-    opts.PublishMessagesToNatsSubject<VendorSummary>(v => $"vendors.evt.{v.Id}.created");
+    opts.PublishMessagesToNatsSubject<VendorSummary>(v => $"vendors.evt.{v.Id}.{(v.CanBePaid ? "payable" : "created")}");
     opts.PublishMessagesToNatsSubject<VendorRemoveAccepted>(v => $"vendor-requests.evt.{v.RequestId}.accepted");
     opts.PublishMessagesToNatsSubject<VendorRemoveRejected>(v => $"vendor-requests.evt.{v.RequestId}.rejected");
     opts.PublishMessagesToNatsSubject<VendorGone>(v => $"vendors.evt.{v.Id}.removed");

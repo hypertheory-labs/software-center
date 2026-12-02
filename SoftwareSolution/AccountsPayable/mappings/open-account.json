@@ -1,0 +1,13 @@
+{
+  "request": {
+    "method": "PUT",
+    "urlPathPattern": "/vendor-accounts/[0-9a-f-]{36}"
+  },
+  "response": {
+    "status": 200,
+    "fixedDelayMilliseconds": 2000,
+    "headers": { "Content-Type": "application/json" },
+    "jsonBody": { "accountNumber": "AP-{{substring request.path.[1] 24}}" },
+    "transformers": ["response-template"]
+  }
+}

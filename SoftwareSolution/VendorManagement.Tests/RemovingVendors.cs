@@ -58,8 +58,8 @@ public class RemovingVendors : WolverineSpec
         ThenEvents(typeof(VendorRemoved));
         await ThenTheAnswerIs(_removal, Yes);
         var gone = Assert.Single(await app.Published("VENDORS", $"vendors.evt.{_vendor}.removed", 1));
-        Assert.Equal(new VendorGone(_vendor, 3), gone.Body.Deserialize<VendorGone>(JsonSerializerOptions.Web));
-        Assert.Equal(3, (await TheAggregate<Vendor>(_vendor))!.Version); // what we announced
+        Assert.Equal(new VendorGone(_vendor, 4), gone.Body.Deserialize<VendorGone>(JsonSerializerOptions.Web));
+        Assert.Equal(4, (await TheAggregate<Vendor>(_vendor))!.Version); // what we announced
     }
 
     [Fact]

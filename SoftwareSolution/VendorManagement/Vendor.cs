@@ -16,6 +16,9 @@ public record VendorAdded(
 /// </remarks>
 public record VendorRefused(Guid RequestId, WebDomain Domain, Guid ExistingVendorId, DateTimeOffset RefusedAt);
 
+/// <summary>Accounts Payable has an account for it, so it can be paid (PayingVendors.cs).</summary>
+public record PayablesAccountOpened(Guid VendorId, string AccountNumber, DateTimeOffset OpenedAt);
+
 // Removing one (RemovingVendors.cs). It's started, and then either refused or done.
 
 public record VendorRemovalStarted(Guid VendorId, Guid RemovalId, Guid StartedBy, DateTimeOffset StartedAt);
@@ -36,6 +39,9 @@ public partial record Vendor
     public PointOfContact? Poc { get; init; }
     public Guid AddedBy { get; init; }
 
+    /// <summary>Their number for it. Null until they've given us one.</summary>
+    public string? PayablesAccount { get; init; }
+
     /// <summary>The removal we're waiting to hear from Catalog about, if there is one.</summary>
     public Guid? Removing { get; init; }
 
@@ -53,6 +59,8 @@ public partial record Vendor
         Poc = e.Poc,
         AddedBy = e.AddedBy,
     };
+
+    public Vendor Apply(PayablesAccountOpened e) => this with { PayablesAccount = e.AccountNumber };
 
     public Vendor Apply(VendorRemovalStarted e) => this with { Removing = e.RemovalId };
 

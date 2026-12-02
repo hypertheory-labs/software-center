@@ -39,7 +39,7 @@ public class AddingVendors : WolverineSpec
         await ThenTheAnswerIs(ask, new VendorCreateAccepted(ask.RequestId, ask.RequestId));
         await ThenEveryoneIsTold(new VendorSummary(ask.RequestId, 1, ask.Name, ask.Url, _domain));
         var vendor = await TheAggregate<Vendor>(ask.RequestId);
-        Assert.Equal((ask.Name, _domain, ask.AddedBy, 1), (vendor!.Name, vendor.Domain, vendor.AddedBy, vendor.Version));
+        Assert.Equal((ask.Name, _domain, ask.AddedBy), (vendor!.Name, vendor.Domain, vendor.AddedBy));
     }
 
     [Fact]
@@ -116,7 +116,7 @@ public class AddingVendors : WolverineSpec
     [Then("everyone is told, once, about {vendor}")]
     internal async Task ThenEveryoneIsTold(VendorSummary vendor)
     {
-        var published = await app.Published("VENDORS", $"vendors.evt.{vendor.Id}.>", 1);
+        var published = await app.Published("VENDORS", $"vendors.evt.{vendor.Id}.created", 1);
 
         Assert.Equal(vendor, Assert.Single(published).Body.Deserialize<VendorSummary>(JsonSerializerOptions.Web));
     }
