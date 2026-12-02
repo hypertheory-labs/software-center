@@ -9,7 +9,7 @@ using Wolverine.Nats;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.AddServiceDefaults();
-builder.AddNpgsqlDataSource("catalog");
+builder.AddNpgsqlDataSource("catalog-db");
 builder.Services.AddSingleton(TimeProvider.System);
 builder.UseWolverine(opts =>
 {

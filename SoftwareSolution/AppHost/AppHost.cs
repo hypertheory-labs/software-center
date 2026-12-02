@@ -11,7 +11,7 @@ var natsTransport = builder.AddNats("nats")
 var postgres = builder.AddPostgres( "postgres");
 
 var softwareDb = postgres.AddDatabase("software");
-var catalogDb = postgres.AddDatabase("catalog");
+var catalogDb = postgres.AddDatabase("catalog-db");
 var bffDb = postgres.AddDatabase("bff-db"); // what people asked for; nobody else's business
 
 var identity = builder.AddContainer("identity", "ghcr.io/navikt/mock-oauth2-server:3.0.1")
