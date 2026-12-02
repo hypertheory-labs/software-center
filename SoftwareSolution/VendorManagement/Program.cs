@@ -40,24 +40,33 @@ builder.UseWolverine(opts =>
     // What Catalog says about a vendor we're removing (RemovingVendors.cs).
     opts.ListenToNatsSubject("catalog.closing.>")
         .UseJetStream("CATALOG", "vendor-removals");
-    opts.PublishMessage<CloseVendor>().ToNatsSubject("catalog.cmd.close");
-    opts.PublishMessage<ReopenVendor>().ToNatsSubject("catalog.cmd.reopen");
+    opts.PublishMessage<CloseVendor>().ToNatsSubject("catalog.cmd.close").UseJetStream("CATALOG");
+    opts.PublishMessage<ReopenVendor>().ToNatsSubject("catalog.cmd.reopen").UseJetStream("CATALOG");
     // What we've told ourselves to do later is kept in the database, so a restart doesn't forget it.
     opts.LocalQueueFor<RemovalTookTooLong>().UseDurableInbox();
     opts.LocalQueueFor<OpenPayablesAccount>().UseDurableInbox();
     opts.LocalQueueFor<PayablesAccountIsOpen>().UseDurableInbox();
 
-    opts.PublishMessagesToNatsSubject<VendorCreateAccepted>(v => $"vendor-requests.evt.{v.RequestId}.accepted");
-    opts.PublishMessagesToNatsSubject<VendorCreateRejected>(v => $"vendor-requests.evt.{v.RequestId}.rejected");
-    opts.PublishMessagesToNatsSubject<VendorSummary>(v => $"vendors.evt.{v.Id}.{(v.CanBePaid ? "payable" : "created")}");
-    opts.PublishMessagesToNatsSubject<VendorRemoveAccepted>(v => $"vendor-requests.evt.{v.RequestId}.accepted");
-    opts.PublishMessagesToNatsSubject<VendorRemoveRejected>(v => $"vendor-requests.evt.{v.RequestId}.rejected");
-    opts.PublishMessagesToNatsSubject<VendorGone>(v => $"vendors.evt.{v.Id}.removed");
+    opts.PublishMessagesToNatsSubject<VendorCreateAccepted>(v => $"vendor-requests.evt.{v.RequestId}.accepted")
+        .UseJetStream("VENDOR-REQUESTS");
+    opts.PublishMessagesToNatsSubject<VendorCreateRejected>(v => $"vendor-requests.evt.{v.RequestId}.rejected")
+        .UseJetStream("VENDOR-REQUESTS");
+    opts.PublishMessagesToNatsSubject<VendorSummary>(v => $"vendors.evt.{v.Id}.{(v.CanBePaid ? "payable" : "created")}")
+        .UseJetStream("VENDORS");
+    opts.PublishMessagesToNatsSubject<VendorRemoveAccepted>(v => $"vendor-requests.evt.{v.RequestId}.accepted")
+        .UseJetStream("VENDOR-REQUESTS");
+    opts.PublishMessagesToNatsSubject<VendorRemoveRejected>(v => $"vendor-requests.evt.{v.RequestId}.rejected")
+        .UseJetStream("VENDOR-REQUESTS");
+    opts.PublishMessagesToNatsSubject<VendorGone>(v => $"vendors.evt.{v.Id}.removed").UseJetStream("VENDORS");
 
     // The vendor and the answer are saved together, then the answer is sent. A crash in
     // between sends it late, not never.
     opts.Policies.AutoApplyTransactions();
+    // (Only for JetStream, so every Publish above says which stream. Without that there's no outbox, and nothing says so.)
     opts.Policies.UseDurableOutboxOnAllSendingEndpoints();
+    // And a message is saved before NATS is told we have it. Otherwise a crash loses whatever we'd taken
+    // and not got to yet.
+    opts.Policies.UseDurableInboxOnAllListeners();
     opts.UseRuntimeCompilation();
 });
 

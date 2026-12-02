@@ -25,17 +25,24 @@ builder.UseWolverine(opts =>
         .UseJetStream("VENDORS", "catalog-payable-vendors")
         .DeliverFrom(ConsumerConfigDeliverPolicy.All);
 
-    opts.PublishMessagesToNatsSubject<CatalogRequestAccepted>(a => $"catalog-requests.evt.{a.RequestId}.accepted");
-    opts.PublishMessagesToNatsSubject<CatalogRequestRejected>(r => $"catalog-requests.evt.{r.RequestId}.rejected");
-    opts.PublishMessagesToNatsSubject<CatalogItemSummary>(i => $"catalog.evt.{i.Id}.{i.Status.ToString().ToLowerInvariant()}");
+    opts.PublishMessagesToNatsSubject<CatalogRequestAccepted>(a => $"catalog-requests.evt.{a.RequestId}.accepted")
+        .UseJetStream("CATALOG-REQUESTS");
+    opts.PublishMessagesToNatsSubject<CatalogRequestRejected>(r => $"catalog-requests.evt.{r.RequestId}.rejected")
+        .UseJetStream("CATALOG-REQUESTS");
+    opts.PublishMessagesToNatsSubject<CatalogItemSummary>(i => $"catalog.evt.{i.Id}.{i.Status.ToString().ToLowerInvariant()}")
+        .UseJetStream("CATALOG");
 
     // To VendorManagement, about a removal. Not under catalog.evt, which is for everyone.
-    opts.PublishMessagesToNatsSubject<VendorIsClosed>(v => $"catalog.closing.{v.RemovalId}.closed");
-    opts.PublishMessagesToNatsSubject<VendorHasItems>(v => $"catalog.closing.{v.RemovalId}.has-items");
+    opts.PublishMessagesToNatsSubject<VendorIsClosed>(v => $"catalog.closing.{v.RemovalId}.closed").UseJetStream("CATALOG");
+    opts.PublishMessagesToNatsSubject<VendorHasItems>(v => $"catalog.closing.{v.RemovalId}.has-items").UseJetStream("CATALOG");
 
     // The item and what we say about it are saved together, then it's said.
     opts.Policies.AutoApplyTransactions();
+    // (Only for JetStream, so every Publish above says which stream. Without that there's no outbox, and nothing says so.)
     opts.Policies.UseDurableOutboxOnAllSendingEndpoints();
+    // And a message is saved before NATS is told we have it. Otherwise a crash loses whatever we'd taken
+    // and not got to yet.
+    opts.Policies.UseDurableInboxOnAllListeners();
     opts.UseRuntimeCompilation();
 });
 

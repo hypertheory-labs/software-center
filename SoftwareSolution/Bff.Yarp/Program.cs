@@ -29,11 +29,11 @@ builder.Host.UseWolverine(opts =>
 
         });
 
-    opts.PublishMessage<CreateVendor>().ToNatsSubject("vendors.cmd.create");
-    opts.PublishMessage<RemoveVendor>().ToNatsSubject("vendors.cmd.remove");
-    opts.PublishMessage<ProposeItem>().ToNatsSubject("catalog.cmd.propose");
-    opts.PublishMessage<ReviewItem>().ToNatsSubject("catalog.cmd.review");
-    opts.PublishMessage<RetireItem>().ToNatsSubject("catalog.cmd.retire");
+    opts.PublishMessage<CreateVendor>().ToNatsSubject("vendors.cmd.create").UseJetStream("VENDORS");
+    opts.PublishMessage<RemoveVendor>().ToNatsSubject("vendors.cmd.remove").UseJetStream("VENDORS");
+    opts.PublishMessage<ProposeItem>().ToNatsSubject("catalog.cmd.propose").UseJetStream("CATALOG");
+    opts.PublishMessage<ReviewItem>().ToNatsSubject("catalog.cmd.review").UseJetStream("CATALOG");
+    opts.PublishMessage<RetireItem>().ToNatsSubject("catalog.cmd.retire").UseJetStream("CATALOG");
 
     // Answers to what we asked for (Intents/).
     opts.ListenToNatsSubject("vendor-requests.evt.>")
@@ -60,6 +60,7 @@ builder.Host.UseWolverine(opts =>
 
     // An intent and the command it sends are saved together, then the command is sent.
     opts.Policies.AutoApplyTransactions();
+    // (Only for JetStream, so every Publish above says which stream. Without that there's no outbox, and nothing says so.)
     opts.Policies.UseDurableOutboxOnAllSendingEndpoints();
 });
 builder.Services.AddMarten(opts =>
