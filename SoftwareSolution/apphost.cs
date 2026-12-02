@@ -18,6 +18,7 @@ var natsTransport = builder.AddNats("nats")
 var postgres = builder.AddPostgres( "postgres");
 
 var softwareDb = postgres.AddDatabase("software");
+var bffDb = postgres.AddDatabase("bff-db"); // what people asked for; nobody else's business
 
 var identity = builder.AddContainer("identity", "ghcr.io/navikt/mock-oauth2-server:3.0.1")
     .WithHttpEndpoint(9069, 8080)
@@ -41,8 +42,10 @@ var bff = builder.AddDotnetProject("bff", "Bff.Yarp/Bff.Yarp.csproj")
     .WithReference(vendors)
     .WithReference(frontend)
     .WithReference(natsTransport)
+    .WithReference(bffDb)
     .WithEnvironment("Authentication__Schemes__OpenIdConnect__Authority", identity.GetEndpoint("http"))
     .WithHttpsEndpoint()
+    .WaitFor(bffDb)
     .WaitFor(vendors);
 
 builder.Build().Run();

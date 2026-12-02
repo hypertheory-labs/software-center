@@ -12,6 +12,7 @@
     </ItemGroup>
 
     <ItemGroup>
+      <PackageReference Include="Aspire.Npgsql" Version="17.0.0" />
       <PackageReference Include="Duende.AccessTokenManagement" Version="4.3.0" />
       <PackageReference Include="Duende.AccessTokenManagement.OpenIdConnect" Version="4.3.0" />
       <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="11.0.0" />
@@ -19,7 +20,7 @@
       <PackageReference Include="Microsoft.Extensions.ServiceDiscovery.Yarp" Version="11.0.1" />
       <PackageReference Include="WolverineFx.Http" Version="6.67.0" />
       <PackageReference Include="WolverineFx.Nats" Version="6.67.0" />
-      <PackageReference Include="WolverineFx.Postgresql" Version="6.67.0" />
+      <PackageReference Include="WolverineFx.Marten" Version="6.67.0" />
       <PackageReference Include="WolverineFx.RuntimeCompilation" Version="6.67.0" />
       <PackageReference Include="Yarp.ReverseProxy" Version="2.3.0" />
     </ItemGroup>

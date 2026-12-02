@@ -1,5 +1,6 @@
 <Solution>
   <Folder Name="/BackendForFrontend/">
+    <Project Path="Bff.Yarp.Tests/Bff.Yarp.Tests.csproj" />
     <Project Path="Bff.Yarp/Bff.Yarp.csproj" />
   </Folder>
   <Folder Name="/Catalog/" />

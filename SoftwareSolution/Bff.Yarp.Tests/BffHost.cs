@@ -1,0 +1,105 @@
+using System.Security.Claims;
+using System.Text.Encodings.Web;
+using System.Text.Json;
+using Alba;
+using Bff.Yarp.Tests;
+using DotNet.Testcontainers.Builders;
+using DotNet.Testcontainers.Containers;
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Options;
+using NATS.Client.Core;
+using NATS.Client.JetStream;
+using NATS.Client.JetStream.Models;
+using Testcontainers.PostgreSql;
+
+[assembly: AssemblyFixture(typeof(BffHost))]
+
+namespace Bff.Yarp.Tests;
+
+/// <summary>The real BFF, on a throwaway Postgres and NATS. The tests play VendorManagement.</summary>
+public class BffHost : IAsyncLifetime
+{
+    public IAlbaHost Host { get; private set; } = null!;
+
+    private readonly PostgreSqlContainer _postgres = new PostgreSqlBuilder("postgres:17").Build();
+
+    private readonly IContainer _nats = new ContainerBuilder("nats:2.15")
+        .WithCommand("-js")
+        .WithPortBinding(4222, assignRandomHostPort: true)
+        .WithWaitStrategy(Wait.ForUnixContainer().UntilMessageIsLogged("Server is ready"))
+        .Build();
+
+    private string NatsUrl => $"nats://{_nats.Hostname}:{_nats.GetMappedPublicPort(4222)}";
+
+    public async ValueTask InitializeAsync()
+    {
+        await Task.WhenAll(_postgres.StartAsync(), _nats.StartAsync());
+
+        // VendorManagement owns the streams, and the BFF waits for it.
+        await using var nats = new NatsConnection(new NatsOpts { Url = NatsUrl });
+        var jetStream = new NatsJSContext(nats);
+        await jetStream.CreateStreamAsync(new StreamConfig("VENDORS", ["vendors.>"]));
+        await jetStream.CreateStreamAsync(new StreamConfig("VENDOR-REQUESTS", ["vendor-requests.>"]));
+
+        Host = await AlbaHost.For<Program>(web => web.ConfigureServices(services =>
+                // Who's signed in comes from a header, in place of the cookie. Everything after
+                // that (policies, and what a 401 looks like) is the app's own.
+                services.PostConfigure<AuthenticationOptions>(options =>
+                    options.SchemeMap[CookieAuthenticationDefaults.AuthenticationScheme].HandlerType = typeof(HeaderSignIn))))
+            .WithConfiguration("ConnectionStrings:bff-db", _postgres.GetConnectionString())
+            .WithConfiguration("ConnectionStrings:nats", NatsUrl)
+            .WithConfiguration("Authentication:Schemes:OpenIdConnect:Authority", "http://localhost:1")
+            .StartAsync();
+    }
+
+    /// <summary>The commands sent to VendorManagement for a request, once there are this many.</summary>
+    public async Task<IReadOnlyList<JsonElement>> CommandsFor(Guid requestId, int count)
+    {
+        await using var nats = new NatsConnection(new NatsOpts { Url = NatsUrl });
+        var jetStream = new NatsJSContext(nats);
+        for (var attempt = 0; ; attempt++)
+        {
+            var found = new List<JsonElement>();
+            var consumer = await jetStream.CreateOrderedConsumerAsync("VENDORS",
+                new NatsJSOrderedConsumerOpts { FilterSubjects = ["vendors.cmd.create"] });
+            await foreach (var message in consumer.FetchNoWaitAsync<byte[]>(new NatsJSFetchOpts { MaxMsgs = 1000 }))
+            {
+                var body = JsonDocument.Parse(message.Data!).RootElement;
+                if (body.GetProperty("requestId").GetGuid() == requestId) found.Add(body);
+            }
+
+            if (found.Count >= count || attempt == 50) return found;
+            await Task.Delay(100);
+        }
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        if (Host is not null)
+        {
+            await Host.StopAsync();
+            Host.Dispose();
+        }
+
+        await _postgres.DisposeAsync();
+        await _nats.DisposeAsync();
+    }
+}
+
+/// <summary>"X-Test-User: mary SoftwareCenter Manager" is mary, with those roles. No header, nobody.</summary>
+public class HeaderSignIn(IOptionsMonitor<CookieAuthenticationOptions> options, ILoggerFactory logger, UrlEncoder encoder)
+    : CookieAuthenticationHandler(options, logger, encoder)
+{
+    public const string Header = "X-Test-User";
+
+    protected override Task<AuthenticateResult> HandleAuthenticateAsync()
+    {
+        if (Request.Headers[Header].ToString().Split(' ') is not [{ Length: > 0 } sub, .. var roles])
+            return Task.FromResult(AuthenticateResult.NoResult());
+        var identity = new ClaimsIdentity([new Claim("sub", sub), .. roles.Select(r => new Claim("role", r))], Scheme.Name);
+        return Task.FromResult(AuthenticateResult.Success(new AuthenticationTicket(new ClaimsPrincipal(identity), Scheme.Name)));
+    }
+}

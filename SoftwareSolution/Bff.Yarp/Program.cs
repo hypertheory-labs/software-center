@@ -1,12 +1,18 @@
 using Bff.Yarp.Endpoints.User;
-using  Bff.Yarp.Extensions;
+using Bff.Yarp.Extensions;
+using Bff.Yarp.Intents;
 using Duende.AccessTokenManagement.OpenIdConnect;
+using JasperFx.Events.Projections;
+using Marten;
 using VendorMessages;
 using Wolverine;
 using Wolverine.Http;
+using Wolverine.Marten;
 using Wolverine.Nats;
 
 var builder = WebApplication.CreateBuilder(args);
+builder.AddNpgsqlDataSource("bff-db");
+builder.Services.AddSingleton(TimeProvider.System);
 builder.Host.UseWolverine(opts =>
 {
     opts.UseRuntimeCompilation();
@@ -17,26 +23,31 @@ builder.Host.UseWolverine(opts =>
         {
 
         });
-    
+
     opts.PublishMessage<CreateVendor>().ToNatsSubject("vendors.cmd.create");
-    
+
+    // Answers to what we asked for (Intents/).
     opts.ListenToNatsSubject("vendor-requests.evt.>")
         .UseJetStream("VENDOR-REQUESTS", "bff-api")
         .ProcessInline();
-   
-    opts.ListenToNatsSubject("vendors.evt.>")
-        .UseJetStream("VENDORS", "bff-api")
-        .ProcessInline();
-    
-    opts.ListenToNatsSubject("vendors.cmd.>")
-        .UseJetStream("VENDORS", "bff-api")
-        .ProcessInline();
+
+    // An intent and the command it sends are saved together, then the command is sent.
+    opts.Policies.AutoApplyTransactions();
+    opts.Policies.UseDurableOutboxOnAllSendingEndpoints();
 });
+builder.Services.AddMarten(opts =>
+    {
+        opts.Projections.Snapshot<Intent>(SnapshotLifecycle.Inline);
+        opts.Schema.For<Intent>().Index(i => i.UserId); // "everything Mary asked for"
+    }).UseNpgsqlDataSource()
+    .UseLightweightSessions()
+    .IntegrateWithWolverine();
 builder.Services.AddWolverineHttp();
 
 builder.AddServiceDefaults();
 builder.AddBffYarpReverseProxy();
 builder.AddAuthenticationSchemes();
+builder.Services.AddPolicies();
 builder.Services.AddOpenIdConnectAccessTokenManagement();
 builder.Services.AddProblemDetails();
 var app = builder.Build();
@@ -50,21 +61,3 @@ app.UseStatusCodePages();
 app.UseExceptionHandler();
 
 app.Run();
-
-public static class ThingHandler
-{
-    public static void Handle(VendorCreateRejected message, ILogger logger)
-    {
-        logger.LogInformation("Got a rejected message for vendor {VendorId} with reason {Reason}", message.RequestId, message.Reason);
-    }
-
-    public static void Handle(VendorCreateAccepted message, ILogger logger)
-    {
-        logger.LogInformation("Got an accepted message for vendor {VendorId}", message.RequestId);
-    }
-
-    public static void Handle(VendorSummary vendor, ILogger logger)
-    {
-        logger.LogInformation("Got a vendor {VendorId} with name {Name} and url {Url}", vendor.Id, vendor.Name, vendor.Url);
-    }
-}
