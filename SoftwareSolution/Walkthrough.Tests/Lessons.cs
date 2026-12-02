@@ -86,6 +86,30 @@ public class Lessons(RunningApp app)
     }
 
     /// <summary>
+    /// "Pending" mustn't mean "forgotten". The BFF asks again by itself, then says that it's late. It never says
+    /// no, because it isn't the one that decides, and the answer still counts when it comes.
+    /// </summary>
+    [Fact]
+    public async Task If_nobody_answers_you_are_told()
+    {
+        var mary = await app.Mary();
+        await mary.GoesTo("Vendors");
+        await app.Stop("vendors");
+        try
+        {
+            await mary.AsksForAVendor(Vendor, Address);
+            await mary.IsTold(Vendor, "Waiting for an answer", "This is taking longer than it should.");
+        }
+        finally
+        {
+            await app.Start("vendors");
+        }
+
+        await mary.IsTold(Vendor, "Yes");
+        await mary.SeesTheVendor(Vendor); // it was asked for twice, and there's one
+    }
+
+    /// <summary>
     /// Accounts Payable is another team's, and a vendor needs an account there. We don't need it to say
     /// yes: we add the vendor, and go on asking. What can't be done yet is on the page, not in the way.
     /// </summary>

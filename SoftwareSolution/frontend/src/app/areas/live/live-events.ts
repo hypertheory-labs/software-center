@@ -10,6 +10,8 @@ export const liveEvents = eventGroup({
     subscribed: type<void>(),
     /** The whole intent, because a decided one never changes. */
     intentDecided: type<Intent>(),
+    /** Still pending, but it's late, or it isn't any more. */
+    intentChanged: type<Intent>(),
     /** Only the version, because the list will change again. */
     vendorsChanged: type<{ version: number }>(),
     /** Only which item, because it can change again and not everyone may see it. */

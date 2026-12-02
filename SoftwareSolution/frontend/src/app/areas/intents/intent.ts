@@ -9,6 +9,8 @@ export type Intent = {
   existing: string | null;
   requestedAt: string;
   decidedAt: string | null;
+  /** Still pending, and it has been for longer than it should. */
+  late: boolean;
 };
 
 /**

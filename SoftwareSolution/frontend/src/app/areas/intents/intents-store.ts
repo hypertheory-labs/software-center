@@ -30,6 +30,7 @@ export const intentsStore = signalStore(
         existing: null,
         requestedAt: new Date().toISOString(),
         decidedAt: null,
+        late: false,
       }),
     ),
     on(intentEvents.sendAgain, ({ payload }) =>
@@ -38,7 +39,7 @@ export const intentsStore = signalStore(
     on(intentEffectEvents.received, ({ payload }, state) =>
       upsertEntities(settled(state.entityMap, payload)),
     ),
-    on(liveEvents.intentDecided, ({ payload }, state) =>
+    on(liveEvents.intentDecided, liveEvents.intentChanged, ({ payload }, state) =>
       upsertEntities(settled(state.entityMap, [payload])),
     ),
     // Only while we're still waiting: the stream may have told us the answer already.

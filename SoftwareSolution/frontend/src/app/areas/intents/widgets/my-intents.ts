@@ -16,6 +16,12 @@ import { intentsStore } from '../intents-store';
           <div class="list-col-grow">
             <p>{{ describe(intent) }}</p>
             <p class="text-sm opacity-70">{{ intent.requestedAt | date: 'short' }}</p>
+            @if (intent.late) {
+              <p class="text-sm">
+                This is taking longer than it should. We still have it, so there's no need to ask
+                again.
+              </p>
+            }
             @if (intent.reason) {
               <p class="text-sm">{{ intent.reason }}</p>
             }
@@ -26,7 +32,9 @@ import { intentsStore } from '../intents-store';
             }
             @case ('pending') {
               <span class="badge badge-info">{{
-                intent.kind === 'propose-item' ? 'Waiting for a manager' : 'Waiting for an answer'
+                intent.kind === 'propose-item' && !intent.late
+                  ? 'Waiting for a manager'
+                  : 'Waiting for an answer'
               }}</span>
             }
             @case ('accepted') {

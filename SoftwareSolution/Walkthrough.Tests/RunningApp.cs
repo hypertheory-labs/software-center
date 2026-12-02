@@ -32,8 +32,11 @@ public class RunningApp : IAsyncLifetime
     {
         var builder = await DistributedApplicationTestingBuilder.CreateAsync(Assembly.Load("AppHost").EntryPoint!.DeclaringType!);
         // A minute is a long time to watch nothing happen.
-        var vendors = builder.Resources.OfType<IResourceWithEnvironment>().Single(r => r.Name == "vendors");
-        builder.CreateResourceBuilder(vendors).WithEnvironment("RemovalPatience", "00:00:08");
+        Set("vendors", "RemovalPatience", "00:00:08");
+        Set("bff", "AnswerPatience", "00:00:10");
+        void Set(string service, string name, string value) => builder
+            .CreateResourceBuilder(builder.Resources.OfType<IResourceWithEnvironment>().Single(r => r.Name == service))
+            .WithEnvironment(name, value);
 
         // Every service's log, or the results. (For the logs, run the app itself.)
         builder.Services.AddLogging(logging => logging.AddFilter(null, LogLevel.Warning));

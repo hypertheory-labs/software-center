@@ -20,6 +20,8 @@ using Wolverine.Nats;
 var builder = WebApplication.CreateBuilder(args);
 builder.AddNpgsqlDataSource("bff-db");
 builder.Services.AddSingleton(TimeProvider.System);
+builder.Services.AddSingleton(new AnswerPatience(
+    builder.Configuration.GetValue("AnswerPatience", TimeSpan.FromMinutes(2))));
 builder.Services.CritterStackDefaults(critters =>
 {
     critters.Development.GeneratedCodeMode = TypeLoadMode.Dynamic;
@@ -67,6 +69,9 @@ builder.Host.UseWolverine(opts =>
         .UseJetStream("CATALOG", "bff-catalog")
         .DeliverFrom(ConsumerConfigDeliverPolicy.All)
         .ProcessInline();
+
+    // A reminder to see if we got one (Intents/Unanswered.cs). In the database, so a restart doesn't forget it.
+    opts.LocalQueueFor<StillWaiting>().UseDurableInbox();
 
     // An intent and the command it sends are saved together, then the command is sent.
     opts.Policies.AutoApplyTransactions();

@@ -16,6 +16,7 @@ export class LiveApi {
 
       hear('subscribed', () => liveEvents.subscribed());
       hear('intent-decided', (data) => liveEvents.intentDecided(JSON.parse(data)));
+      hear('intent-changed', (data) => liveEvents.intentChanged(JSON.parse(data)));
       hear('vendors-changed', (data) => liveEvents.vendorsChanged(JSON.parse(data)));
       hear('catalog-changed', (data) => liveEvents.catalogChanged(JSON.parse(data)));
       hear('heartbeat', () => null);

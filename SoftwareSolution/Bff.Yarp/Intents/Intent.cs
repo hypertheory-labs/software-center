@@ -1,6 +1,6 @@
 namespace Bff.Yarp.Intents;
 
-// What happened to an intent. Requested first, then exactly one of the other two.
+// What happened to an intent. Requested first, then accepted or declined. It may be late in between.
 
 /// <param name="Kind">Which intent, as in its URL: "add-vendor".</param>
 /// <param name="Ask">What they asked for: the request body, as JSON.</param>
@@ -12,6 +12,12 @@ public record IntentAccepted(Guid IntentId, Guid? Made, DateTimeOffset DecidedAt
 /// <param name="Reason">Shown to the person, so written for one.</param>
 /// <param name="Existing">The id of what was already there, when that's the reason.</param>
 public record IntentDeclined(Guid IntentId, string Reason, Guid? Existing, DateTimeOffset DecidedAt);
+
+/// <summary>We asked twice, and there's no answer yet. It's still pending (Unanswered.cs).</summary>
+public record IntentLate(Guid IntentId, DateTimeOffset Since);
+
+/// <summary>It was late, and now we know it arrived: it's waiting for a person, which can take as long as it likes.</summary>
+public record IntentNotLate(Guid IntentId);
 
 public enum IntentStatus { Pending, Accepted, Declined }
 
@@ -34,11 +40,16 @@ public partial record Intent
     public Guid? Existing { get; init; }
     public DateTimeOffset RequestedAt { get; init; }
     public DateTimeOffset? DecidedAt { get; init; }
+    public DateTimeOffset? LateSince { get; init; }
 
     public static Intent Create(IntentRequested e) => new()
     {
         Id = e.IntentId, UserId = e.UserId, Kind = e.Kind, Ask = e.Ask, RequestedAt = e.RequestedAt,
     };
+
+    public Intent Apply(IntentLate e) => this with { LateSince = e.Since };
+
+    public Intent Apply(IntentNotLate _) => this with { LateSince = null };
 
     public Intent Apply(IntentAccepted e) =>
         this with { Status = IntentStatus.Accepted, Made = e.Made, DecidedAt = e.DecidedAt };

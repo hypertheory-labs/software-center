@@ -1,10 +1,14 @@
 using Bff.Yarp.Extensions;
+using Bff.Yarp.Intents;
 using Bff.Yarp.Streaming;
 using CatalogMessages;
+using JasperFx;
 using Marten;
 using Microsoft.AspNetCore.Authorization;
 using Wolverine;
+using Wolverine.ErrorHandling;
 using Wolverine.Http;
+using Wolverine.Runtime.Handlers;
 
 namespace Bff.Yarp.Catalog;
 
@@ -18,7 +22,11 @@ public record ListedItem(Guid Id, Guid VendorId, string Name, string Release, st
 /// <summary>The catalog announces an item, or that one has changed.</summary>
 public static class CatalogItemSummaryHandler
 {
-    public static OutgoingMessages Handle(CatalogItemSummary item, IDocumentSession session)
+    // Its intent can be decided, or found to be late, while we're looking.
+    public static void Configure(HandlerChain chain) => chain.OnException<ConcurrencyException>().RetryTimes(3);
+
+    public static async Task<OutgoingMessages> Handle(
+        CatalogItemSummary item, IDocumentSession session, CancellationToken cancellation)
     {
         // "Try": if what we have is as new or newer, this does nothing. So "approved" followed by a
         // late "proposed" leaves it approved.
@@ -26,7 +34,21 @@ public static class CatalogItemSummaryHandler
             new ListedItem(item.Id, item.VendorId, item.Name, item.Release, item.Description, item.Status), item.Version);
 
         // Only which one, because it can change again, and not everyone may see it.
-        return [BrowserEvent.ForEveryone("catalog-changed", new CatalogChanged(item.Id, item.Version))];
+        OutgoingMessages messages = [BrowserEvent.ForEveryone("catalog-changed", new CatalogChanged(item.Id, item.Version))];
+
+        // If we'd told whoever proposed it that it was late, it isn't now: it's only waiting for a manager.
+        if (item.Status == ItemStatus.Proposed)
+        {
+            var proposal = await session.Events.FetchForWriting<Intent>(item.Id, cancellation);
+            if (proposal.Aggregate is { Status: IntentStatus.Pending, LateSince: not null } intent)
+            {
+                var notLate = new IntentNotLate(intent.Id);
+                proposal.AppendOne(notLate);
+                messages.Add(IntentView.Changed(intent.Apply(notLate)));
+            }
+        }
+
+        return messages;
     }
 }
 

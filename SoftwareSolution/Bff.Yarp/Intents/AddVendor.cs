@@ -42,6 +42,7 @@ public static class AddVendorEndpoint
         [FromHeader(Name = "Idempotency-Key")] string? key,
         ClaimsPrincipal user,
         IDocumentSession session,
+        AnswerPatience patience,
         TimeProvider time,
         CancellationToken cancellation)
     {
@@ -75,8 +76,11 @@ public static class AddVendorEndpoint
             Results.Created($"/api/intents/{id}", IntentView.Of(Intent.Create(requested))),
             // Saved together: there's never an intent nobody was told about, or the reverse.
             MartenOps.StartStream<Intent>(id, requested),
-            [new CreateVendor(id, ask.Name, ask.Url, ask.Poc, userId)]);
+            patience.Ask(id, Command(id, ask, userId)));
     }
+
+    public static CreateVendor Command(Guid id, AddVendor ask, Guid userId) =>
+        new(id, ask.Name, ask.Url, ask.Poc, userId);
 
     public static ProblemDetails OnException(Marten.Exceptions.ExistingStreamIdCollisionException _) => Asked.AtTheSameInstant;
 

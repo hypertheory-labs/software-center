@@ -9,16 +9,21 @@ using Wolverine.Http;
 namespace Bff.Yarp.Intents;
 
 /// <summary>An intent as the person who asked sees it.</summary>
+/// <param name="Late">It's pending, and has been for longer than it should.</param>
 public record IntentView(
     Guid Id, string Kind, JsonElement Ask, string Status, string? Reason, Guid? Made, Guid? Existing,
-    DateTimeOffset RequestedAt, DateTimeOffset? DecidedAt)
+    DateTimeOffset RequestedAt, DateTimeOffset? DecidedAt, bool Late)
 {
     public static IntentView Of(Intent i) => new(
         i.Id, i.Kind, JsonDocument.Parse(i.Ask).RootElement, i.Status.ToString().ToLowerInvariant(), i.Reason, i.Made,
-        i.Existing, i.RequestedAt, i.DecidedAt);
+        i.Existing, i.RequestedAt, i.DecidedAt, i is { Status: IntentStatus.Pending, LateSince: not null });
 
     /// <summary>Tells the person who asked. A decided intent never changes, so this is all of it.</summary>
     public static BrowserEvent Decided(Intent i) => BrowserEvent.For(i.UserId, "intent-decided", Of(i));
+
+    /// <summary>It's late, or it isn't any more. Still pending.</summary>
+    /// <remarks>WHY whole, when it can change: those are minutes apart, and the browser never lets one undo a decision.</remarks>
+    public static BrowserEvent Changed(Intent i) => BrowserEvent.For(i.UserId, "intent-changed", Of(i));
 }
 
 /// <summary>

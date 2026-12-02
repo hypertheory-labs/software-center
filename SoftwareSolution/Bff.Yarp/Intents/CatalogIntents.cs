@@ -35,7 +35,7 @@ public static class ProposeItemEndpoint
     [WolverinePost("/api/intents/propose-item")]
     public static async Task<(IResult, IMartenOp, OutgoingMessages)> Post(
         ProposeItemAsk ask, [FromHeader(Name = "Idempotency-Key")] string? key, ClaimsPrincipal user,
-        IDocumentSession session, TimeProvider time, CancellationToken cancellation)
+        IDocumentSession session, AnswerPatience patience, TimeProvider time, CancellationToken cancellation)
     {
         var asked = await Asked.Check(key, Kind, ask, user, session, cancellation);
         if (asked.Answer is not null) return (asked.Answer, MartenOps.Nothing(), []);
@@ -50,8 +50,11 @@ public static class ProposeItemEndpoint
         return (
             Results.Created($"/api/intents/{asked.Id}", IntentView.Of(Intent.Create(requested))),
             MartenOps.StartStream<Intent>(asked.Id, requested),
-            [new ProposeItem(asked.Id, ask.VendorId, ask.Name, ask.Release, ask.Description ?? "", asked.UserId)]);
+            patience.Ask(asked.Id, Command(asked.Id, ask, asked.UserId)));
     }
+
+    public static ProposeItem Command(Guid id, ProposeItemAsk ask, Guid userId) =>
+        new(id, ask.VendorId, ask.Name, ask.Release, ask.Description ?? "", userId);
 
     public static ProblemDetails OnException(Marten.Exceptions.ExistingStreamIdCollisionException _) => Asked.AtTheSameInstant;
 
@@ -68,7 +71,7 @@ public static class ReviewItemEndpoint
     [WolverinePost("/api/intents/review-item")]
     public static async Task<(IResult, IMartenOp, OutgoingMessages)> Post(
         ReviewItemAsk ask, [FromHeader(Name = "Idempotency-Key")] string? key, ClaimsPrincipal user,
-        IDocumentSession session, TimeProvider time, CancellationToken cancellation)
+        IDocumentSession session, AnswerPatience patience, TimeProvider time, CancellationToken cancellation)
     {
         var asked = await Asked.Check(key, Kind, ask, user, session, cancellation);
         if (asked.Answer is not null) return (asked.Answer, MartenOps.Nothing(), []);
@@ -80,8 +83,11 @@ public static class ReviewItemEndpoint
         return (
             Results.Created($"/api/intents/{asked.Id}", IntentView.Of(Intent.Create(requested))),
             MartenOps.StartStream<Intent>(asked.Id, requested),
-            [new ReviewItem(asked.Id, ask.ItemId, ask.Approve, ask.Reason, asked.UserId)]);
+            patience.Ask(asked.Id, Command(asked.Id, ask, asked.UserId)));
     }
+
+    public static ReviewItem Command(Guid id, ReviewItemAsk ask, Guid userId) =>
+        new(id, ask.ItemId, ask.Approve, ask.Reason, userId);
 
     public static ProblemDetails OnException(Marten.Exceptions.ExistingStreamIdCollisionException _) => Asked.AtTheSameInstant;
 }
@@ -96,7 +102,7 @@ public static class RetireItemEndpoint
     [WolverinePost("/api/intents/retire-item")]
     public static async Task<(IResult, IMartenOp, OutgoingMessages)> Post(
         RetireItemAsk ask, [FromHeader(Name = "Idempotency-Key")] string? key, ClaimsPrincipal user,
-        IDocumentSession session, TimeProvider time, CancellationToken cancellation)
+        IDocumentSession session, AnswerPatience patience, TimeProvider time, CancellationToken cancellation)
     {
         var asked = await Asked.Check(key, Kind, ask, user, session, cancellation);
         if (asked.Answer is not null) return (asked.Answer, MartenOps.Nothing(), []);
@@ -105,8 +111,11 @@ public static class RetireItemEndpoint
         return (
             Results.Created($"/api/intents/{asked.Id}", IntentView.Of(Intent.Create(requested))),
             MartenOps.StartStream<Intent>(asked.Id, requested),
-            [new RetireItem(asked.Id, ask.ItemId, asked.UserId)]);
+            patience.Ask(asked.Id, Command(asked.Id, ask, asked.UserId)));
     }
+
+    public static RetireItem Command(Guid id, RetireItemAsk ask, Guid userId) =>
+        new(id, ask.ItemId, userId);
 
     public static ProblemDetails OnException(Marten.Exceptions.ExistingStreamIdCollisionException _) => Asked.AtTheSameInstant;
 }

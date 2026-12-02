@@ -30,7 +30,7 @@ public static class RemoveVendorEndpoint
     [WolverinePost("/api/intents/remove-vendor")]
     public static async Task<(IResult, IMartenOp, OutgoingMessages)> Post(
         RemoveVendorAsk ask, [FromHeader(Name = "Idempotency-Key")] string? key, ClaimsPrincipal user,
-        IDocumentSession session, TimeProvider time, CancellationToken cancellation)
+        IDocumentSession session, AnswerPatience patience, TimeProvider time, CancellationToken cancellation)
     {
         var asked = await Asked.Check(key, Kind, ask, user, session, cancellation);
         if (asked.Answer is not null) return (asked.Answer, MartenOps.Nothing(), []);
@@ -39,8 +39,11 @@ public static class RemoveVendorEndpoint
         return (
             Results.Created($"/api/intents/{asked.Id}", IntentView.Of(Intent.Create(requested))),
             MartenOps.StartStream<Intent>(asked.Id, requested),
-            [new RemoveVendor(asked.Id, ask.VendorId, asked.UserId)]);
+            patience.Ask(asked.Id, Command(asked.Id, ask, asked.UserId)));
     }
+
+    public static RemoveVendor Command(Guid id, RemoveVendorAsk ask, Guid userId) =>
+        new(id, ask.VendorId, userId);
 
     public static ProblemDetails OnException(Marten.Exceptions.ExistingStreamIdCollisionException _) => Asked.AtTheSameInstant;
 }
