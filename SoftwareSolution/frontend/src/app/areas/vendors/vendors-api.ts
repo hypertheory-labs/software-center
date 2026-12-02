@@ -1,7 +1,14 @@
 import { HttpClient } from '@angular/common/http';
 import { inject } from '@angular/core';
 
-export type Vendor = { id: string; name: string; url: string; domain: string; since: number };
+export type Vendor = {
+  id: string;
+  name: string;
+  url: string;
+  domain: string;
+  since: number;
+  canBePaid: boolean;
+};
 export type VendorList = { version: number; vendors: Vendor[] };
 
 /** The body of an add-vendor intent. listVersion is the list they were looking at. */

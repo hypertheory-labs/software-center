@@ -11,13 +11,16 @@ using Wolverine.Runtime.Handlers;
 namespace Bff.Yarp.Vendors;
 
 /// <summary>We heard about a vendor we didn't have.</summary>
-public record VendorListed(Guid VendorId, string Name, string Url, string Domain);
+public record VendorListed(Guid VendorId, string Name, string Url, string Domain, bool CanBePaid = false);
+
+/// <summary>We heard that a vendor we have can now be paid.</summary>
+public record VendorBecamePayable(Guid VendorId);
 
 /// <summary>We heard that a vendor is gone. We may not have heard of it yet.</summary>
 public record VendorUnlisted(Guid VendorId);
 
 /// <param name="Since">The version of the list this vendor first appeared in.</param>
-public record ListedVendor(Guid Id, string Name, string Url, string Domain, int Since);
+public record ListedVendor(Guid Id, string Name, string Url, string Domain, int Since, bool CanBePaid = false);
 
 /// <summary>The vendors, as far as the BFF has heard. Built from its events.</summary>
 /// <remarks>
@@ -35,7 +38,7 @@ public partial record VendorList
 
     public Guid Id { get; init; }
 
-    /// <summary>Goes up by one with each vendor added or removed. Version 0 is the empty list.</summary>
+    /// <summary>Goes up by one each time a vendor is added, removed, or can now be paid. Version 0 is the empty list.</summary>
     public int Version { get; init; }
 
     public IReadOnlyList<ListedVendor> Vendors { get; init; } = [];
@@ -50,7 +53,12 @@ public partial record VendorList
 
     public VendorList Apply(IEvent<VendorListed> e) => this with
     {
-        Vendors = [.. Vendors, new ListedVendor(e.Data.VendorId, e.Data.Name, e.Data.Url, e.Data.Domain, (int)e.Version)],
+        Vendors = [.. Vendors, new ListedVendor(e.Data.VendorId, e.Data.Name, e.Data.Url, e.Data.Domain, (int)e.Version, e.Data.CanBePaid)],
+    };
+
+    public VendorList Apply(VendorBecamePayable e) => this with
+    {
+        Vendors = [.. Vendors.Select(v => v.Id == e.VendorId ? v with { CanBePaid = true } : v)],
     };
 
     public VendorList Apply(VendorUnlisted e) => this with
@@ -60,7 +68,7 @@ public partial record VendorList
     };
 }
 
-/// <summary>VendorManagement announces a vendor, or that one is gone, and our list follows.</summary>
+/// <summary>VendorManagement announces a vendor, or that one can be paid, or is gone, and our list follows.</summary>
 public static class VendorListHandler
 {
     // Two announcements at once: the second save fails, and trying again puts it after the
@@ -73,9 +81,14 @@ public static class VendorListHandler
     public static async Task<OutgoingMessages> Handle(VendorSummary vendor, IDocumentSession session, CancellationToken cancellation)
     {
         var list = await session.Events.FetchForWriting<VendorList>(VendorList.TheOne, cancellation);
-        // NATS may deliver it twice, or after the news that it's gone.
-        if (list.Aggregate is { } now && (now.Gone.Contains(vendor.Id) || now.Vendors.Any(v => v.Id == vendor.Id))) return [];
-        return Changed(list, new VendorListed(vendor.Id, vendor.Name, vendor.Url, vendor.Domain));
+        // NATS may deliver these twice, or out of order, or after the news that it's gone.
+        if (list.Aggregate?.Gone.Contains(vendor.Id) == true) return [];
+        var listed = list.Aggregate?.Vendors.FirstOrDefault(v => v.Id == vendor.Id);
+        if (listed is null)
+            return Changed(list, new VendorListed(vendor.Id, vendor.Name, vendor.Url, vendor.Domain, vendor.CanBePaid));
+
+        // WHY no version to compare: this is all that can change so far, and it never changes back.
+        return vendor.CanBePaid && !listed.CanBePaid ? Changed(list, new VendorBecamePayable(vendor.Id)) : [];
     }
 
     public static async Task<OutgoingMessages> Handle(VendorGone vendor, IDocumentSession session, CancellationToken cancellation)

@@ -22,6 +22,9 @@ import { RemoveVendor } from './widgets/remove-vendor';
               <a class="link" [href]="vendor.url" target="_blank" rel="noopener">{{
                 vendor.domain
               }}</a>
+              @if (!vendor.canBePaid) {
+                <span class="badge badge-warning">Can't be paid yet</span>
+              }
               @if (auth.isSoftwareCenterManager()) {
                 <app-remove-vendor [vendor]="vendor" />
               }
