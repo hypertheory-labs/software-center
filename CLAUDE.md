@@ -9,9 +9,10 @@ It's read more than it's run, so plain code beats clever code, and each commit s
 
 - `notes/services.md`: how the services talk, with the NATS subjects. A new flow gets a Mermaid diagram here.
 - `notes/guide.md`: when to use an intent and when an ordinary request is better, and what's unsure.
-- `notes/backlog.md`: known gaps. `notes/requirements.md`: where it *might* go. Don't build ahead into it.
-- `notes/critter-stack-questions.md`: what we couldn't settle about Marten, Wolverine or Bobcat, with versions, what
-  we saw and what we did.
+- `notes/requirements.md`: where it *might* go. Don't build ahead into it.
+- `notes/start-here.md`: for someone reviewing it.
+- GitHub issues: `gap` (not right yet), `design` (would you do it this way?), `enhancement`, and `critter-stack` (what we
+  couldn't settle about Marten, Wolverine or Bobcat, with versions, what we saw and what we did).
 - `Walkthrough.Tests`: the ideas as browser tests, one lesson each.
 
 Keep them true when the code changes.

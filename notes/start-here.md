@@ -27,35 +27,21 @@ All in `SoftwareSolution`.
 
 ## What we'd most like to know
 
+Each of these is an issue on this repository, so you can answer there. One line is plenty.
+
 **About how we use the Critter Stack**
 
-1. **Is the messaging set up the way you'd do it?** A durable inbox and outbox in the services, and
-   `ProcessInline()` with no inbox in the BFF. We had this wrong for a while and nothing told us.
-   ([Question 6](critter-stack-questions.md#6-a-durable-outbox-that-isnt-without-a-word))
-2. **Should removing a vendor be a Wolverine `Saga`?** We put it in the vendor's own events, with a scheduled message
-   as the timeout.
-3. **Is Catalog a good use of DCB?** "No active items, and no new ones" is decided over every event tagged with the
-   vendor.
-4. **Is there less code in here somewhere?** The answer handlers in `Bff.Yarp/Intents` are nearly the same, and we remember
-   every no as an event, so that an old request delivered again can't turn into a yes.
+- Is the messaging set up the way you'd do it? We had this wrong for a while and nothing told us. ([#7](https://github.com/hypertheory-labs/software-center/issues/7), [#6](https://github.com/hypertheory-labs/software-center/issues/6))
+- Should removing a vendor be a Wolverine `Saga`? ([#8](https://github.com/hypertheory-labs/software-center/issues/8))
+- Is closing a vendor a good use of DCB? ([#9](https://github.com/hypertheory-labs/software-center/issues/9))
+- Is there less code in here somewhere? ([#10](https://github.com/hypertheory-labs/software-center/issues/10))
 
 **About the idea**
 
-5. **Is one BFF per app, each with its own intents, the right home for them?** We think so, and that one orchestrator for
-   all of them would be a service bus. ([guide.md](guide.md#where-intents-live))
-6. **Is the line in the right place?** [guide.md](guide.md) says when we'd use an intent, and when an ordinary request
-   is better.
-7. **Who looks at a request that's late?** We tell the person and log an error, and then there's nothing to help whoever
-   goes looking.
+- Is one BFF per app, each with its own intents, the right home for them? ([#11](https://github.com/hypertheory-labs/software-center/issues/11))
+- Who looks at a request that nobody answered? ([#12](https://github.com/hypertheory-labs/software-center/issues/12))
 
-The smaller things we ran into, with versions and what we saw, are in
-[critter-stack-questions.md](critter-stack-questions.md). Some may be bugs, and some are probably us.
+The smaller things we ran into, with versions and what we saw, are labelled [`critter-stack`](https://github.com/hypertheory-labs/software-center/issues?q=is%3Aissue+is%3Aopen+label%3Acritter-stack). Some may be
+bugs, and some are probably us. We'd rather find out here before taking any of them to your repositories.
 
-## What we know isn't right yet
-
-- `/bff/logout` is a GET.
-- There's no auth on NATS.
-- Live updates only work with one BFF.
-- Nothing tells Accounts Payable that a vendor was removed.
-- The pages are plain, and the frontend has no unit tests.
-- Retiring an item is an intent, and probably shouldn't be.
+What we already know isn't right is labelled [`gap`](https://github.com/hypertheory-labs/software-center/issues?q=is%3Aissue+is%3Aopen+label%3Agap).

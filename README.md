@@ -84,9 +84,9 @@ the compiler, into `SoftwareSolution/artifacts`.
 
 - [notes/services.md](notes/services.md): how the services talk, with a diagram for each flow.
 - [notes/guide.md](notes/guide.md): when to use an intent and when not to, and what we're unsure of.
-- [notes/critter-stack-questions.md](notes/critter-stack-questions.md): what we ran into with Wolverine and Marten.
-- [notes/backlog.md](notes/backlog.md): known gaps, and what's next.
 - [notes/requirements.md](notes/requirements.md): where it might go.
+- [Issues](https://github.com/hypertheory-labs/software-center/issues): `design` is what we'd like opinions on, `critter-stack` is what we ran into with Wolverine and Marten,
+  `gap` is what we know isn't right, and `enhancement` is what might come next.
 
 ## License
 

@@ -37,7 +37,7 @@ public class VendorManagementHost : IAsyncLifetime
     /// <remarks>
     /// WHY read NATS, and not Bobcat's ThenMessageSent: for a message whose subject is computed
     /// (PublishMessagesToNatsSubject), it says "scheduled, not sent" even though the message
-    /// arrives at once (WolverineFx.Bobcat 6.67.0; see notes/critter-stack-questions.md). And the
+    /// arrives at once (WolverineFx.Bobcat 6.67.0; see issue #1). And the
     /// subjects are the contract with the BFF, so they're worth testing.
     /// </remarks>
     public async Task<IReadOnlyList<(string Subject, JsonElement Body)>> Published(string stream, string subject, int count)
