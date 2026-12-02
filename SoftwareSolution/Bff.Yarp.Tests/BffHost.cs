@@ -19,7 +19,7 @@ using Testcontainers.PostgreSql;
 
 namespace Bff.Yarp.Tests;
 
-/// <summary>The real BFF, on a throwaway Postgres and NATS. The tests play VendorManagement.</summary>
+/// <summary>The real BFF, on a throwaway Postgres and NATS. The tests play the other services.</summary>
 public class BffHost : IAsyncLifetime
 {
     public IAlbaHost Host { get; private set; } = null!;
@@ -38,11 +38,13 @@ public class BffHost : IAsyncLifetime
     {
         await Task.WhenAll(_postgres.StartAsync(), _nats.StartAsync());
 
-        // VendorManagement owns the streams, and the BFF waits for it.
+        // VendorManagement and Catalog own the streams, and the BFF waits for them.
         await using var nats = new NatsConnection(new NatsOpts { Url = NatsUrl });
         var jetStream = new NatsJSContext(nats);
         await jetStream.CreateStreamAsync(new StreamConfig("VENDORS", ["vendors.>"]));
         await jetStream.CreateStreamAsync(new StreamConfig("VENDOR-REQUESTS", ["vendor-requests.>"]));
+        await jetStream.CreateStreamAsync(new StreamConfig("CATALOG", ["catalog.>"]));
+        await jetStream.CreateStreamAsync(new StreamConfig("CATALOG-REQUESTS", ["catalog-requests.>"]));
 
         Host = await AlbaHost.For<Program>(web => web.ConfigureServices(services =>
                 // Who's signed in comes from a header, in place of the cookie. Everything after
@@ -55,16 +57,17 @@ public class BffHost : IAsyncLifetime
             .StartAsync();
     }
 
-    /// <summary>The commands sent to VendorManagement for a request, once there are this many.</summary>
-    public async Task<IReadOnlyList<JsonElement>> CommandsFor(Guid requestId, int count)
+    /// <summary>The commands sent for a request, once there are this many.</summary>
+    public async Task<IReadOnlyList<JsonElement>> CommandsFor(
+        Guid requestId, int count, string stream = "VENDORS", string subject = "vendors.cmd.create")
     {
         await using var nats = new NatsConnection(new NatsOpts { Url = NatsUrl });
         var jetStream = new NatsJSContext(nats);
         for (var attempt = 0; ; attempt++)
         {
             var found = new List<JsonElement>();
-            var consumer = await jetStream.CreateOrderedConsumerAsync("VENDORS",
-                new NatsJSOrderedConsumerOpts { FilterSubjects = ["vendors.cmd.create"] });
+            var consumer = await jetStream.CreateOrderedConsumerAsync(stream,
+                new NatsJSOrderedConsumerOpts { FilterSubjects = [subject] });
             await foreach (var message in consumer.FetchNoWaitAsync<byte[]>(new NatsJSFetchOpts { MaxMsgs = 1000 }))
             {
                 var body = JsonDocument.Parse(message.Data!).RootElement;

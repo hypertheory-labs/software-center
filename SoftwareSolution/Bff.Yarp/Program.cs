@@ -1,5 +1,6 @@
 using Bff.Yarp.Endpoints.User;
 using Bff.Yarp.Extensions;
+using Bff.Yarp.Catalog;
 using Bff.Yarp.Intents;
 using Bff.Yarp.Streaming;
 using Bff.Yarp.Vendors;
@@ -7,6 +8,7 @@ using Duende.AccessTokenManagement.OpenIdConnect;
 using JasperFx.Events.Projections;
 using Marten;
 using NATS.Client.JetStream.Models;
+using CatalogMessages;
 using VendorMessages;
 using Wolverine;
 using Wolverine.Http;
@@ -28,10 +30,15 @@ builder.Host.UseWolverine(opts =>
         });
 
     opts.PublishMessage<CreateVendor>().ToNatsSubject("vendors.cmd.create");
+    opts.PublishMessage<ProposeItem>().ToNatsSubject("catalog.cmd.propose");
+    opts.PublishMessage<ReviewItem>().ToNatsSubject("catalog.cmd.review");
 
     // Answers to what we asked for (Intents/).
     opts.ListenToNatsSubject("vendor-requests.evt.>")
         .UseJetStream("VENDOR-REQUESTS", "bff-api")
+        .ProcessInline();
+    opts.ListenToNatsSubject("catalog-requests.evt.>")
+        .UseJetStream("CATALOG-REQUESTS", "bff-api")
         .ProcessInline();
 
     // New vendors, whoever asked for them (Vendors/). From the first one ever, so a BFF with
@@ -43,6 +50,12 @@ builder.Host.UseWolverine(opts =>
         .DeliverFrom(ConsumerConfigDeliverPolicy.All)
         .ProcessInline();
 
+    // The catalog, the same way (Catalog/).
+    opts.ListenToNatsSubject("catalog.evt.>")
+        .UseJetStream("CATALOG", "bff-catalog")
+        .DeliverFrom(ConsumerConfigDeliverPolicy.All)
+        .ProcessInline();
+
     // An intent and the command it sends are saved together, then the command is sent.
     opts.Policies.AutoApplyTransactions();
     opts.Policies.UseDurableOutboxOnAllSendingEndpoints();
@@ -51,6 +64,7 @@ builder.Services.AddMarten(opts =>
     {
         opts.Projections.Snapshot<Intent>(SnapshotLifecycle.Inline);
         opts.Projections.Snapshot<VendorList>(SnapshotLifecycle.Inline);
+        opts.Schema.For<ListedItem>().UseNumericRevisions(true).Index(i => i.Status);
         opts.Schema.For<Intent>().Index(i => i.UserId); // "everything Mary asked for"
     }).UseNpgsqlDataSource()
     .UseLightweightSessions()
