@@ -37,6 +37,8 @@ Use an intent if any of these is true, and an ordinary request if none are:
 - **No reply means "it might have arrived"**, never "it failed".
 - **Don't wait for somebody else's system to do your own job.** Do yours, then go on asking for theirs, and
   say what isn't ready yet.
+- **Waiting needs a limit, and the limit isn't a no.** Ask again, then say it's late. Only the one who decides can
+  say no.
 - **A copy can be old.** Know what being old can hurt. Ours may say no early, and never yes.
 - **Can it change after you send it?** If not, send all of it. If so, send its version.
 - **Undoing is a message too**, and may arrive first.
@@ -48,8 +50,7 @@ Use an intent if any of these is true, and an ordinary request if none are:
   now. Keep the line between the folders clear, in case it becomes two.
 - **What's reusable.** `/intents/` tried libraries, probably too soon. Wait until the repetition shows
   what really varies. So far: three answer handlers in `Bff.Yarp/Intents` that are nearly the same.
-- **An intent can be pending forever**, if a message fails for good. One way: after a while, send the
-  same command again (which is safe), and if there's still nothing, tell the person we're looking into
-  it. Somebody then has to look: dead letters, perhaps in CritterWatch.
+- **Who looks at a late intent.** The person is told, and there's an error in the log. Somebody then has to look:
+  dead letters, perhaps in CritterWatch. Nothing here helps them yet.
 - **Remembering every no** (`VendorRefused`, `ProposalRefused`) is right, but a lot of code for something
   rare. A class version could leave it out.

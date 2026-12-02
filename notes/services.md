@@ -196,6 +196,37 @@ sequenceDiagram
 - **The same request gets the same answer**, so the noes are remembered too. Otherwise an old request,
   delivered again after a domain is freed, would turn its no into a yes.
 
+## When nobody answers
+
+The BFF saves a reminder along with every intent. When it comes, either there's been an answer or there hasn't.
+
+```mermaid
+sequenceDiagram
+    participant B as Browser
+    participant E as BFF
+    participant V as VendorManagement
+    B->>E: POST /api/intents/add-vendor (key: A)
+    Note over E: saves the intent, the command and a reminder together
+    E-->>B: 201, pending
+    E-xV: CreateVendor A
+    Note over E: two minutes later: still pending
+    E-xV: CreateVendor A, exactly the same
+    Note over E: two more: still pending. It's late, and that's logged as an error
+    E-->>B: intent-changed: "This is taking longer than it should."
+    Note over V: somebody fixes it
+    V->>E: accepted
+    E-->>B: intent-decided
+```
+
+- **Asking again is safe** because the same request gets the same answer. If the first one arrived after all,
+  there's still one vendor.
+- **Late isn't no.** The BFF doesn't decide, so it can't give up for VendorManagement. If it said no, and the
+  request was only waiting in NATS, the vendor would turn up anyway.
+- **Waiting for a person isn't late.** Once Catalog has announced a proposed item, it can wait for a manager as
+  long as it likes. If it was late getting there, it stops being late then.
+- **It asks again once, not forever.** NATS keeps a request for a service that's down, so more copies wouldn't
+  help. After that it needs a person, which is what the error in the log is for.
+
 ## When something crashes
 
 "Saved first, then sent" has to be true at both ends, or a crash in the middle loses a message.
