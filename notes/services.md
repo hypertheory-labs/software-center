@@ -96,6 +96,43 @@ sequenceDiagram
   so late or repeated news does no harm.
 - **Catalog has a vendor's id and nothing else about it.** The name is VendorManagement's to say.
 
+## Paying a vendor, when it's somebody else's system
+
+A vendor needs an account with Accounts Payable. That's another team's HTTP API (here, WireMock: what it
+says is in `AccountsPayable/mappings`).
+
+```mermaid
+sequenceDiagram
+    participant E as BFF
+    participant V as VendorManagement
+    participant A as Accounts Payable
+    E->>V: CreateVendor
+    Note over V: saves the vendor and "open an account" together
+    V->>E: accepted, and vendors.evt.{id}.created
+    Note over E: on the list: "Can't be paid yet"
+    loop until there's an answer: after 1s, 5s, 30s, then every minute
+        V->>A: PUT /vendor-accounts/{vendorId}
+    end
+    alt yes
+        A-->>V: the account number
+        Note over V: saves the number
+        V->>E: vendors.evt.{id}.payable (VendorSummary, CanBePaid)
+        Note over E: the list moves on a version
+    else no (a 4xx)
+        A-->>V: refused
+        Note over V: to the dead letters, for a person to look at
+    end
+```
+
+- **Their being down doesn't stop us.** The vendor is there at once. What can't be done with it yet is on
+  the page.
+- **No reply means "it might have worked".** So it's a `PUT` to our own id for the vendor. We don't find out
+  what happened the first time, we ask again, and there's one account either way.
+- **No transaction is open during the call.** One message makes the call, and the next saves the answer.
+- **The account number stays inside.** Everyone else is told only that the vendor can be paid.
+- **It goes from no to yes, and never back.** So an old copy can only be wrong by saying no, and nobody has to
+  compare versions.
+
 ## Removing a vendor, when no transaction covers it
 
 Only if it has no active items (approved, or waiting for a manager). VendorManagement has the vendor,
@@ -141,6 +178,7 @@ flowchart LR
     bff --> bffdb["bff-db"]
     vendors --> nats
     vendors --> software
+    vendors --> payables["accounts-payable"]
     catalog --> nats
     catalog --> catalogdb["catalog-db"]
     bffdb --> postgres

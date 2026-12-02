@@ -48,3 +48,31 @@ Catalog.CatalogItem ('stream_item.Aggregate') cannot be found".
 
 **What we'd like to know.** Could a nullable parameter mean not required? We read `?` that way, and
 expect others would.
+
+## 4. A handler can't take a typed `HttpClient`
+
+**Versions:** WolverineFx 6.67.0, with `UseRuntimeCompilation()`.
+
+**What we saw.** With `AddHttpClient<AccountsPayable>(...)`, and a handler
+`Handle(OpenPayablesAccount command, AccountsPayable payables, CancellationToken cancellation)`, handling
+failed with "Frame chain is being re-arranged, tried to set Wolverine.Runtime.Handlers.MessageFrame as the
+'Next' property on JasperFx.CodeGeneration.Services.GetServiceFromScopedContainerFrame". `CreateVendor`
+failed too, and its handler doesn't use the client: it only sends the message whose handler does.
+
+**What we did.** `AccountsPayable` is a singleton that takes `IHttpClientFactory`.
+
+**What we'd like to know.** Is it meant to work? Typed clients are how most people will have learned to do it.
+
+## 5. The application assembly was the test project
+
+**Versions:** WolverineFx 6.67.0, WolverineFx.Bobcat 6.67.0, Alba 9.0.0.
+
+**What we saw.** The specs had been passing for days. After an edit to one spec, which made it use
+`IDocumentStore` directly, every run failed with "Could not determine any valid subscribers or local
+handlers". Wolverine logged a very good warning: it had adopted the test project as the application
+assembly, and named GH-3521. Only one host is started in that process. We haven't found out what picked the
+test project, or whether that edit is the reason.
+
+**What we did.** `opts.ApplicationAssembly = typeof(Vendor).Assembly` in VendorManagement.
+
+**What we'd like to know.** Should every service set it, as a matter of course?
