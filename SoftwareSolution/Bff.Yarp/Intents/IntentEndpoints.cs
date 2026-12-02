@@ -1,6 +1,7 @@
 using System.Security.Claims;
 using System.Text.Json;
 using Bff.Yarp.Extensions;
+using Bff.Yarp.Streaming;
 using Marten;
 using Microsoft.AspNetCore.Authorization;
 using Wolverine.Http;
@@ -15,6 +16,9 @@ public record IntentView(
     public static IntentView Of(Intent i) => new(
         i.Id, i.Kind, JsonDocument.Parse(i.Ask).RootElement, i.Status.ToString().ToLowerInvariant(), i.Reason, i.Made,
         i.Existing, i.RequestedAt, i.DecidedAt);
+
+    /// <summary>Tells the person who asked. A decided intent never changes, so this is all of it.</summary>
+    public static BrowserEvent Decided(Intent i) => BrowserEvent.For(i.UserId, "intent-decided", Of(i));
 }
 
 /// <summary>

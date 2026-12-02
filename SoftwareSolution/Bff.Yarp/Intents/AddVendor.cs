@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using System.Security.Claims;
 using System.Text.Json;
 using Bff.Yarp.Extensions;
@@ -71,10 +72,11 @@ public static class AddVendorEndpoint
         if (list.At(domain) is { } taken)
         {
             var declined = new IntentDeclined(id, AlreadyListed(taken, ask), taken.Id, now);
+            var intent = Intent.Create(requested).Apply(declined);
             return (
-                Results.Created($"/api/intents/{id}", IntentView.Of(Intent.Create(requested).Apply(declined))),
+                Results.Created($"/api/intents/{id}", IntentView.Of(intent)),
                 MartenOps.StartStream<Intent>(id, requested, declined),
-                []);
+                [IntentView.Decided(intent)]); // this tab knows; their others don't
         }
 
         return (
@@ -100,16 +102,24 @@ public static class AddVendorAnswerHandler
     // The same answer can arrive twice at once; trying again finds it already decided.
     public static void Configure(HandlerChain chain) => chain.OnException<ConcurrencyException>().RetryTimes(3);
 
-    public static Events Handle(
-        VendorCreateAccepted answer, [WriteAggregate(nameof(VendorCreateAccepted.RequestId))] Intent? intent, TimeProvider time) =>
-        Waiting(intent) ? [new IntentAccepted(answer.RequestId, answer.VendorId, time.GetUtcNow())] : [];
+    public static (Events, OutgoingMessages) Handle(
+        VendorCreateAccepted answer, [WriteAggregate(nameof(VendorCreateAccepted.RequestId))] Intent? intent, TimeProvider time)
+    {
+        if (!Waiting(intent)) return ([], []);
+        var accepted = new IntentAccepted(intent.Id, answer.VendorId, time.GetUtcNow());
+        return ([accepted], [IntentView.Decided(intent.Apply(accepted))]);
+    }
 
-    public static Events Handle(
-        VendorCreateRejected answer, [WriteAggregate(nameof(VendorCreateRejected.RequestId))] Intent? intent, TimeProvider time) =>
-        Waiting(intent) ? [new IntentDeclined(answer.RequestId, Say(answer, intent!), answer.ExistingVendorId, time.GetUtcNow())] : [];
+    public static (Events, OutgoingMessages) Handle(
+        VendorCreateRejected answer, [WriteAggregate(nameof(VendorCreateRejected.RequestId))] Intent? intent, TimeProvider time)
+    {
+        if (!Waiting(intent)) return ([], []);
+        var declined = new IntentDeclined(intent.Id, Say(answer, intent), answer.ExistingVendorId, time.GetUtcNow());
+        return ([declined], [IntentView.Decided(intent.Apply(declined))]);
+    }
 
     // The first answer stands. An intent we don't have was someone else's request, not ours.
-    private static bool Waiting(Intent? intent) => intent is { Status: IntentStatus.Pending };
+    private static bool Waiting([NotNullWhen(true)] Intent? intent) => intent is { Status: IntentStatus.Pending };
 
     private static string Say(VendorCreateRejected answer, Intent intent)
     {

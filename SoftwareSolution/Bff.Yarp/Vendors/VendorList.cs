@@ -1,8 +1,10 @@
+using Bff.Yarp.Streaming;
 using JasperFx;
 using JasperFx.Core;
 using JasperFx.Events;
 using Marten;
 using VendorMessages;
+using Wolverine;
 using Wolverine.ErrorHandling;
 using Wolverine.Runtime.Handlers;
 
@@ -55,11 +57,20 @@ public static class VendorSummaryHandler
         .Or<Marten.Exceptions.ExistingStreamIdCollisionException>()
         .RetryWithCooldown(50.Milliseconds(), 100.Milliseconds(), 250.Milliseconds(), 500.Milliseconds(), 1.Seconds());
 
-    public static async Task Handle(VendorSummary vendor, IDocumentSession session, CancellationToken cancellation)
+    public static async Task<OutgoingMessages> Handle(VendorSummary vendor, IDocumentSession session, CancellationToken cancellation)
     {
         var list = await session.Events.FetchForWriting<VendorList>(VendorList.TheOne, cancellation);
         // NATS may deliver it twice.
-        if (list.Aggregate?.Vendors.Any(v => v.Id == vendor.Id) == true) return;
+        if (list.Aggregate?.Vendors.Any(v => v.Id == vendor.Id) == true) return [];
         list.AppendOne(new VendorListed(vendor.Id, vendor.Name, vendor.Url, vendor.Domain));
+
+        // Only the version: the list will change again, so a copy of it would go stale.
+        // (CurrentVersion already counts the event we just appended.)
+        return [BrowserEvent.ForEveryone("vendors-changed", new VendorsChanged(list.CurrentVersion ?? 1))];
     }
 }
+
+/// <param name="Version">
+/// The list is now at least this. Less than the one you have? Ignore it: these can arrive out of order.
+/// </param>
+public record VendorsChanged(long Version);

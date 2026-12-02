@@ -1,6 +1,7 @@
 using Bff.Yarp.Endpoints.User;
 using Bff.Yarp.Extensions;
 using Bff.Yarp.Intents;
+using Bff.Yarp.Streaming;
 using Bff.Yarp.Vendors;
 using Duende.AccessTokenManagement.OpenIdConnect;
 using JasperFx.Events.Projections;
@@ -55,6 +56,7 @@ builder.Services.AddMarten(opts =>
     .UseLightweightSessions()
     .IntegrateWithWolverine();
 builder.Services.AddWolverineHttp();
+builder.Services.AddSingleton<BrowserStreams>();
 
 builder.AddServiceDefaults();
 builder.AddBffYarpReverseProxy();
@@ -67,6 +69,7 @@ app.MapDefaultEndpoints();
 app.MapReverseProxy();
 app.MapBffUserApi();
 app.MapWolverineEndpoints();
+app.MapBrowserEvents();
 app.UseAuthentication();
 app.UseAuthorization();
 app.UseStatusCodePages();
