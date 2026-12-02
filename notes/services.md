@@ -63,6 +63,40 @@ sequenceDiagram
 - **There's no `completed`.** An earlier sketch had it after `accepted`; by the time
   VendorManagement says yes, the vendor exists.
 
+## An answer that waits for a person
+
+```mermaid
+sequenceDiagram
+    participant W as Worker's browser
+    participant M as Manager's browser
+    participant E as BFF
+    participant C as Catalog
+    W->>E: POST /api/intents/propose-item (key: A)
+    E-->>W: 201, pending
+    E->>C: catalog.cmd.propose (ProposeItem A)
+    C->>E: catalog.evt.A.proposed (the item, version 1)
+    E-->>M: catalog-changed
+    Note over W,C: hours, or days
+    M->>E: POST /api/intents/review-item (key: B, approve A)
+    E-->>M: 201, pending
+    E->>C: catalog.cmd.review (ReviewItem B)
+    C->>E: catalog-requests.evt.B.accepted
+    C->>E: catalog-requests.evt.A.accepted
+    C->>E: catalog.evt.A.approved (the item, version 2)
+    E-->>M: intent-decided, B
+    E-->>W: intent-decided, A
+```
+
+(Everything between the BFF and Catalog goes through NATS: streams `CATALOG` and `CATALOG-REQUESTS`.)
+
+- **Nothing is held open while it waits.** No transaction, no lock, no request: just an intent that's
+  still pending and an item that's still proposed.
+- **A manager's decision is an intent too.** Two can decide at once. The first one counts, and the
+  other is told "It had already been approved."
+- **What Catalog announces is the whole item and its version.** Whoever keeps a copy keeps the newest,
+  so late or repeated news does no harm.
+- **Catalog has a vendor's id and nothing else about it.** The name is VendorManagement's to say.
+
 ## What runs
 
 ```mermaid
@@ -73,6 +107,9 @@ flowchart LR
     bff --> bffdb["bff-db"]
     vendors --> nats
     vendors --> software
+    catalog --> nats
+    catalog --> catalogdb["catalog-db"]
     bffdb --> postgres
     software --> postgres
+    catalogdb --> postgres
 ```
