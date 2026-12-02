@@ -56,12 +56,10 @@ public static class AddVendorEndpoint
         var userId = user.Id();
         var json = JsonSerializer.Serialize(ask, JsonSerializerOptions.Web);
 
-        // NOT DONE: two copies of one request at the same instant. Both find nothing here, the
-        // second fails to save (a 500), and sending it again gets the 200 below.
         if (await session.LoadAsync<Intent>(id, cancellation) is { } existing)
             return Only(existing.UserId == userId && existing.Kind == Kind && existing.Ask == json
                 ? Results.Ok(IntentView.Of(existing))
-                : Results.Problem("Something else was already asked for with this Idempotency-Key.", statusCode: 409));
+                : Results.Problem("Something else was already asked for with this Idempotency-Key.", statusCode: 422));
 
         var now = time.GetUtcNow();
         var requested = new IntentRequested(id, userId, Kind, json, now);
@@ -85,6 +83,16 @@ public static class AddVendorEndpoint
             MartenOps.StartStream<Intent>(id, requested),
             [new CreateVendor(id, ask.Name, ask.Url, ask.Poc, userId)]);
     }
+
+    // Two copies at the same instant: both found nothing above, and this one lost. Sending it
+    // again gets the 200. (409 for this and 422 for a reused key is what Wolverine's
+    // [DeduplicatedWithResponse] does. We don't need that: it would repeat the first response,
+    // "pending", and the intent can say what's happened since.)
+    public static ProblemDetails OnException(Marten.Exceptions.ExistingStreamIdCollisionException _) => new()
+    {
+        Status = 409,
+        Detail = "This is already being handled. Send it again to see how it's going.",
+    };
 
     private static string AlreadyListed(ListedVendor taken, AddVendor ask) => ask.ListVersion < taken.Since
         ? $"{taken.Name} was added at {taken.Domain} while you were filling this in."

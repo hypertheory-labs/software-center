@@ -1,3 +1,4 @@
+using System.Net.Http.Json;
 using Alba;
 using Bff.Yarp.Extensions;
 using Bff.Yarp.Intents;
@@ -75,9 +76,29 @@ public class AddingAVendor(BffHost app)
         await Post(Mary, 201);
         await Post(Mary, 200);
 
-        await Post(Mary, 409, Ask with { Name = "Something else" });
-        await Post(Sue, 409);
+        await Post(Mary, 422, Ask with { Name = "Something else" });
+        await Post(Sue, 422);
 
+        Assert.Single(await app.CommandsFor(_id, 1));
+    }
+
+    // A double-click. One is a 201. The others find it already there, or (if it's still being
+    // saved) are told so; sending one of those again gets the 200.
+    [Fact]
+    public async Task Copies_sent_at_the_same_instant_ask_once()
+    {
+        var statuses = await Task.WhenAll(Enumerable.Range(0, 8).Select(async _ =>
+        {
+            var request = new HttpRequestMessage(HttpMethod.Post, "/api/intents/add-vendor") { Content = JsonContent.Create(Ask) };
+            request.Headers.Add("Idempotency-Key", _id.ToString());
+            request.Headers.Add(HeaderSignIn.Header, Mary);
+            return (int)(await app.Host.Server.CreateClient().SendAsync(request, TestContext.Current.CancellationToken)).StatusCode;
+        }));
+
+        Assert.Single(statuses, 201);
+        Assert.All(statuses, s => Assert.Contains(s, new[] { 200, 201, 409 }));
+        Assert.Contains(409, statuses); // or this didn't test what it's for
+        await Post(Mary, 200);
         Assert.Single(await app.CommandsFor(_id, 1));
     }
 
