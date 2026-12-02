@@ -18,16 +18,24 @@ public class Lessons(RunningApp app)
     {
         var mary = await app.Mary();
         var keys = new List<string>();
+        var sentAgain = new TaskCompletionSource();
         await mary.Page.RouteAsync("**/api/intents/add-vendor", async route =>
         {
             keys.Add(route.Request.Headers["idempotency-key"]);
             var reply = await route.FetchAsync(); // the server got it, and answered...
             if (keys.Count == 1) await route.AbortAsync(); // ...but the answer never made it back
-            else await route.FulfillAsync(new() { Response = reply });
+            else
+            {
+                await route.FulfillAsync(new() { Response = reply });
+                sentAgain.TrySetResult();
+            }
         });
 
         await mary.AsksForAVendor(Vendor, Address);
 
+        // She may be told before the page sends it again: the answer comes on the event stream too.
+        await mary.IsTold(Vendor, "Yes");
+        await sentAgain.Task.WaitAsync(TimeSpan.FromSeconds(15), TestContext.Current.CancellationToken);
         await mary.IsTold(Vendor, "Yes");
         await mary.SeesTheVendor(Vendor);
         Assert.Equal(2, keys.Count);
