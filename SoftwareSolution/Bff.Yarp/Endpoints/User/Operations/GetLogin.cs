@@ -11,7 +11,7 @@ public static class GetLogin
     {
         if (context.User.Identity is { IsAuthenticated: true })
             return TypedResults.Challenge(new AuthenticationProperties
-                { RedirectUri = returnUrl, IsPersistent = true }, [OpenIdConnectDefaults.AuthenticationScheme]);
+                { RedirectUri = context.BuildRedirectUrl(returnUrl), IsPersistent = true }, [OpenIdConnectDefaults.AuthenticationScheme]);
 
         var properties = new AuthenticationProperties
         {

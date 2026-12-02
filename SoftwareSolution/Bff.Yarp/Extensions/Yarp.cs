@@ -39,13 +39,13 @@ public static class YarpExtensions
 
     extension(HttpContext context)
     {
-        public string BuildRedirectUrl(string? redirectUrl)
+        /// <summary>Where to go after signing in or out: somewhere in this app, whatever the link said.</summary>
+        // WHY only paths: anyone can write a link to /bff/login. If it could name another
+        // site, our sign-in would deliver people there.
+        public string BuildRedirectUrl(string? returnUrl)
         {
-            if (string.IsNullOrEmpty(redirectUrl)) redirectUrl = "/";
-            if (redirectUrl.StartsWith('/'))
-                redirectUrl = context.Request.Scheme + "://" + context.Request.Host + context.Request.PathBase +
-                              redirectUrl;
-            return redirectUrl;
+            var path = returnUrl is ['/', ..] ? returnUrl : "/";
+            return context.Request.Scheme + "://" + context.Request.Host + context.Request.PathBase + path;
         }
     }
 }
