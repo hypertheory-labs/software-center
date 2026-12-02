@@ -57,8 +57,9 @@ public static class AddVendorEndpoint
         var now = time.GetUtcNow();
         var requested = new IntentRequested(id, userId, Kind, asked.Json, now);
 
-        // If it's on our list it exists, so we can say no without asking. We can't say yes:
-        // our list may be behind, so only VendorManagement knows.
+        // If it's on our list, we can say no without asking. If that vendor was removed a moment ago
+        // and we haven't heard, it's a wrong no, and asking again will work. A wrong yes would be
+        // worse, and we'd never know: so only VendorManagement says yes.
         var list = await session.LoadAsync<VendorList>(VendorList.TheOne, cancellation) ?? VendorList.Empty;
         if (list.At(domain) is { } taken)
         {

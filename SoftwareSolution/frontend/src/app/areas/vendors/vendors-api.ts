@@ -12,6 +12,9 @@ export type AddVendorAsk = {
   listVersion: number | null;
 };
 
+/** The body of a remove-vendor intent. */
+export type RemoveVendorAsk = { vendorId: string };
+
 export class VendorsApi {
   #client = inject(HttpClient);
 

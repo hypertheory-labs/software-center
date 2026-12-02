@@ -30,6 +30,7 @@ builder.Host.UseWolverine(opts =>
         });
 
     opts.PublishMessage<CreateVendor>().ToNatsSubject("vendors.cmd.create");
+    opts.PublishMessage<RemoveVendor>().ToNatsSubject("vendors.cmd.remove");
     opts.PublishMessage<ProposeItem>().ToNatsSubject("catalog.cmd.propose");
     opts.PublishMessage<ReviewItem>().ToNatsSubject("catalog.cmd.review");
     opts.PublishMessage<RetireItem>().ToNatsSubject("catalog.cmd.retire");
@@ -42,7 +43,7 @@ builder.Host.UseWolverine(opts =>
         .UseJetStream("CATALOG-REQUESTS", "bff-api")
         .ProcessInline();
 
-    // New vendors, whoever asked for them (Vendors/). From the first one ever, so a BFF with
+    // Vendors that are new or gone, whoever asked (Vendors/). From the first one ever, so a BFF with
     // an empty database builds the whole list.
     // FOR REAL: that works while NATS remembers our place and we remember the list. Lose only
     // the database, and this consumer has to be deleted too, or it carries on where it was.

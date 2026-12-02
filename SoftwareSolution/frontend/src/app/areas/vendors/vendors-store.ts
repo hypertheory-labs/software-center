@@ -36,17 +36,15 @@ export const vendorsStore = signalStore(
           ),
         ),
       ),
-      loadFailed$: events
-        .on(vendorEffectEvents.loadFailed)
-        .pipe(
-          tap(({ payload }) =>
-            errors.setError({
-              error: `Couldn't get the vendors.`,
-              feature: 'vendors',
-              originalError: payload.error,
-            }),
-          ),
+      loadFailed$: events.on(vendorEffectEvents.loadFailed).pipe(
+        tap(({ payload }) =>
+          errors.setError({
+            error: `Couldn't get the vendors.`,
+            feature: 'vendors',
+            originalError: payload.error,
+          }),
         ),
+      ),
     }),
   ),
 );

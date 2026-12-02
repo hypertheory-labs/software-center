@@ -138,6 +138,7 @@ public static class CatalogAnswerHandler
     {
         CatalogRejection.TurnedDown when !string.IsNullOrWhiteSpace(answer.Words) => $"A manager turned it down: {answer.Words}",
         CatalogRejection.TurnedDown => "A manager turned it down.",
+        CatalogRejection.VendorClosed => "That vendor is being removed, so it can't have new items.",
         CatalogRejection.AlreadyApproved => "It had already been approved.",
         CatalogRejection.AlreadyTurnedDown => "It had already been turned down.",
         CatalogRejection.NotApproved => "It isn't in the catalog.",

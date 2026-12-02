@@ -5,10 +5,11 @@ import { MyIntents } from '../intents/widgets/my-intents';
 import { vendorEvents } from './vendors-events';
 import { vendorsStore } from './vendors-store';
 import { AddVendor } from './widgets/add-vendor';
+import { RemoveVendor } from './widgets/remove-vendor';
 
 @Component({
   selector: 'app-vendors-page',
-  imports: [AddVendor, MyIntents],
+  imports: [AddVendor, MyIntents, RemoveVendor],
   template: `
     <div class="grid gap-8 p-4 md:grid-cols-2">
       <section>
@@ -21,6 +22,9 @@ import { AddVendor } from './widgets/add-vendor';
               <a class="link" [href]="vendor.url" target="_blank" rel="noopener">{{
                 vendor.domain
               }}</a>
+              @if (auth.isSoftwareCenterManager()) {
+                <app-remove-vendor [vendor]="vendor" />
+              }
             </li>
           }
         </ul>

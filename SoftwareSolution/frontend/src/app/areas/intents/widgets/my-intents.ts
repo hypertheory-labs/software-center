@@ -77,6 +77,8 @@ export class MyIntents {
           : 'Turn down an item';
       case 'retire-item':
         return 'Retire an item';
+      case 'remove-vendor':
+        return 'Remove a vendor';
       default:
         return intent.kind;
     }
