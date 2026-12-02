@@ -41,3 +41,13 @@ Use NGRX Signal Store (always provide at routes or globally, I don't like `@Serv
 I have an errors store, but there is no UI for it. 
 
 Prefer using Signal Forms wherever there are forms. 
+
+
+## Nice to Haves? 
+
+Just some thoughts as this takes shape:
+
+- Some real "integration" tests - I know the Aspire thing has an integration test project, I've never used Playwright in C# - would those in combination (and maybe with some Bobcat love) work for automating the browser? 
+- Trying to think of something we can add - maybe using WireMock (there is an Aspire integration, the "WebApi300" project has an example, I think)
+  - Something that is just "pass-through" - the frontend (Angular) makes a request for "/api/something", and Yarp just forwards it. (Maybe test the exchange cookie for token?)
+  - *Maybe* a fake (WireMock again?) RPC call from VendorManagement to an internal (other team) API to set up Accounts Payable for the new vendor or something?
