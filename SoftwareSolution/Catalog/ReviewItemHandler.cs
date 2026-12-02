@@ -24,7 +24,7 @@ public static class ReviewItemHandler
         // This very review decided it: we've been asked again, so same answer.
         if (item.DecidedByRequest == command.RequestId) return ([], [new CatalogRequestAccepted(command.RequestId, item.Id)]);
 
-        if (item.Status == ItemStatus.Approved) return No(CatalogRejection.AlreadyApproved);
+        if (item.Status is ItemStatus.Approved or ItemStatus.Retired) return No(CatalogRejection.AlreadyApproved);
         if (item.Status == ItemStatus.TurnedDown) return No(CatalogRejection.AlreadyTurnedDown);
 
         var now = time.GetUtcNow();

@@ -7,11 +7,12 @@ import { vendorsStore } from '../vendors/vendors-store';
 import { catalogEvents } from './catalog-events';
 import { catalogStore } from './catalog-store';
 import { ProposeItem } from './widgets/propose-item';
+import { RetireItem } from './widgets/retire-item';
 import { ReviewItem } from './widgets/review-item';
 
 @Component({
   selector: 'app-catalog-page',
-  imports: [MyIntents, ProposeItem, ReviewItem],
+  imports: [MyIntents, ProposeItem, RetireItem, ReviewItem],
   template: `
     <div class="grid gap-8 p-4 md:grid-cols-2">
       <div class="flex flex-col gap-8">
@@ -48,6 +49,9 @@ import { ReviewItem } from './widgets/review-item';
                   </p>
                   <p class="text-sm opacity-70">{{ item.description }}</p>
                 </div>
+                @if (auth.isSoftwareCenterManager()) {
+                  <app-retire-item [item]="item" />
+                }
               </li>
             } @empty {
               <li class="list-row">Nothing yet.</li>

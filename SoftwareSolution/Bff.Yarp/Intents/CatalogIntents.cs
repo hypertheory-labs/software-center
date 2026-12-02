@@ -82,7 +82,32 @@ public static class ReviewItemEndpoint
     public static ProblemDetails OnException(Marten.Exceptions.ExistingStreamIdCollisionException _) => Asked.AtTheSameInstant;
 }
 
-/// <summary>The catalog's answer arrives, to a proposal or a review, and the intent is decided.</summary>
+public record RetireItemAsk(Guid ItemId);
+
+public static class RetireItemEndpoint
+{
+    public const string Kind = "retire-item";
+
+    [Authorize(Policies.ReviewsItems)]
+    [WolverinePost("/api/intents/retire-item")]
+    public static async Task<(IResult, IMartenOp, OutgoingMessages)> Post(
+        RetireItemAsk ask, [FromHeader(Name = "Idempotency-Key")] string? key, ClaimsPrincipal user,
+        IDocumentSession session, TimeProvider time, CancellationToken cancellation)
+    {
+        var asked = await Asked.Check(key, Kind, ask, user, session, cancellation);
+        if (asked.Answer is not null) return (asked.Answer, MartenOps.Nothing(), []);
+
+        var requested = new IntentRequested(asked.Id, asked.UserId, Kind, asked.Json, time.GetUtcNow());
+        return (
+            Results.Created($"/api/intents/{asked.Id}", IntentView.Of(Intent.Create(requested))),
+            MartenOps.StartStream<Intent>(asked.Id, requested),
+            [new RetireItem(asked.Id, ask.ItemId, asked.UserId)]);
+    }
+
+    public static ProblemDetails OnException(Marten.Exceptions.ExistingStreamIdCollisionException _) => Asked.AtTheSameInstant;
+}
+
+/// <summary>The catalog's answer arrives, whichever of those it was, and the intent is decided.</summary>
 public static class CatalogAnswerHandler
 {
     // The same answer can arrive twice at once; trying again finds it already decided.
@@ -92,7 +117,7 @@ public static class CatalogAnswerHandler
         CatalogRequestAccepted answer, [WriteAggregate(nameof(CatalogRequestAccepted.RequestId))] Intent? intent, TimeProvider time)
     {
         if (!Waiting(intent)) return ([], []);
-        // Reviewing an item doesn't make one.
+        // Only proposing an item makes one.
         var made = intent.Kind == ProposeItemEndpoint.Kind ? answer.ItemId : (Guid?)null;
         var accepted = new IntentAccepted(intent.Id, made, time.GetUtcNow());
         return ([accepted], [IntentView.Decided(intent.Apply(accepted))]);
@@ -115,6 +140,8 @@ public static class CatalogAnswerHandler
         CatalogRejection.TurnedDown => "A manager turned it down.",
         CatalogRejection.AlreadyApproved => "It had already been approved.",
         CatalogRejection.AlreadyTurnedDown => "It had already been turned down.",
-        _ => "That item isn't there to review.",
+        CatalogRejection.NotApproved => "It isn't in the catalog.",
+        CatalogRejection.AlreadyRetired => "It had already been retired.",
+        _ => "We don't have that item.",
     };
 }

@@ -15,6 +15,9 @@ export type ProposeItemAsk = Omit<CatalogItem, 'id'>;
 /** The body of a review-item intent. A no needs a reason. */
 export type ReviewItemAsk = { itemId: string; approve: boolean; reason: string | null };
 
+/** The body of a retire-item intent. */
+export type RetireItemAsk = { itemId: string };
+
 export class CatalogApi {
   #client = inject(HttpClient);
 

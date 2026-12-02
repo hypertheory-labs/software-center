@@ -2,7 +2,7 @@ using CatalogMessages;
 
 namespace Catalog;
 
-// What can happen to an item: it's proposed, then a manager decides, once.
+// What can happen to an item: it's proposed, a manager decides, once, and if it was a yes it can be retired.
 
 public record ItemProposed(
     Guid ItemId, Guid VendorId, string Name, string Release, string Description, Guid ProposedBy, DateTimeOffset ProposedAt);
@@ -11,6 +11,8 @@ public record ItemProposed(
 public record ItemApproved(Guid ItemId, Guid RequestId, Guid ApprovedBy, DateTimeOffset ApprovedAt);
 
 public record ItemTurnedDown(Guid ItemId, Guid RequestId, string? Reason, Guid TurnedDownBy, DateTimeOffset TurnedDownAt);
+
+public record ItemRetired(Guid ItemId, Guid RequestId, Guid RetiredBy, DateTimeOffset RetiredAt);
 
 /// <summary>An item as it stands now. Built from its events.</summary>
 public partial record CatalogItem
@@ -24,6 +26,7 @@ public partial record CatalogItem
     public ItemStatus Status { get; init; }
     public Guid? DecidedByRequest { get; init; }
     public string? Reason { get; init; }
+    public Guid? RetiredByRequest { get; init; }
 
     public static CatalogItem Create(ItemProposed e) => new()
     {
@@ -35,13 +38,16 @@ public partial record CatalogItem
     public CatalogItem Apply(ItemTurnedDown e) =>
         this with { Status = ItemStatus.TurnedDown, DecidedByRequest = e.RequestId, Reason = e.Reason };
 
+    public CatalogItem Apply(ItemRetired e) => this with { Status = ItemStatus.Retired, RetiredByRequest = e.RequestId };
+
     /// <summary>What everyone else is told. The version is the one this will be once it's saved.</summary>
     public CatalogItemSummary Summary(int version) => new(Id, version, VendorId, Name, Release, Description, Status);
 
     /// <summary>The answer to whoever proposed it. Nothing, until a manager has decided.</summary>
     public object? AnswerToProposal() => Status switch
     {
-        ItemStatus.Approved => new CatalogRequestAccepted(Id, Id),
+        // Retired later is still a yes: the same request gets the same answer.
+        ItemStatus.Approved or ItemStatus.Retired => new CatalogRequestAccepted(Id, Id),
         ItemStatus.TurnedDown => new CatalogRequestRejected(Id, CatalogRejection.TurnedDown, Reason),
         _ => null,
     };

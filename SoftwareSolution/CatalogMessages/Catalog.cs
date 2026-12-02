@@ -15,7 +15,10 @@ public record ProposeItem(Guid RequestId, Guid VendorId, string Name, string Rel
 /// <param name="Reason">For whoever proposed it, when it's a no.</param>
 public record ReviewItem(Guid RequestId, Guid ItemId, bool Approve, string? Reason, Guid ReviewedBy);
 
-// The answer to either of those: exactly one of these, and the same one however often it's asked.
+/// <summary>A manager takes an approved item out of the catalog.</summary>
+public record RetireItem(Guid RequestId, Guid ItemId, Guid RetiredBy);
+
+// The answer to any of those: exactly one of these, and the same one however often it's asked.
 public record CatalogRequestAccepted(Guid RequestId, Guid ItemId);
 
 /// <param name="Words">What the manager said, when that's the reason.</param>
@@ -29,10 +32,16 @@ public enum CatalogRejection
     // To a review:
     AlreadyApproved,
     AlreadyTurnedDown,
+
+    // To retiring one:
+    NotApproved,
+    AlreadyRetired,
+
+    // To either of those:
     NoSuchItem,
 }
 
-public enum ItemStatus { Proposed, Approved, TurnedDown }
+public enum ItemStatus { Proposed, Approved, TurnedDown, Retired }
 
 /// <summary>What the catalog tells everyone about an item, each time it changes: all of it, as of a version.</summary>
 /// <remarks>

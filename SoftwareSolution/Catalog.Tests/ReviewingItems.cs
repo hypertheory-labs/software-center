@@ -9,7 +9,7 @@ using Wolverine.Bobcat;
 
 namespace Catalog.Tests;
 
-[BobcatFeature("Proposing and reviewing catalog items")]
+[BobcatFeature("Proposing, reviewing and retiring catalog items")]
 public class ReviewingItems : WolverineSpec
 {
     private readonly CatalogHost app;
@@ -131,6 +131,48 @@ public class ReviewingItems : WolverineSpec
         await ThenTheAnswerIs(review.RequestId, No(review.RequestId, CatalogRejection.NoSuchItem));
     }
 
+    [Fact]
+    public async Task An_approved_item_can_be_retired_and_the_earlier_answers_stay_the_same()
+    {
+        var (review, retire) = (Approve(), new RetireItem(Guid.CreateVersion7(), ItemId, Guid.NewGuid()));
+        await GivenReceived(_proposal);
+        await GivenReceived(review);
+
+        await WhenReceived(retire);
+
+        ThenEvents(typeof(ItemRetired));
+        await ThenTheAnswerIs(retire.RequestId, Yes(retire.RequestId, ItemId));
+        await ThenEveryoneIsTold(
+            Summary(1, ItemStatus.Proposed), Summary(2, ItemStatus.Approved), Summary(3, ItemStatus.Retired));
+
+        foreach (var again in new object[] { _proposal, review, retire }) await Send(again);
+        await ThenTheAnswerIs(ItemId, Yes(ItemId, ItemId), Yes(ItemId, ItemId));
+        await ThenTheAnswerIs(review.RequestId, Yes(review.RequestId, ItemId), Yes(review.RequestId, ItemId));
+        await ThenTheAnswerIs(retire.RequestId, Yes(retire.RequestId, ItemId), Yes(retire.RequestId, ItemId));
+    }
+
+    [Theory]
+    [InlineData("proposed", CatalogRejection.NotApproved)]
+    [InlineData("turned down", CatalogRejection.NotApproved)]
+    [InlineData("retired", CatalogRejection.AlreadyRetired)]
+    [InlineData("missing", CatalogRejection.NoSuchItem)]
+    public async Task Only_an_approved_item_can_be_retired(string now, CatalogRejection expected)
+    {
+        if (now != "missing") await GivenReceived(_proposal);
+        if (now == "turned down") await GivenReceived(TurnDown("No."));
+        if (now == "retired")
+        {
+            await GivenReceived(Approve());
+            await GivenReceived(new RetireItem(Guid.CreateVersion7(), ItemId, Guid.NewGuid()));
+        }
+
+        var retire = new RetireItem(Guid.CreateVersion7(), ItemId, Guid.NewGuid());
+        await WhenReceived(retire);
+
+        ThenNoEvents();
+        await ThenTheAnswerIs(retire.RequestId, No(retire.RequestId, expected));
+    }
+
     // Not a Bobcat scenario: WhileActing's other writer uses a new stream, and this race is for one.
     [Fact]
     public async Task Of_many_managers_at_once_one_decides_and_the_rest_are_told()
@@ -145,12 +187,12 @@ public class ReviewingItems : WolverineSpec
             answers.Add(Assert.Single(await app.Published("CATALOG-REQUESTS", $"catalog-requests.evt.{review.RequestId}.>", 1)).Subject);
         Assert.Single(answers, a => a.EndsWith(".accepted"));
         await ThenTheAnswerIs(ItemId, Yes(ItemId, ItemId));
+    }
 
-        async Task Send(object command)
-        {
-            await using var scope = app.Host.Services.CreateAsyncScope();
-            await scope.ServiceProvider.GetRequiredService<IMessageBus>().InvokeAsync(command);
-        }
+    private async Task Send(object command)
+    {
+        await using var scope = app.Host.Services.CreateAsyncScope();
+        await scope.ServiceProvider.GetRequiredService<IMessageBus>().InvokeAsync(command);
     }
 
     [Then("the answer to {requestId} is {answers}")]

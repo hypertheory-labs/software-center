@@ -31,7 +31,7 @@ import { intentsStore } from '../intents-store';
             }
             @case ('accepted') {
               <span class="badge badge-success">{{
-                intent.kind === 'review-item' ? 'Done' : 'Yes'
+                doing.includes(intent.kind) ? 'Done' : 'Yes'
               }}</span>
             }
             @case ('declined') {
@@ -58,6 +58,9 @@ export class MyIntents {
   protected readonly store = inject(intentsStore);
   protected readonly events = injectDispatch(intentEvents);
 
+  // "Turn down an item: Yes" would read badly.
+  protected readonly doing = ['review-item', 'retire-item', 'remove-vendor'];
+
   protected describe(intent: MyIntent) {
     switch (intent.kind) {
       case 'add-vendor': {
@@ -72,6 +75,8 @@ export class MyIntents {
         return (intent.ask as { approve: boolean }).approve
           ? 'Approve an item'
           : 'Turn down an item';
+      case 'retire-item':
+        return 'Retire an item';
       default:
         return intent.kind;
     }

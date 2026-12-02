@@ -133,6 +133,22 @@ public class CatalogItems(BffHost app)
     }
 
     [Fact]
+    public async Task Only_managers_retire_an_item_and_then_its_out_of_the_catalog()
+    {
+        await Receive(Summary(2, ItemStatus.Approved));
+        await Post(Earl, "retire-item", new RetireItemAsk(_id), 403);
+        var retire = Guid.NewGuid();
+        await Post(Mary, "retire-item", new RetireItemAsk(_id), 201, retire);
+        Assert.Single(await app.CommandsFor(retire, 1, "CATALOG", "catalog.cmd.retire"));
+
+        await Receive(new CatalogRequestAccepted(retire, _id));
+        await Receive(Summary(3, ItemStatus.Retired));
+
+        Assert.Equal("accepted", (await Get<IntentView>(Mary, $"/api/intents/{retire}")).Status);
+        Assert.False(await IsIn("/api/catalog", Alice));
+    }
+
+    [Fact]
     public async Task Old_news_about_an_item_is_ignored()
     {
         await Receive(Summary(2, ItemStatus.Approved));

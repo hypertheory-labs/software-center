@@ -32,6 +32,7 @@ builder.Host.UseWolverine(opts =>
     opts.PublishMessage<CreateVendor>().ToNatsSubject("vendors.cmd.create");
     opts.PublishMessage<ProposeItem>().ToNatsSubject("catalog.cmd.propose");
     opts.PublishMessage<ReviewItem>().ToNatsSubject("catalog.cmd.review");
+    opts.PublishMessage<RetireItem>().ToNatsSubject("catalog.cmd.retire");
 
     // Answers to what we asked for (Intents/).
     opts.ListenToNatsSubject("vendor-requests.evt.>")
