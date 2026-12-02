@@ -1,0 +1,87 @@
+# Software Center
+
+A small app for a company's software center: managers add vendors, workers propose software for the catalog, and
+managers approve it. It's a reference for [Wolverine](https://wolverinefx.io) and [Marten](https://martendb.io), and a
+place to try an idea:
+
+**People ask; they don't command.** When someone clicks "Add", the app records what they asked for (we call it an
+*intent*), another service decides, and the answer comes back when there is one. That might be in a moment, or after
+the weekend.
+
+Work in progress, and we may be wrong about some of it. If you've come to review it, read
+[notes/start-here.md](notes/start-here.md).
+
+```mermaid
+flowchart LR
+    browser["Browser (Angular)"] <--> bff["BFF: sign-in, intents, live updates"]
+    bff <--> nats(["NATS JetStream"])
+    nats <--> vendors["VendorManagement"]
+    nats <--> catalog["Catalog"]
+    vendors --> payables["Accounts Payable (a fake)"]
+```
+
+Each service has its own Postgres database.
+
+## Run it
+
+You need the .NET 11 SDK, the [Aspire CLI](https://aspire.dev), Docker, and Node (we use 26). If you've never trusted the
+.NET development certificate, run `dotnet dev-certs https --trust` once.
+
+```bash
+cd SoftwareSolution
+aspire start
+```
+
+It prints a link to the Aspire dashboard. The app is at <https://localhost:8000>. `aspire stop` stops it, and the data
+goes with it.
+
+Sign in by clicking one of the people on the login page, then the sign-in button. There are no passwords.
+
+| | Can |
+| --- | --- |
+| Alice | look at the vendors and the catalog. No roles. |
+| Earl | propose items. He works in the Software Center. |
+| Mary and Sue | do that, add and remove vendors, and review and retire items. They're managers. |
+
+To see the point of it, stop `vendors` in the dashboard, add a vendor as Mary, and start it again.
+
+## Test it
+
+The tests start what they need in Docker, so nothing has to be running. `Walkthrough.Tests` also needs Chrome. All of
+these are run from `SoftwareSolution`.
+
+```bash
+dotnet test --solution SoftwareSolution.slnx     # everything, in about three minutes
+dotnet test --project Bff.Yarp.Tests             # one project
+dotnet test --project Bff.Yarp.Tests --filter-class '*.Unanswered'
+```
+
+| Project | Tests | With |
+| --- | --- | --- |
+| `Bff.Yarp.Tests` | The BFF. The tests play the other services. | xUnit, Alba |
+| `Catalog.Tests` and `VendorManagement.Tests` | Each service by itself, as specifications. | [Bobcat](https://wolverinefx.io/guide/testing-with-bobcat.html) |
+| `Walkthrough.Tests` | The whole app in a browser. Nine lessons, one idea each. | Aspire, Playwright |
+
+The lessons are the best way to see what this is about. To watch one:
+
+```bash
+WATCH=1 dotnet test --project Walkthrough.Tests --filter-method '*Asking_twice_is_asking_once'
+```
+
+The tests log a lot of warnings while things start. The summary at the end is what counts.
+
+## Build it for release
+
+```bash
+./build-release.sh
+```
+
+Wolverine and Marten generate code. In Debug that happens as the app runs. This writes it ahead, then builds without
+the compiler, into `SoftwareSolution/artifacts`.
+
+## Read about it
+
+- [notes/services.md](notes/services.md): how the services talk, with a diagram for each flow.
+- [notes/guide.md](notes/guide.md): when to use an intent and when not to, and what we're unsure of.
+- [notes/critter-stack-questions.md](notes/critter-stack-questions.md): what we ran into with Wolverine and Marten.
+- [notes/requirements.md](notes/requirements.md): where it might go.

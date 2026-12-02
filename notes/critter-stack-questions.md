@@ -1,7 +1,7 @@
 # Questions for the Critter Stack team
 
 Things we ran into and couldn't settle ourselves. A question leaves this file when it's
-answered. (The intents experiment has its own list, in `intents/unsettled/`.)
+answered.
 
 ## 1. Bobcat says "scheduled, not sent" for computed NATS subjects
 
