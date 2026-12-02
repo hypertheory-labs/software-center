@@ -28,7 +28,8 @@ You need the .NET 11 SDK, the [Aspire CLI](https://aspire.dev), Docker, and Node
 .NET development certificate, run `dotnet dev-certs https --trust` once.
 
 ```bash
-cd SoftwareSolution
+git clone https://github.com/hypertheory-labs/software-center.git
+cd software-center/SoftwareSolution
 aspire start
 ```
 

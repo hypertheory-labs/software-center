@@ -27,6 +27,11 @@ Known gaps and ideas, until they're issues.
 
 ## Ideas
 
+- **A second app, with its own BFF**, for every employee: report a problem with some software, or ask for something that isn't
+  in the catalog. A manager deals with it in this one, and the answer finds its way back. Not necessarily Angular. Two
+  BFFs would show what they really have in common, which is what we'd need to know before making a library.
+- **One list of everything you've asked for, in every app.** A service that only listens
+  ([guide.md](guide.md#where-intents-live)). To settle first: is it a person's list, or the list for the thing they share?
 - **Auth for NATS.** Permissions are per subject, so "only the owner decides" could be enforced: only VendorManagement
   may publish `vendors.evt.>`. Users in `nats-data/nats.conf` replace the one Aspire passes as flags, so its connection
   strings stop working and each service needs its own.
