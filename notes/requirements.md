@@ -45,20 +45,19 @@ Prefer using Signal Forms wherever there are forms.
 
 ## Nice to Haves? 
 
-Just some thoughts as this takes shape:
-
-- TODO: Fix the codegen stuff for wolverine/marten 
-- - https://wolverinefx.io/guide/codegen.html#optimized-workflow
-- - https://wolverinefx.io/guide/codegen.html#recommended-pattern-dev-time-only 
-  - I have also done it in the past with a conditional package in the csproj for the runtime compilation stuff, and a `#IF Debug` or something around it. But the approach above is probably enough?
-- TODO: Transactional outbox/inboxes 
-- MAYBE: OpenApi for BFF (Scalar in Aspire?)
-- MAYBE: Headless for VendorManagement and Catalog, etc. https://wolverinefx.io/guide/configuration.html#headless-applications 
-- MAYBE: Create a "seeded" images for the Aspire postgres databases - some vendors, some items in the catalog, etc. (Just better demo...)
   
-  
-## Questions for review 
+## Thoughts of where this belongs 
 
-- Do you think having the shared messages in each feature in a class library is a good pattern, or, since this is one "app", having them all in one class library in "shared" or something?
-- - I think something like dotnet-affected in a github action would like this better, but open to whatever you've seen done. 
-- Is there anything else distributed messaging pattern wise we should/could work into this without making it too much a grab-bag of demos? 
+As we said earlier, this is a *lot* for a so-called "Bff". The biggest argument I can see for having this in another process is that any *other* BFF would be either a superset or subset of the intents. 
+
+So, maybe it *is* an orchestration layer. 
+
+Part of my original thinking here was addressing some of the things we lost when we lost server-side web applications (PHP, Rails, Web Forms, MVC, whatever) which is that sort of user-centered orchestration. I think I like what we have here much better, tbh. 
+
+I think another thing that happens - and I feel this here, too - you kind of turn the UI into a new monolith. I was always thinking with the frontend here it was a tool for SoftwareCenter folks *and* for just everyday employees. Employees would use this to create issues with software, maybe make a request for unlisted software, etc. So a frontend app that is really at least a couple apps. 
+
+What if that app (the employee facing app) was another app - maybe even React or Vue -  I don't think in that case the intents would be in common, which does make it more "bff" feeling?
+
+So, architecturally, would you have on "orchestrator" that has *all* the intentions, and a set of BFF that each use a subset of those? (I do think I'm sold on the bff always having it's own read models/reference data).
+
+Still not too sure on all this yet.
