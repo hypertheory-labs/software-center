@@ -19,3 +19,18 @@ transports disabled. The destination shows as `nats://subject/wolverine.topics.1
 
 **What we'd like to know.** Is the report wrong for topic-routed messages, or are we
 configuring something wrong? We haven't read the source or tried another transport.
+
+## 2. A message nobody handles shows up as "Serialization Failure"
+
+**Versions:** WolverineFx and WolverineFx.Nats 6.67.0, WolverineFx.Marten 6.66.1.
+
+**What we saw.** VendorManagement listened to `vendors.>`, so it received its own
+`vendors.evt.{id}.created` messages and had no handler for them. In the traces, each one is a
+failed span with the status "Serialization Failure". The log for the same trace says "No known
+handler for VendorMessages.Vendor". The payload was fine; the BFF's other messages weren't
+affected. (Unrelated to question 1.)
+
+**What we did.** VendorManagement listens only to `vendors.cmd.>` now, and the errors are gone.
+
+**What we'd like to know.** Could the span say "no handler" instead? We went looking for a
+JSON problem that wasn't there.

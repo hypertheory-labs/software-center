@@ -2,12 +2,12 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace VendorMessages;
 
-/// <summary>The part of a vendor's URL that has to be unique: its host, lowercased.</summary>
+/// <summary>The part of a vendor's URL that has to be unique: its fully qualified domain name, lowercased.</summary>
 /// <remarks>
 /// WHY here, in the shared messages: the BFF checks its own list before asking, and two
 /// versions of "the same domain" would disagree sooner or later.
-/// NOT DONE: treating www.example.com and example.com as one vendor. That's a business
-/// question nobody has answered yet.
+/// So www.example.com and example.com are two domains. The rule is there to give the
+/// feature a way to say no; nobody's business depends on it being cleverer.
 /// </remarks>
 public record WebDomain(string Value)
 {

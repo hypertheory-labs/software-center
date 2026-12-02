@@ -36,7 +36,7 @@ public class AddingVendors : WolverineSpec
         await WhenReceived(ask);
 
         ThenEvents(typeof(VendorAdded));
-        await ThenTheAnswersAre(ask, new VendorCreateAccepted(ask.RequestId, ask.RequestId));
+        await ThenTheAnswerIs(ask, new VendorCreateAccepted(ask.RequestId, ask.RequestId));
         await ThenEveryoneIsTold(new VendorSummary(ask.RequestId, 1, ask.Name, ask.Url, _domain));
         var vendor = await TheAggregate<Vendor>(ask.RequestId);
         Assert.Equal((ask.Name, _domain, ask.AddedBy, 1), (vendor!.Name, vendor.Domain, vendor.AddedBy, vendor.Version));
@@ -52,7 +52,7 @@ public class AddingVendors : WolverineSpec
         await WhenReceived(second);
 
         ThenNoEvents();
-        await ThenTheAnswersAre(second,
+        await ThenTheAnswerIs(second,
             new VendorCreateRejected(second.RequestId, VendorRejection.DomainAlreadyTaken, first.RequestId));
     }
 
@@ -67,7 +67,7 @@ public class AddingVendors : WolverineSpec
 
         ThenNoEvents();
         var yes = new VendorCreateAccepted(ask.RequestId, ask.RequestId);
-        await ThenTheAnswersAre(ask, yes, yes);
+        await ThenTheAnswerIs(ask, yes, yes);
         await ThenEveryoneIsTold(new VendorSummary(ask.RequestId, 1, ask.Name, ask.Url, _domain));
     }
 
@@ -82,7 +82,7 @@ public class AddingVendors : WolverineSpec
         await WhenReceived(ask);
 
         ThenNoEvents();
-        await ThenTheAnswersAre(ask, new VendorCreateRejected(ask.RequestId, VendorRejection.UrlNotUsable));
+        await ThenTheAnswerIs(ask, new VendorCreateRejected(ask.RequestId, VendorRejection.UrlNotUsable));
     }
 
     // Both look, and nobody has the domain yet. Then the other one saves first.
@@ -97,12 +97,12 @@ public class AddingVendors : WolverineSpec
         await WhenReceived(ask);
 
         ThenRetried();
-        await ThenTheAnswersAre(ask,
+        await ThenTheAnswerIs(ask,
             new VendorCreateRejected(ask.RequestId, VendorRejection.DomainAlreadyTaken, other.VendorId));
     }
 
-    [Then("the answers to the request are")]
-    internal async Task ThenTheAnswersAre(CreateVendor ask, params object[] answers)
+    [Then("the answer is {answers}")]
+    internal async Task ThenTheAnswerIs(CreateVendor ask, params object[] answers)
     {
         var published = await app.Published("VENDOR-REQUESTS", $"vendor-requests.evt.{ask.RequestId}.>", answers.Length);
 
@@ -113,7 +113,7 @@ public class AddingVendors : WolverineSpec
     }
 
     // Exactly once, however many times it was asked for.
-    [Then("everyone is told about the vendor, once")]
+    [Then("everyone is told, once, about {vendor}")]
     internal async Task ThenEveryoneIsTold(VendorSummary vendor)
     {
         var published = await app.Published("VENDORS", $"vendors.evt.{vendor.Id}.>", 1);
