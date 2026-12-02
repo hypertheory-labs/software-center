@@ -14,7 +14,8 @@ using Wolverine.Runtime.Handlers;
 
 namespace Bff.Yarp.Intents;
 
-public record RemoveVendorAsk(Guid VendorId);
+/// <param name="Name">What it was called on their page. See <see cref="ReviewItemAsk"/>.</param>
+public record RemoveVendorAsk(Guid VendorId, string? Name = null);
 
 /// <summary>Asks for a vendor to be removed.</summary>
 /// <remarks>

@@ -159,8 +159,8 @@ public class Lessons(RunningApp app)
         const string counted = "Done", tooLate = "It had already been approved.";
         string[] heard =
         [
-            await mary.HearsAbout("Approve an item", counted, tooLate),
-            await sue.HearsAbout("Approve an item", counted, tooLate),
+            await mary.HearsAbout($"Approve {Item}", counted, tooLate),
+            await sue.HearsAbout($"Approve {Item}", counted, tooLate),
         ];
         Assert.Equal([counted, tooLate], heard.Order());
         await earl.IsTold(Item, "Yes"); // once, whoever it was
@@ -182,7 +182,7 @@ public class Lessons(RunningApp app)
             await earl.ProposesAnItem(Vendor, Item); // costs nothing, so there's no need to wait
             await mary.GoesTo("Catalog");
             await mary.Approves(Item);
-            await mary.IsTold("We can't pay that vendor yet.", "Approve an item", "No");
+            await mary.IsTold($"Approve {Item}", "No", "We can't pay that vendor yet.");
             await earl.IsTold(Item, "Waiting for a manager"); // the no was Mary's
         }
         finally
@@ -213,7 +213,7 @@ public class Lessons(RunningApp app)
         try
         {
             await mary.RemovesTheVendor(Vendor);
-            await mary.IsTold("Remove a vendor", "We couldn't check the catalog, so nothing was removed.");
+            await mary.IsTold($"Remove {Vendor}", "We couldn't check the catalog, so nothing was removed.");
         }
         finally
         {

@@ -34,7 +34,7 @@ export class RemoveVendor {
 
   protected remove() {
     if (this.asked()) return; // a double-click
-    const ask: RemoveVendorAsk = { vendorId: this.vendor().id };
+    const ask: RemoveVendorAsk = { vendorId: this.vendor().id, name: this.vendor().name };
     this.#intents.asked({ id: crypto.randomUUID(), kind: 'remove-vendor', ask });
   }
 }

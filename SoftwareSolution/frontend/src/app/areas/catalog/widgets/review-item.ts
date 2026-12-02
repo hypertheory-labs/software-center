@@ -54,6 +54,7 @@ export class ReviewItem {
       itemId: this.item().id,
       approve,
       reason: approve ? null : this.reason().trim(),
+      name: `${this.item().name} ${this.item().release}`,
     };
     this.#intents.asked({ id: crypto.randomUUID(), kind: 'review-item', ask });
   }

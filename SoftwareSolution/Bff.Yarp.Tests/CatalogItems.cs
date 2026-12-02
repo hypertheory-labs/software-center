@@ -89,7 +89,7 @@ public class CatalogItems(BffHost app)
         await TheVendorIsListed();
         var review = Guid.NewGuid();
         await Post(Earl, "propose-item", Proposal, 201);
-        await Post(Mary, "review-item", new ReviewItemAsk(_id, true, null), 201, review);
+        await Post(Mary, "review-item", new ReviewItemAsk(_id, true, null, "Rider 2026.2"), 201, review);
 
         await Receive(new CatalogRequestAccepted(review, _id));
         await Receive(new CatalogRequestAccepted(_id, _id));

@@ -33,7 +33,10 @@ export class RetireItem {
 
   protected retire() {
     if (this.asked()) return; // a double-click
-    const ask: RetireItemAsk = { itemId: this.item().id };
+    const ask: RetireItemAsk = {
+      itemId: this.item().id,
+      name: `${this.item().name} ${this.item().release}`,
+    };
     this.#intents.asked({ id: crypto.randomUUID(), kind: 'retire-item', ask });
   }
 }

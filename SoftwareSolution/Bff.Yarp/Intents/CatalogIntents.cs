@@ -20,7 +20,11 @@ public record ProposeItemAsk(Guid VendorId, string Name, string Release, string?
 
 /// <summary>What a manager sends to decide about one.</summary>
 /// <param name="Reason">Needed for a no. Whoever proposed it will read it.</param>
-public record ReviewItemAsk(Guid ItemId, bool Approve, string? Reason);
+/// <param name="Name">
+/// What it was called on their page, so "what you've asked for" can say which, even when it's gone. Only
+/// they see it, and nothing is decided by it.
+/// </param>
+public record ReviewItemAsk(Guid ItemId, bool Approve, string? Reason, string? Name = null);
 
 /// <summary>Asks for an item. This one waits for a person, so it can be pending for days.</summary>
 public static class ProposeItemEndpoint
@@ -82,7 +86,7 @@ public static class ReviewItemEndpoint
     public static ProblemDetails OnException(Marten.Exceptions.ExistingStreamIdCollisionException _) => Asked.AtTheSameInstant;
 }
 
-public record RetireItemAsk(Guid ItemId);
+public record RetireItemAsk(Guid ItemId, string? Name = null);
 
 public static class RetireItemEndpoint
 {

@@ -71,14 +71,14 @@ export class MyIntents {
         const { name, release } = intent.ask as { name: string; release: string };
         return `Put ${name} ${release} in the catalog`;
       }
-      case 'review-item':
-        return (intent.ask as { approve: boolean }).approve
-          ? 'Approve an item'
-          : 'Turn down an item';
+      case 'review-item': {
+        const { approve, name } = intent.ask as { approve: boolean; name: string };
+        return `${approve ? 'Approve' : 'Turn down'} ${name}`;
+      }
       case 'retire-item':
-        return 'Retire an item';
+        return `Retire ${(intent.ask as { name: string }).name}`;
       case 'remove-vendor':
-        return 'Remove a vendor';
+        return `Remove ${(intent.ask as { name: string }).name}`;
       default:
         return intent.kind;
     }
