@@ -123,7 +123,7 @@ public class AddingAVendor(BffHost app)
     [Fact]
     public async Task The_first_vendors_announced_at_once_are_all_listed()
     {
-        await app.Host.Services.GetRequiredService<IDocumentStore>().Advanced.ResetAllData();
+        await app.Host.Services.GetRequiredService<IDocumentStore>().Advanced.ResetAllData(TestContext.Current.CancellationToken);
         Assert.Equal(0, (await Vendors()).Version);
         var many = Enumerable.Range(0, 5)
             .Select(n => new VendorSummary(Guid.NewGuid(), 1, $"V{n}", $"https://{n}.{_domain}", $"{n}.{_domain}")).ToArray();
