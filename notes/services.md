@@ -42,9 +42,8 @@ sequenceDiagram
 
 - **One id the whole way.** The browser's `Idempotency-Key` is the intent's id, the command's
   `RequestId`, and (if it's a yes) the vendor's id. Asking again at any step is safe.
-- **The BFF may say no, and never yes.** Its list can be behind, but vendors are only ever
-  added, so one that's on it exists. If vendors can ever be removed or change address, that
-  stops being true and the BFF's no becomes a guess.
+- **The BFF may say no, and never yes.** Its list can be behind. If the vendor in the way was removed a
+  moment ago, the no is wrong, and asking again works. A wrong yes would be worse.
 - **The list's version explains; it doesn't decide.** A taken domain is a no whatever they were
   looking at. The version says whether they could have known.
 - **The answer and the announcement can arrive in either order.** An intent can be accepted
@@ -96,6 +95,41 @@ sequenceDiagram
 - **What Catalog announces is the whole item and its version.** Whoever keeps a copy keeps the newest,
   so late or repeated news does no harm.
 - **Catalog has a vendor's id and nothing else about it.** The name is VendorManagement's to say.
+
+## Removing a vendor, when no transaction covers it
+
+Only if it has no active items (approved, or waiting for a manager). VendorManagement has the vendor,
+and Catalog has the items.
+
+```mermaid
+sequenceDiagram
+    participant V as VendorManagement
+    participant C as Catalog
+    Note over V: RemoveVendor arrives. The removal is started, with a reminder in a minute
+    V->>C: catalog.cmd.close (CloseVendor)
+    alt no active items
+        Note over C: closed to new items, in the same decision
+        C->>V: catalog.closing.{removalId}.closed
+        Note over V: removed. Everyone is told: vendors.evt.{id}.removed
+    else it has some
+        C->>V: catalog.closing.{removalId}.has-items
+        Note over V: not removed
+    else no answer in a minute
+        Note over V: not removed
+        V->>C: catalog.cmd.reopen (ReopenVendor)
+    end
+```
+
+- **Inside Catalog it's one transaction.** "None active" and "no new ones" are decided together, over
+  every event tagged with the vendor. An item proposed at that moment is either counted or refused.
+- **Between the services it's a conversation.** Each step is saved before the next message goes, and
+  each can be repeated.
+- **Undoing is a message too, and can arrive first.** Then Catalog remembers that the removal was called
+  off, and the close does nothing when it comes.
+- **For a while, the two disagree.** Catalog may be closed for a vendor that isn't removed yet, or won't
+  be. The cost is that a new item is refused for a moment. That's what we pay instead of a lock.
+- **The same request gets the same answer**, so the noes are remembered too. Otherwise an old request,
+  delivered again after a domain is freed, would turn its no into a yes.
 
 ## What runs
 
