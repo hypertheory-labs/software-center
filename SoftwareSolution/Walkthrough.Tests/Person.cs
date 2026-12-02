@@ -60,6 +60,12 @@ public class Person(IPage page)
 
     public Task SeesTheVendor(string name) => Expect(Row(name)).ToHaveCountAsync(1);
 
+    public Task SeesItCantBePaidYet(string vendor) => Expect(Row(vendor)).ToContainTextAsync("Can't be paid yet");
+
+    /// <summary>Waits, because we may be between one try and the next.</summary>
+    public Task SeesItCanBePaid(string vendor) =>
+        Expect(Row(vendor)).Not.ToContainTextAsync("Can't be paid yet", new() { Timeout = 60_000 });
+
     public Task IsWarned(string words) => Expect(page.GetByRole(AriaRole.Status).GetByText(words)).ToBeVisibleAsync();
 
     // The catalog

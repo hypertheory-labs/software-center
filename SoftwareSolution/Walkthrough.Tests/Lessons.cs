@@ -85,6 +85,29 @@ public class Lessons(RunningApp app)
         await mary.IsTold(Vendor, "Yes");
     }
 
+    /// <summary>
+    /// Accounts Payable is another team's, and a vendor needs an account there. We don't need it to say
+    /// yes: we add the vendor, and go on asking. What can't be done yet is on the page, not in the way.
+    /// </summary>
+    [Fact]
+    public async Task Their_system_is_down_and_ours_isnt()
+    {
+        var mary = await app.Mary();
+        await app.Stop("accounts-payable");
+        try
+        {
+            await mary.AsksForAVendor(Vendor, Address);
+            await mary.IsTold(Vendor, "Yes");
+            await mary.SeesItCantBePaidYet(Vendor);
+        }
+        finally
+        {
+            await app.Start("accounts-payable");
+        }
+
+        await mary.SeesItCanBePaid(Vendor); // without doing anything
+    }
+
     /// <summary>Nothing is held open while it waits: no transaction, no lock, no request. It could be days.</summary>
     [Fact]
     public async Task The_answer_can_wait_for_a_person()
