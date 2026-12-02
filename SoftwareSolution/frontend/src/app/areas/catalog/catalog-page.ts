@@ -28,6 +28,9 @@ import { ReviewItem } from './widgets/review-item';
                       {{ vendorNames()[item.vendorId] ?? '…' }}
                     </p>
                     <p class="text-sm opacity-70">{{ item.description }}</p>
+                    @if (cantBePaid().has(item.vendorId)) {
+                      <span class="badge badge-warning">Vendor can't be paid yet</span>
+                    }
                     <app-review-item [item]="item" />
                   </div>
                 </li>
@@ -77,6 +80,17 @@ export class CatalogPage {
   // either can arrive first.
   protected readonly vendorNames = computed<Record<string, string | undefined>>(() =>
     Object.fromEntries(this.#vendors.vendors().map((v) => [v.id, v.name])),
+  );
+
+  // Only a hint: Catalog decides, from what it has heard.
+  protected readonly cantBePaid = computed(
+    () =>
+      new Set(
+        this.#vendors
+          .vendors()
+          .filter((v) => !v.canBePaid)
+          .map((v) => v.id),
+      ),
   );
 
   constructor() {

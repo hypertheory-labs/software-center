@@ -3,6 +3,7 @@ using CatalogMessages;
 using JasperFx;
 using JasperFx.Events.Projections;
 using Marten;
+using NATS.Client.JetStream.Models;
 using Wolverine;
 using Wolverine.Marten;
 using Wolverine.Nats;
@@ -18,6 +19,11 @@ builder.UseWolverine(opts =>
         .UseJetStream(_ => { }); // the streams are in nats-data/streams
 
     opts.ListenToNatsSubject("catalog.cmd.>").UseJetStream("CATALOG", "catalog-api");
+
+    // Which vendors can be paid, from the first one ever (PayableVendors.cs). Nothing else about them.
+    opts.ListenToNatsSubject("vendors.evt.*.payable")
+        .UseJetStream("VENDORS", "catalog-payable-vendors")
+        .DeliverFrom(ConsumerConfigDeliverPolicy.All);
 
     opts.PublishMessagesToNatsSubject<CatalogRequestAccepted>(a => $"catalog-requests.evt.{a.RequestId}.accepted");
     opts.PublishMessagesToNatsSubject<CatalogRequestRejected>(r => $"catalog-requests.evt.{r.RequestId}.rejected");

@@ -42,6 +42,9 @@ public enum CatalogRejection
 
     // To either of those:
     NoSuchItem,
+
+    /// <summary>To approving one: its vendor can't be paid yet. It's still waiting, and can be approved later.</summary>
+    VendorCannotBePaidYet,
 }
 
 public enum ItemStatus { Proposed, Approved, TurnedDown, Retired }

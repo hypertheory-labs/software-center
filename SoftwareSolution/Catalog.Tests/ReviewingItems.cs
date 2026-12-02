@@ -4,6 +4,7 @@ using Bobcat.Runtime;
 using Bobcat.Xunit;
 using CatalogMessages;
 using Microsoft.Extensions.DependencyInjection;
+using VendorMessages;
 using Wolverine;
 using Wolverine.Bobcat;
 
@@ -28,6 +29,8 @@ public class ReviewingItems : WolverineSpec
 
     private ReviewItem Approve() => new(Guid.CreateVersion7(), ItemId, true, null, Guid.NewGuid());
     private ReviewItem TurnDown(string why) => new(Guid.CreateVersion7(), ItemId, false, why, Guid.NewGuid());
+
+    private VendorSummary ItCanBePaid => new(_proposal.VendorId, 2, "JetBrains", "https://example.com", "example.com", CanBePaid: true);
 
     private CatalogItemSummary Summary(int version, ItemStatus status) =>
         new(ItemId, version, _proposal.VendorId, "Rider", "2026.2", "An IDE", status);
@@ -64,6 +67,7 @@ public class ReviewingItems : WolverineSpec
     [Fact]
     public async Task Approving_it_answers_the_manager_and_whoever_proposed_it()
     {
+        await GivenReceived(ItCanBePaid);
         await GivenReceived(_proposal);
 
         var review = Approve();
@@ -93,6 +97,7 @@ public class ReviewingItems : WolverineSpec
     [Fact]
     public async Task The_same_requests_again_get_the_same_answers()
     {
+        await GivenReceived(ItCanBePaid);
         var review = Approve();
         await GivenReceived(_proposal);
         await GivenReceived(review);
@@ -110,6 +115,7 @@ public class ReviewingItems : WolverineSpec
     [InlineData(false, CatalogRejection.AlreadyTurnedDown)]
     public async Task The_first_review_stands(bool approved, CatalogRejection expected)
     {
+        await GivenReceived(ItCanBePaid);
         await GivenReceived(_proposal);
         await GivenReceived(approved ? Approve() : TurnDown("No."));
 
@@ -118,6 +124,41 @@ public class ReviewingItems : WolverineSpec
 
         ThenNoEvents();
         await ThenTheAnswerIs(second.RequestId, No(second.RequestId, expected));
+    }
+
+    [Fact]
+    public async Task Until_its_vendor_can_be_paid_it_cant_be_approved_and_goes_on_waiting()
+    {
+        await GivenReceived(_proposal);
+
+        var early = Approve();
+        await WhenReceived(early);
+
+        ThenEvents(typeof(ApprovalRefused));
+        var notYet = No(early.RequestId, CatalogRejection.VendorCannotBePaidYet);
+        await ThenTheAnswerIs(early.RequestId, notYet);
+        await ThenThereIsNoAnswerTo(ItemId); // whoever proposed it is still waiting
+
+        await Send(ItCanBePaid);
+        await Send(early); // the same request, so the same answer
+        await ThenTheAnswerIs(early.RequestId, notYet, notYet);
+        await ThenThereIsNoAnswerTo(ItemId);
+
+        var later = Approve();
+        await Send(later);
+        await ThenTheAnswerIs(later.RequestId, Yes(later.RequestId, ItemId));
+        await ThenTheAnswerIs(ItemId, Yes(ItemId, ItemId));
+        await ThenEveryoneIsTold(Summary(1, ItemStatus.Proposed), Summary(3, ItemStatus.Approved));
+    }
+
+    [Fact]
+    public async Task It_can_be_turned_down_whether_its_vendor_can_be_paid_or_not()
+    {
+        await GivenReceived(_proposal);
+
+        await WhenReceived(TurnDown("No."));
+
+        ThenEvents(typeof(ItemTurnedDown));
     }
 
     [Fact]
@@ -134,6 +175,7 @@ public class ReviewingItems : WolverineSpec
     [Fact]
     public async Task An_approved_item_can_be_retired_and_the_earlier_answers_stay_the_same()
     {
+        await GivenReceived(ItCanBePaid);
         var (review, retire) = (Approve(), new RetireItem(Guid.CreateVersion7(), ItemId, Guid.NewGuid()));
         await GivenReceived(_proposal);
         await GivenReceived(review);
@@ -158,6 +200,7 @@ public class ReviewingItems : WolverineSpec
     [InlineData("missing", CatalogRejection.NoSuchItem)]
     public async Task Only_an_approved_item_can_be_retired(string now, CatalogRejection expected)
     {
+        await GivenReceived(ItCanBePaid);
         if (now != "missing") await GivenReceived(_proposal);
         if (now == "turned down") await GivenReceived(TurnDown("No."));
         if (now == "retired")
@@ -177,6 +220,7 @@ public class ReviewingItems : WolverineSpec
     [Fact]
     public async Task Of_many_managers_at_once_one_decides_and_the_rest_are_told()
     {
+        await Send(ItCanBePaid);
         await Send(_proposal);
         var reviews = Enumerable.Range(0, 6).Select(_ => Approve()).ToArray();
 

@@ -4,6 +4,7 @@ using Bobcat.Runtime;
 using Bobcat.Xunit;
 using CatalogMessages;
 using Microsoft.Extensions.DependencyInjection;
+using VendorMessages;
 using Wolverine;
 using Wolverine.Bobcat;
 
@@ -28,6 +29,8 @@ public class ClosingVendors : WolverineSpec
     private static ReviewItem TurnDown(ProposeItem item) => new(Guid.CreateVersion7(), item.RequestId, false, "No.", Guid.NewGuid());
     private static RetireItem Retire(ProposeItem item) => new(Guid.CreateVersion7(), item.RequestId, Guid.NewGuid());
 
+    private VendorSummary ItCanBePaid => new(_vendor, 2, "JetBrains", "https://example.com", "example.com", CanBePaid: true);
+
     private CloseVendor Close => new(_removal, _vendor);
     private ReopenVendor Reopen => new(_removal, _vendor);
 
@@ -48,7 +51,7 @@ public class ClosingVendors : WolverineSpec
         var (waiting, approved, turnedDown, retired) = (Propose(), Propose(), Propose(), Propose());
         foreach (var command in new object[]
                  {
-                     waiting, approved, turnedDown, retired,
+                     ItCanBePaid, waiting, approved, turnedDown, retired,
                      Approve(approved), TurnDown(turnedDown), Approve(retired), Retire(retired),
                  })
             await GivenReceived(command);
@@ -67,7 +70,7 @@ public class ClosingVendors : WolverineSpec
     public async Task Once_they_are_dealt_with_it_can_be_closed()
     {
         var (first, second) = (Propose(), Propose());
-        foreach (var command in new object[] { first, second, Approve(first), TurnDown(second), Retire(first) })
+        foreach (var command in new object[] { ItCanBePaid, first, second, Approve(first), TurnDown(second), Retire(first) })
             await GivenReceived(command);
 
         await WhenReceived(Close);

@@ -103,6 +103,8 @@ public class CatalogItems(BffHost app)
     [Theory]
     [InlineData(CatalogRejection.TurnedDown, "We have three.", "A manager turned it down: We have three.")]
     [InlineData(CatalogRejection.AlreadyApproved, null, "It had already been approved.")]
+    [InlineData(CatalogRejection.VendorCannotBePaidYet, null,
+        "We can't pay that vendor yet. The item is still waiting, so you can approve it when we can.")]
     [InlineData(CatalogRejection.AlreadyTurnedDown, null, "It had already been turned down.")]
     public async Task A_no_says_why(CatalogRejection reason, string? words, string expected)
     {

@@ -34,8 +34,8 @@ export class ReviewItem {
 
   protected readonly reason = signal('');
 
-  // Already asked, from this tab or another. If the answer was no, the item is about to leave the
-  // list anyway: someone else decided it.
+  // Already asked, from this tab or another. If the answer was no, either someone else decided it, and
+  // it's about to leave the list, or its vendor can't be paid yet, and they can ask again later.
   protected readonly asked = computed(() =>
     this.#store
       .entities()
@@ -43,6 +43,7 @@ export class ReviewItem {
         (i) =>
           i.kind === 'review-item' &&
           i.status !== 'refused' &&
+          i.status !== 'declined' &&
           (i.ask as ReviewItemAsk).itemId === this.item().id,
       ),
   );

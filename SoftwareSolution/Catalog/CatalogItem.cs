@@ -10,6 +10,10 @@ public record ItemProposed(
 /// <param name="RequestId">The review that decided it, so that review can be answered again.</param>
 public record ItemApproved(Guid ItemId, Guid RequestId, Guid ApprovedBy, DateTimeOffset ApprovedAt);
 
+/// <summary>A manager said yes, and we said not yet. The item is still waiting.</summary>
+/// <remarks>WHY keep it: the reason will go away, and then the same request would get a different answer.</remarks>
+public record ApprovalRefused(Guid ItemId, Guid RequestId, CatalogRejection Reason, DateTimeOffset RefusedAt);
+
 public record ItemTurnedDown(Guid ItemId, Guid VendorId, Guid RequestId, string? Reason, Guid TurnedDownBy, DateTimeOffset TurnedDownAt);
 
 /// <summary>It was proposed when its vendor was closed to new items, so it never got to a manager.</summary>
@@ -35,6 +39,9 @@ public partial record CatalogItem
     public Guid? RetiredByRequest { get; init; }
     public CatalogRejection Rejection { get; init; } = CatalogRejection.TurnedDown;
 
+    /// <summary>Approvals we said "not yet" to, and why.</summary>
+    public IReadOnlyDictionary<Guid, CatalogRejection> RefusedApprovals { get; init; } = new Dictionary<Guid, CatalogRejection>();
+
     public static CatalogItem Create(ItemProposed e) => new()
     {
         Id = e.ItemId, VendorId = e.VendorId, Name = e.Name, Release = e.Release, Description = e.Description,
@@ -46,6 +53,11 @@ public partial record CatalogItem
     };
 
     public CatalogItem Apply(ItemApproved e) => this with { Status = ItemStatus.Approved, DecidedByRequest = e.RequestId };
+
+    public CatalogItem Apply(ApprovalRefused e) => this with
+    {
+        RefusedApprovals = new Dictionary<Guid, CatalogRejection>(RefusedApprovals) { [e.RequestId] = e.Reason },
+    };
 
     public CatalogItem Apply(ItemTurnedDown e) =>
         this with { Status = ItemStatus.TurnedDown, DecidedByRequest = e.RequestId, Reason = e.Reason };

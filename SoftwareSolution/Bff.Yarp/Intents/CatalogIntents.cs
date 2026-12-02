@@ -141,6 +141,8 @@ public static class CatalogAnswerHandler
         CatalogRejection.VendorClosed => "That vendor is being removed, so it can't have new items.",
         CatalogRejection.AlreadyApproved => "It had already been approved.",
         CatalogRejection.AlreadyTurnedDown => "It had already been turned down.",
+        CatalogRejection.VendorCannotBePaidYet =>
+            "We can't pay that vendor yet. The item is still waiting, so you can approve it when we can.",
         CatalogRejection.NotApproved => "It isn't in the catalog.",
         CatalogRejection.AlreadyRetired => "It had already been retired.",
         _ => "We don't have that item.",
