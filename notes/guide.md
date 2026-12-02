@@ -30,6 +30,27 @@ Use an intent if any of these is true, and an ordinary request if none are:
 | Retire an item | Probably not | One service, at once, nobody to wait for. It is one today |
 | Change a vendor's contact | No | Same. Not built |
 
+## Where intents live
+
+Each app has its own BFF, with its own intents and its own copies of what it needs to show. Who may ask, the early no, and
+how a no is worded all belong to the app. Two apps that ask for the same thing send the same command, and the service
+that decides doesn't care who asked.
+
+**Not one orchestrator with every intent in it.** It would know every command of every service, and change with every new
+feature. That's an enterprise service bus. The BFF doesn't orchestrate: it remembers what was asked, asks again, and says
+what came of it. When services have to agree (removing a vendor), the one that owns the decision runs the conversation.
+
+If people need one list of what they've asked for in every app, that can be a service that **listens**. Each BFF
+announces what was asked and what came of it, and the list is a copy, like any other. Two questions keep it honest:
+
+- If it's down, can everything still be asked for and decided?
+- Can someone add a new kind of intent without changing it?
+
+If either answer is no, it has become the bus.
+
+**It doesn't put things in order, either.** When two requests affect each other, the order belongs to whoever owns what they
+both change. If nobody does, that's the missing service.
+
 ## What we'd tell someone starting
 
 - **Nobody else's service joins your transaction.** Inside a service, transactions are still great.
@@ -45,9 +66,7 @@ Use an intent if any of these is true, and an ordinary request if none are:
 
 ## What we're not sure about
 
-- **The BFF is two things.** One is a BFF: sign-in, cookies, the event stream, forwarding. The other
-  remembers what people asked for and what came of it, and is more of an orchestrator. One process for
-  now. Keep the line between the folders clear, in case it becomes two.
+- **One list of everything you've asked for, across apps.** See above. We like it, and haven't built it.
 - **What's reusable.** `/intents/` tried libraries, probably too soon. Wait until the repetition shows
   what really varies. So far: three answer handlers in `Bff.Yarp/Intents` that are nearly the same.
 - **Who looks at a late intent.** The person is told, and there's an error in the log. Somebody then has to look:

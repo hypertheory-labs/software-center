@@ -41,7 +41,8 @@ All in `SoftwareSolution`.
 
 **About the idea**
 
-5. **Does the intent belong in a BFF?** It's a lot for one, and may really be an orchestrator.
+5. **Is one BFF per app, each with its own intents, the right home for them?** We think so, and that one orchestrator for
+   all of them would be a service bus. ([guide.md](guide.md#where-intents-live))
 6. **Is the line in the right place?** [guide.md](guide.md) says when we'd use an intent, and when an ordinary request
    is better.
 7. **Who looks at a request that's late?** We tell the person and log an error, and then there's nothing to help whoever
