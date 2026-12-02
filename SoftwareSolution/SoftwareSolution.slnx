@@ -13,6 +13,7 @@
     <Project Path="ServiceDefaults/ServiceDefaults.csproj" />
   </Folder>
   <Folder Name="/Users/" />
+  <Project Path="Walkthrough.Tests/Walkthrough.Tests.csproj" />
   <Folder Name="/Vendors/">
     <Project Path="VendorManagement.Tests/VendorManagement.Tests.csproj" />
     <Project Path="VendorManagement/VendorManagement.csproj" />

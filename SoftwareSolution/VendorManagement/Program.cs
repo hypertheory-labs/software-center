@@ -12,6 +12,8 @@ var builder = WebApplication.CreateBuilder(args);
 builder.AddServiceDefaults();
 builder.AddNpgsqlDataSource("software");
 builder.Services.AddSingleton(TimeProvider.System);
+builder.Services.AddSingleton(new RemovalPatience(
+    builder.Configuration.GetValue("RemovalPatience", TimeSpan.FromMinutes(1))));
 builder.UseWolverine(opts =>
 {
     opts.UseNats(builder.Configuration.GetConnectionString("nats") ??

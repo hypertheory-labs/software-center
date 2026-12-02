@@ -1,6 +1,5 @@
 using CatalogMessages;
 using JasperFx;
-using JasperFx.Core;
 using VendorMessages;
 using Wolverine;
 using Wolverine.ErrorHandling;
@@ -11,6 +10,9 @@ namespace VendorManagement;
 
 /// <summary>Reminds us to stop waiting for Catalog.</summary>
 public record RemovalTookTooLong(Guid VendorId, Guid RemovalId);
+
+/// <summary>How long we wait for Catalog before giving up on a removal.</summary>
+public record RemovalPatience(TimeSpan Value);
 
 /// <summary>Removing a vendor: a saga, because no transaction covers us and Catalog.</summary>
 /// <remarks>
@@ -26,8 +28,6 @@ public record RemovalTookTooLong(Guid VendorId, Guid RemovalId);
 /// </remarks>
 public static class RemoveVendorHandler
 {
-    public static readonly TimeSpan Patience = 1.Minutes();
-
     // Two of these messages at once, for one vendor: the second save fails, and trying again finds
     // what the first one did.
     public static void Configure(HandlerChain chain) => chain.OnException<ConcurrencyException>().RetryTimes(5);
@@ -35,6 +35,7 @@ public static class RemoveVendorHandler
     public static (Events, OutgoingMessages) Handle(
         RemoveVendor command,
         [WriteAggregate(nameof(RemoveVendor.VendorId), Required = false)] Vendor? vendor,
+        RemovalPatience patience,
         TimeProvider time)
     {
         var removal = command.RequestId;
@@ -51,7 +52,7 @@ public static class RemoveVendorHandler
             return Refuse(vendor, removal, VendorRemovalRejection.AlreadyBeingRemoved, time);
 
         OutgoingMessages messages = [new CloseVendor(removal, vendor.Id)];
-        messages.Delay(new RemovalTookTooLong(vendor.Id, removal), Patience);
+        messages.Delay(new RemovalTookTooLong(vendor.Id, removal), patience.Value);
         return ([new VendorRemovalStarted(vendor.Id, removal, command.RemovedBy, time.GetUtcNow())], messages);
     }
 
