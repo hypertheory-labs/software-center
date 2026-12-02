@@ -22,8 +22,13 @@
       <PackageReference Include="WolverineFx.Http" Version="6.67.0" />
       <PackageReference Include="WolverineFx.Nats" Version="6.67.0" />
       <PackageReference Include="WolverineFx.Marten" Version="6.67.0" />
-      <PackageReference Include="WolverineFx.RuntimeCompilation" Version="6.67.0" />
       <PackageReference Include="Yarp.ReverseProxy" Version="2.3.0" />
+    </ItemGroup>
+
+    <!-- The compiler for Wolverine's and Marten's generated code. Just having it here turns it on, so it's only here in
+         Debug. A Release build needs the code written first: see build-release.sh. -->
+    <ItemGroup Condition="'$(Configuration)' == 'Debug'">
+      <PackageReference Include="WolverineFx.RuntimeCompilation" Version="6.67.0" />
     </ItemGroup>
 
 </Project>

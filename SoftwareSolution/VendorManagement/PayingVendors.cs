@@ -19,11 +19,7 @@ public record PayablesAccountIsOpen(Guid VendorId, string AccountNumber);
 public class PayablesRefused(HttpStatusCode status) : Exception($"Accounts Payable said no: {(int)status}");
 
 /// <summary>Another team's API. It can be down, or slow, and it can't join our transaction.</summary>
-/// <remarks>
-/// WHY a factory, and not a typed HttpClient: Wolverine couldn't generate a handler that takes one
-/// (6.67.0; see notes/critter-stack-questions.md).
-/// </remarks>
-public class AccountsPayable(IHttpClientFactory clients)
+public class AccountsPayable(HttpClient http)
 {
     private record Account(string AccountNumber);
 
@@ -33,7 +29,6 @@ public class AccountsPayable(IHttpClientFactory clients)
     /// </remarks>
     public async Task<string> Open(Guid vendorId, string name, CancellationToken cancellation)
     {
-        using var http = clients.CreateClient(nameof(AccountsPayable));
         var response = await http.PutAsJsonAsync($"/vendor-accounts/{vendorId}", new { name }, cancellation);
         if ((int)response.StatusCode is >= 400 and < 500 and not 408 and not 429)
             throw new PayablesRefused(response.StatusCode);

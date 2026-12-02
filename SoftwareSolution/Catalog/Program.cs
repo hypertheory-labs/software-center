@@ -1,3 +1,4 @@
+using JasperFx.CodeGeneration;
 using Catalog;
 using CatalogMessages;
 using JasperFx;
@@ -12,8 +13,17 @@ var builder = WebApplication.CreateBuilder(args);
 builder.AddServiceDefaults();
 builder.AddNpgsqlDataSource("catalog-db");
 builder.Services.AddSingleton(TimeProvider.System);
+builder.Services.CritterStackDefaults(critters =>
+{
+    critters.Development.GeneratedCodeMode = TypeLoadMode.Dynamic;
+    critters.Production.GeneratedCodeMode = TypeLoadMode.Static; // written ahead, by build-release.sh
+    critters.Production.AssertAllPreGeneratedTypesExist = true; // and if it wasn't, don't start
+});
 builder.UseWolverine(opts =>
 {
+    // Otherwise it guesses, and under test it can guess the test project and find no handlers.
+    opts.ApplicationAssembly = typeof(CatalogItem).Assembly;
+
     opts.UseNats(builder.Configuration.GetConnectionString("nats") ?? throw new Exception("No connection string for nats"))
         .AutoProvision()
         .UseJetStream(_ => { }); // the streams are in nats-data/streams
@@ -43,7 +53,6 @@ builder.UseWolverine(opts =>
     // And a message is saved before NATS is told we have it. Otherwise a crash loses whatever we'd taken
     // and not got to yet.
     opts.Policies.UseDurableInboxOnAllListeners();
-    opts.UseRuntimeCompilation();
 });
 
 builder.Services.AddMarten(opts =>

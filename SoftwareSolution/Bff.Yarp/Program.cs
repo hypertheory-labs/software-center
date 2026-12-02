@@ -1,3 +1,5 @@
+using JasperFx;
+using JasperFx.CodeGeneration;
 using Bff.Yarp.Endpoints.User;
 using Bff.Yarp.Extensions;
 using Bff.Yarp.Catalog;
@@ -18,9 +20,17 @@ using Wolverine.Nats;
 var builder = WebApplication.CreateBuilder(args);
 builder.AddNpgsqlDataSource("bff-db");
 builder.Services.AddSingleton(TimeProvider.System);
+builder.Services.CritterStackDefaults(critters =>
+{
+    critters.Development.GeneratedCodeMode = TypeLoadMode.Dynamic;
+    critters.Production.GeneratedCodeMode = TypeLoadMode.Static; // written ahead, by build-release.sh
+    critters.Production.AssertAllPreGeneratedTypesExist = true; // and if it wasn't, don't start
+});
 builder.Host.UseWolverine(opts =>
 {
-    opts.UseRuntimeCompilation();
+    // Otherwise it guesses, and under test it can guess the test project and find no handlers.
+    opts.ApplicationAssembly = typeof(Intent).Assembly;
+
     opts.UseNats(builder.Configuration.GetConnectionString("nats") ??
                  throw new Exception("No connection string for nats"))
         .AutoProvision()
@@ -92,4 +102,4 @@ app.UseAuthorization();
 app.UseStatusCodePages();
 app.UseExceptionHandler();
 
-app.Run();
+return await app.RunJasperFxCommands(args);

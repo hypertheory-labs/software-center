@@ -487,3 +487,7 @@ $RECYCLE.BIN/
 
 # Vim temporary swap files
 *.swp
+
+# Written by SoftwareSolution/build-release.sh
+**/Internal/Generated/
+SoftwareSolution/artifacts/

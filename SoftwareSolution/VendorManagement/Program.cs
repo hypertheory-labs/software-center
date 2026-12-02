@@ -1,3 +1,4 @@
+using JasperFx.CodeGeneration;
 using CatalogMessages;
 using JasperFx;
 using JasperFx.Events.Projections;
@@ -16,17 +17,25 @@ builder.Services.AddSingleton(new RemovalPatience(
     builder.Configuration.GetValue("RemovalPatience", TimeSpan.FromMinutes(1))));
 // Wolverine does the trying again, because it remembers to after a restart. Two things retrying is one too many.
 #pragma warning disable EXTEXP0001
-builder.Services.AddHttpClient(nameof(AccountsPayable), http =>
+builder.Services.AddHttpClient<AccountsPayable>(http =>
 {
     http.BaseAddress = new Uri("http://accounts-payable");
     http.Timeout = TimeSpan.FromSeconds(10);
 }).RemoveAllResilienceHandlers();
 #pragma warning restore EXTEXP0001
-builder.Services.AddSingleton<AccountsPayable>();
+builder.Services.CritterStackDefaults(critters =>
+{
+    critters.Development.GeneratedCodeMode = TypeLoadMode.Dynamic;
+    critters.Production.GeneratedCodeMode = TypeLoadMode.Static; // written ahead, by build-release.sh
+    critters.Production.AssertAllPreGeneratedTypesExist = true; // and if it wasn't, don't start
+});
 builder.UseWolverine(opts =>
 {
     // Otherwise it guesses, and under test it can guess the test project and find no handlers.
     opts.ApplicationAssembly = typeof(Vendor).Assembly;
+    // Wolverine writes code that makes what a handler needs, and it can't see how a typed HttpClient is made. So
+    // for this one, ask the container.
+    opts.CodeGeneration.AlwaysUseServiceLocationFor<AccountsPayable>();
 
     opts.UseNats(builder.Configuration.GetConnectionString("nats") ??
                  throw new Exception("No connection string found"))
@@ -67,7 +76,6 @@ builder.UseWolverine(opts =>
     // And a message is saved before NATS is told we have it. Otherwise a crash loses whatever we'd taken
     // and not got to yet.
     opts.Policies.UseDurableInboxOnAllListeners();
-    opts.UseRuntimeCompilation();
 });
 
 builder.Services.AddMarten(opts =>
