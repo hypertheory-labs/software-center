@@ -56,6 +56,7 @@ export const intentsStore = signalStore(
     on(authEffectEvents.logoutSucceeded, () => removeAllEntities()),
   ),
   withComputed((store) => ({
+    hasPending: computed(() => store.entities().some((e) => e.status === 'pending')),
     newestFirst: computed(() =>
       [...store.entities()].sort((a, b) => Date.parse(b.requestedAt) - Date.parse(a.requestedAt)),
     ),
