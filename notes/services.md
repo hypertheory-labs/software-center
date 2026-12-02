@@ -10,6 +10,8 @@ sequenceDiagram
     participant E as BFF
     participant N as NATS
     participant V as VendorManagement
+    B->>E: GET /api/events (stays open)
+    E-->>B: subscribed
     B->>E: GET /api/vendors
     E-->>B: the list, version 7
     B->>E: POST /api/intents/add-vendor (Idempotency-Key: id, listVersion: 7)
@@ -23,12 +25,13 @@ sequenceDiagram
         V->>N: vendor-requests.evt.{id}.accepted (VendorCreateAccepted)
         V->>N: vendors.evt.{vendorId}.created (VendorSummary)
         N->>E: VendorSummary: the list is now version 8
+        E-->>B: vendors-changed, version 8 (everyone)
     else another vendor has it
         V->>N: vendor-requests.evt.{id}.rejected (VendorCreateRejected)
     end
     N->>E: the answer
     Note over E: the intent is accepted, or declined with a reason
-    B->>E: GET /api/intents/{id}
+    E-->>B: intent-decided, the whole intent (every tab of whoever asked)
 ```
 
 | Subject | Stream | Says |
@@ -46,6 +49,12 @@ sequenceDiagram
   looking at. The version says whether they could have known.
 - **The answer and the announcement can arrive in either order.** An intent can be accepted
   before its vendor is on the list.
+- **What goes on the stream depends on whether it can change.** (Pat Helland, "Data on the
+  Outside versus Data on the Inside".) A decided intent never changes, so it's sent whole. The
+  vendor list does, so only its version is sent, and the browser asks for the list.
+- **The stream is a convenience.** Nothing is replayed. `subscribed` means "you're live now, look
+  again", and a browser that never opens the stream can still find everything out by asking:
+  `GET /api/intents/{id}` and `GET /api/vendors`.
 - **There's no `completed`.** An earlier sketch had it after `accepted`; by the time
   VendorManagement says yes, the vendor exists.
 
