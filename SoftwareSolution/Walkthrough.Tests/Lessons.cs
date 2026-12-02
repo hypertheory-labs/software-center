@@ -115,6 +115,7 @@ public class Lessons(RunningApp app)
         var (mary, earl) = (await app.Mary(), await app.Earl());
         await mary.AsksForAVendor(Vendor, Address);
         await mary.IsTold(Vendor, "Yes");
+        await mary.SeesItCanBePaid(Vendor);
 
         await earl.ProposesAnItem(Vendor, Item);
         await earl.IsTold(Item, "Waiting for a manager");
@@ -135,6 +136,7 @@ public class Lessons(RunningApp app)
         var (mary, sue, earl) = (await app.Mary(), await app.Sue(), await app.Earl());
         await mary.AsksForAVendor(Vendor, Address);
         await mary.IsTold(Vendor, "Yes");
+        await mary.SeesItCanBePaid(Vendor);
         await earl.ProposesAnItem(Vendor, Item);
 
         // Hold both decisions until both are made, then let them go together.
@@ -162,6 +164,38 @@ public class Lessons(RunningApp app)
         ];
         Assert.Equal([counted, tooLate], heard.Order());
         await earl.IsTold(Item, "Yes"); // once, whoever it was
+    }
+
+    /// <summary>
+    /// Catalog hears which vendors can be paid, and keeps its own copy. Being payable never goes back, so an
+    /// old copy can only say "not yet" when it could have said yes. Nobody's work is lost: the item goes on waiting.
+    /// </summary>
+    [Fact]
+    public async Task A_no_can_turn_into_a_yes()
+    {
+        var (mary, earl) = (await app.Mary(), await app.Earl());
+        await app.Stop("accounts-payable");
+        try
+        {
+            await mary.AsksForAVendor(Vendor, Address);
+            await mary.IsTold(Vendor, "Yes");
+            await earl.ProposesAnItem(Vendor, Item); // costs nothing, so there's no need to wait
+            await mary.GoesTo("Catalog");
+            await mary.Approves(Item);
+            await mary.IsTold("We can't pay that vendor yet.", "Approve an item", "No");
+            await earl.IsTold(Item, "Waiting for a manager"); // the no was Mary's
+        }
+        finally
+        {
+            await app.Start("accounts-payable");
+        }
+
+        await mary.GoesTo("Vendors");
+        await mary.SeesItCanBePaid(Vendor);
+        await mary.GoesTo("Catalog");
+        await mary.Approves(Item);
+        await earl.IsTold(Item, "Yes");
+        await earl.SeesInTheCatalog(Item);
     }
 
     /// <summary>
