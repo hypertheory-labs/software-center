@@ -170,12 +170,17 @@ sequenceDiagram
 
 ## What runs
 
+NATS streams are shared, like the databases, so no service makes them. `nats-streams` does, from the files in
+`nats-data/streams`, and stops. Then the services start in any order. A request made before the service it's
+for has ever run is kept by NATS, and answered when it does.
+
 ```mermaid
 flowchart LR
     bff --> frontend
     bff --> identity
     bff --> nats
     bff --> bffdb["bff-db"]
+    streams["nats-streams"] -.->|makes the streams, then stops| nats
     vendors --> nats
     vendors --> software
     vendors --> payables["accounts-payable"]
