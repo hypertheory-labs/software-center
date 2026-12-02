@@ -13,7 +13,7 @@ export class AuthApi {
 
   getUser() {
     // fake classroom stuff.
-    return this.#client.get<User>('/bff/user');
+    return this.#client.get<User>('/api/user');
   }
 
   logOut() {

@@ -11,12 +11,6 @@ public static class BffUserApiExtensions
             var group = endpoints.MapGroup("/bff").WithTags("BffUser").WithDisplayName("Backend For Frontend User")
                 .WithDescription("Endpoints for managing the Backend For Frontend (BFF) user.");
 
-            group.MapGet("/user", UserGet.Handle)
-                .WithName("BffUser_Get")
-                .WithSummary("Gets the current BFF user information.")
-                .WithDescription("Gets the current BFF user information.")
-                .AllowAnonymous();
-
             group.MapGet("/login", GetLogin.Handle)
                 .WithName("BffUser_Login")
                 .WithSummary("Initiates the login process for the BFF user.")
@@ -26,6 +20,14 @@ public static class BffUserApiExtensions
                 .WithName("BffUser_Logout")
                 .WithSummary("Initiates the logout process for the BFF user.")
                 .WithDescription("Initiates the logout process for the BFF user.");
+
+            // Data, so it's under /api. /bff/login and /bff/logout are places the browser goes.
+            endpoints.MapGet("/api/user", UserGet.Handle)
+                .WithTags("BffUser")
+                .WithName("BffUser_Get")
+                .WithSummary("Who's signed in, and their claims (roles included).")
+                .WithDescription("Always 200: if nobody is signed in, isAuthenticated is false.")
+                .AllowAnonymous();
 
             return endpoints;
         }
