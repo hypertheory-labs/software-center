@@ -9,7 +9,7 @@ public static class VendorHandler
     public static async Task<OutgoingMessages> Handle(CreateVendor createVendor, IDocumentSession session)
     {
         var url = NormalizeUrl(createVendor.Url);
-        var exists = await session.Query<Vendor>().AnyAsync(x => x.Url == url);
+        var exists = await session.Query<Vendor>().AnyAsync(x => x.NormalizedName == url);
         var messages = new OutgoingMessages();
         
         if (exists)

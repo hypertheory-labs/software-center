@@ -1,3 +1,19 @@
+
+
+## Creating Vendors 
+
+Bff sends `vendors.cmd.create` with `CreateVendor`
+
+Vendors response with:
+
+`vendor-requests.evt.{id}.accepted` with `VendorCreateAccepted`
+
+- or -
+
+`vendor-requests.evt.{id}.rejected` with `VendorCreatRejected`
+
+
+
 ```
 vendors.cmd.create                        # carries requestId in payload/header
 vendor-requests.evt.<requestId>.accepted

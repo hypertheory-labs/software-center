@@ -12,13 +12,25 @@ builder.Host.UseWolverine(opts =>
     opts.UseRuntimeCompilation();
     opts.UseNats(builder.Configuration.GetConnectionString("nats") ??
                  throw new Exception("No connection string for nats"))
+        .AutoProvision()
         .UseJetStream(js =>
         {
 
-        }).DefineStream("VENDORS", stream => stream.WithSubject("vendors.>"));
-    opts.PublishMessage<CreateVendor>().ToNatsSubject("vendors.add");
-    opts.ListenToNatsSubject("vendor-requests.evt.>").ProcessInline();
-    opts.ListenToNatsSubject("vendor.evt.>").ProcessInline();
+        });
+    
+    opts.PublishMessage<CreateVendor>().ToNatsSubject("vendors.cmd.create");
+    
+    opts.ListenToNatsSubject("vendor-requests.evt.>")
+        .UseJetStream("VENDOR-REQUESTS", "bff-api")
+        .ProcessInline();
+   
+    opts.ListenToNatsSubject("vendors.evt.>")
+        .UseJetStream("VENDORS", "bff-api")
+        .ProcessInline();
+    
+    opts.ListenToNatsSubject("vendors.cmd.>")
+        .UseJetStream("VENDORS", "bff-api")
+        .ProcessInline();
 });
 builder.Services.AddWolverineHttp();
 
@@ -38,3 +50,21 @@ app.UseStatusCodePages();
 app.UseExceptionHandler();
 
 app.Run();
+
+public static class ThingHandler
+{
+    public static void Handle(VendorCreateRejected message, ILogger logger)
+    {
+        logger.LogInformation("Got a rejected message for vendor {VendorId} with reason {Reason}", message.RequestId, message.Reason);
+    }
+
+    public static void Handle(VendorCreateAccepted message, ILogger logger)
+    {
+        logger.LogInformation("Got an accepted message for vendor {VendorId}", message.RequestId);
+    }
+
+    public static void Handle(Vendor vendor, ILogger logger)
+    {
+        logger.LogInformation("Got a vendor {VendorId} with name {Name} and url {Url}", vendor.Id, vendor.Name, vendor.Url);
+    }
+}

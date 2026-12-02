@@ -5,7 +5,7 @@ Content-Type: application/json
 
 {
   "name": "Hypertheory",
-  "url": "https://hypertheory.com",
+  "url": "https://hypertheo-labs.dev",
   "poc": {
     "name": "Jeffry Gonzalez",
     "email": "jeff@hypertheory.com"

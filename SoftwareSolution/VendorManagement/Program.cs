@@ -14,14 +14,21 @@ builder.UseWolverine(opts =>
 {
     
     opts.UseNats(builder.Configuration.GetConnectionString("nats") ??
-                 throw new Exception("No connection string found"));
+                 throw new Exception("No connection string found"))
+        .AutoProvision()
+        .UseJetStream(js =>
+        {
+            
+        }).DefineStream("VENDORS", stream => stream.WithSubject("vendors.>"))
+        .DefineStream("VENDOR-REQUESTS", stream => stream.WithSubject("vendor-requests.>"));
     
     opts.ListenToNatsSubject("vendors.>")
         .UseJetStream("VENDORS", "vendor-api");
     
     opts.PublishMessagesToNatsSubject<VendorCreateAccepted>((v) => $"vendor-requests.evt.{v.RequestId}.accepted");
     opts.PublishMessagesToNatsSubject<VendorCreateRejected>((v) => $"vendor-requests.evt.{v.RequestId}.rejected");
-    opts.PublishMessagesToNatsSubject<Vendor>((v) => $"vendor.evt.{v.Id}.created");
+    opts.PublishMessagesToNatsSubject<Vendor>((v) => $"vendors.evt.{v.Id}.created");
+   
     opts.Policies.AutoApplyTransactions();
     opts.UseRuntimeCompilation();
 });

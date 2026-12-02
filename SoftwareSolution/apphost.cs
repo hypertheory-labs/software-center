@@ -12,6 +12,7 @@ var builder = DistributedApplication.CreateBuilder(args);
 var natsTransport = builder.AddNats("nats")
 .WithBindMount("./nats-data/nats.conf", "/etc/nats/nats.conf", true)
 .WithArgs("-c", "/etc/nats/nats.conf")
+.WithTerminal()
 .WithJetStream();
 
 var postgres = builder.AddPostgres( "postgres");
