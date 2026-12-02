@@ -4,6 +4,7 @@ using DotNet.Testcontainers.Builders;
 using DotNet.Testcontainers.Containers;
 using NATS.Client.Core;
 using NATS.Client.JetStream;
+using NATS.Client.JetStream.Models;
 using Testcontainers.PostgreSql;
 
 // ReSharper disable ConditionIsAlwaysTrueOrFalseAccordingToNullableAPIContract
@@ -53,6 +54,10 @@ public class VendorManagementHost : IAsyncLifetime
         await Task.WhenAll(
             _postgresContainer.StartAsync(TestContext.Current.CancellationToken),
             _natsContainer.StartAsync(TestContext.Current.CancellationToken));
+
+        // Catalog's, and it isn't here. The specs play its part.
+        await using (var nats = new NatsConnection(new NatsOpts { Url = NatsUrl }))
+            await new NatsJSContext(nats).CreateStreamAsync(new StreamConfig("CATALOG", ["catalog.>"]));
 
         Host = await AlbaHost.For<Program>()
             .WithConfiguration("ConnectionStrings:software", _postgresContainer.GetConnectionString())

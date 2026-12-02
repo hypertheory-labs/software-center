@@ -51,7 +51,7 @@ public class AddingVendors : WolverineSpec
         var second = Ask(url: $"http://{_domain.ToUpperInvariant()}/some/other/page");
         await WhenReceived(second);
 
-        ThenNoEvents();
+        ThenEvents(typeof(VendorRefused));
         await ThenTheAnswerIs(second,
             new VendorCreateRejected(second.RequestId, VendorRejection.DomainAlreadyTaken, first.RequestId));
     }

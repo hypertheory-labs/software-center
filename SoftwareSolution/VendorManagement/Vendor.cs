@@ -10,6 +10,21 @@ namespace VendorManagement;
 public record VendorAdded(
     Guid VendorId, string Name, string Url, WebDomain Domain, PointOfContact Poc, Guid AddedBy, DateTimeOffset AddedAt);
 
+/// <summary>We said no, because another vendor had the domain.</summary>
+/// <remarks>
+/// WHY keep a no: that vendor may be removed one day, and then the same request would get a different answer.
+/// </remarks>
+public record VendorRefused(Guid RequestId, WebDomain Domain, Guid ExistingVendorId, DateTimeOffset RefusedAt);
+
+// Removing one (RemovingVendors.cs). It's started, and then either refused or done.
+
+public record VendorRemovalStarted(Guid VendorId, Guid RemovalId, Guid StartedBy, DateTimeOffset StartedAt);
+
+public record VendorRemovalRefused(
+    Guid VendorId, Guid RemovalId, VendorRemovalRejection Reason, int ItemCount, DateTimeOffset RefusedAt);
+
+public record VendorRemoved(Guid VendorId, WebDomain Domain, Guid RemovalId, DateTimeOffset RemovedAt);
+
 /// <summary>A vendor as it stands now. Built from its events.</summary>
 public partial record Vendor
 {
@@ -21,6 +36,14 @@ public partial record Vendor
     public PointOfContact? Poc { get; init; }
     public Guid AddedBy { get; init; }
 
+    /// <summary>The removal we're waiting to hear from Catalog about, if there is one.</summary>
+    public Guid? Removing { get; init; }
+
+    public Guid? RemovedBy { get; init; }
+
+    /// <summary>Removals we said no to, and what we said.</summary>
+    public IReadOnlyDictionary<Guid, VendorRemoveRejected> Refused { get; init; } = new Dictionary<Guid, VendorRemoveRejected>();
+
     public static Vendor Create(VendorAdded e) => new()
     {
         Id = e.VendorId,
@@ -30,4 +53,18 @@ public partial record Vendor
         Poc = e.Poc,
         AddedBy = e.AddedBy,
     };
+
+    public Vendor Apply(VendorRemovalStarted e) => this with { Removing = e.RemovalId };
+
+    public Vendor Apply(VendorRemovalRefused e) => this with
+    {
+        // A second removal can be refused while the first is still going.
+        Removing = Removing == e.RemovalId ? null : Removing,
+        Refused = new Dictionary<Guid, VendorRemoveRejected>(Refused)
+        {
+            [e.RemovalId] = new(e.RemovalId, e.Reason, e.ItemCount),
+        },
+    };
+
+    public Vendor Apply(VendorRemoved e) => this with { Removing = null, RemovedBy = e.RemovalId };
 }

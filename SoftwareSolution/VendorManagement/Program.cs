@@ -1,3 +1,4 @@
+using CatalogMessages;
 using JasperFx;
 using JasperFx.Events.Projections;
 using Marten;
@@ -26,9 +27,20 @@ builder.UseWolverine(opts =>
     opts.ListenToNatsSubject("vendors.cmd.>")
         .UseJetStream("VENDORS", "vendor-api");
 
+    // What Catalog says about a vendor we're removing (RemovingVendors.cs).
+    opts.ListenToNatsSubject("catalog.closing.>")
+        .UseJetStream("CATALOG", "vendor-removals");
+    opts.PublishMessage<CloseVendor>().ToNatsSubject("catalog.cmd.close");
+    opts.PublishMessage<ReopenVendor>().ToNatsSubject("catalog.cmd.reopen");
+    // The reminder is kept in the database, so a restart doesn't forget it.
+    opts.LocalQueueFor<RemovalTookTooLong>().UseDurableInbox();
+
     opts.PublishMessagesToNatsSubject<VendorCreateAccepted>(v => $"vendor-requests.evt.{v.RequestId}.accepted");
     opts.PublishMessagesToNatsSubject<VendorCreateRejected>(v => $"vendor-requests.evt.{v.RequestId}.rejected");
     opts.PublishMessagesToNatsSubject<VendorSummary>(v => $"vendors.evt.{v.Id}.created");
+    opts.PublishMessagesToNatsSubject<VendorRemoveAccepted>(v => $"vendor-requests.evt.{v.RequestId}.accepted");
+    opts.PublishMessagesToNatsSubject<VendorRemoveRejected>(v => $"vendor-requests.evt.{v.RequestId}.rejected");
+    opts.PublishMessagesToNatsSubject<VendorGone>(v => $"vendors.evt.{v.Id}.removed");
 
     // The vendor and the answer are saved together, then the answer is sent. A crash in
     // between sends it late, not never.
@@ -45,6 +57,8 @@ builder.Services.AddMarten(opts =>
         // event tagged with the domain (DCB), not a rule inside one vendor's stream.
         opts.Events.RegisterTagType<WebDomain>("web_domain").ForAggregate<DomainHolder>();
         opts.Events.TagWith<VendorAdded>(e => e.Domain);
+        opts.Events.TagWith<VendorRefused>(e => e.Domain);
+        opts.Events.TagWith<VendorRemoved>(e => e.Domain);
     }).UseNpgsqlDataSource()
     .UseLightweightSessions()
     .IntegrateWithWolverine();

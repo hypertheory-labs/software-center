@@ -14,27 +14,44 @@ namespace VendorManagement;
 [BoundaryAggregate]
 public partial class DomainHolder
 {
-    public Guid VendorId { get; set; }
+    /// <summary>Null if nobody has it now. Someone may have had it.</summary>
+    public Guid? VendorId { get; set; }
 
-    public void Apply(VendorAdded e) => VendorId = e.VendorId;
+    // What we've already answered, so we can answer the same again: yes to these, and no to those.
+    public HashSet<Guid> Added { get; set; } = [];
+    public Dictionary<Guid, Guid> Refused { get; set; } = [];
+
+    public void Apply(VendorAdded e)
+    {
+        VendorId = e.VendorId;
+        Added.Add(e.VendorId);
+    }
+
+    public void Apply(VendorRefused e) => Refused[e.RequestId] = e.ExistingVendorId;
+
+    public void Apply(VendorRemoved e) => VendorId = null;
 }
 
 /// <summary>The rule: one vendor per web domain.</summary>
 public static class VendorDecider
 {
-    /// <returns>The answer, and what happened. Nothing happened if it's a no, or a repeat.</returns>
-    public static (VendorCreationResults Answer, VendorAdded? Happened) Decide(
+    /// <returns>The answer, and what happened: a VendorAdded, a VendorRefused, or nothing if it's a repeat.</returns>
+    public static (VendorCreationResults Answer, object? Happened) Decide(
         CreateVendor command, DomainHolder? holder, DateTimeOffset now)
     {
         if (!WebDomain.TryFrom(command.Url, out var domain))
             return (new VendorCreateRejected(command.RequestId, VendorRejection.UrlNotUsable), null);
 
-        // Held by the vendor this very request added: we've been asked again, so same answer.
-        if (holder?.VendorId == command.RequestId)
+        // We've been asked this very request before, so same answer, even if things have changed since.
+        if (holder?.Added.Contains(command.RequestId) == true)
             return (new VendorCreateAccepted(command.RequestId, command.RequestId), null);
+        if (holder?.Refused.TryGetValue(command.RequestId, out var then) == true)
+            return (new VendorCreateRejected(command.RequestId, VendorRejection.DomainAlreadyTaken, then), null);
 
-        if (holder is not null)
-            return (new VendorCreateRejected(command.RequestId, VendorRejection.DomainAlreadyTaken, holder.VendorId), null);
+        if (holder?.VendorId is { } taken)
+            return (
+                new VendorCreateRejected(command.RequestId, VendorRejection.DomainAlreadyTaken, taken),
+                new VendorRefused(command.RequestId, domain, taken, now));
 
         return (
             new VendorCreateAccepted(command.RequestId, command.RequestId),
@@ -63,9 +80,16 @@ public static class CreateVendorHandler
             VendorCreateAccepted accepted => accepted,
             VendorCreateRejected rejected => (object)rejected,
         });
-        if (happened is null) return (MartenOps.Nothing(), messages);
-
-        messages.Add(new VendorSummary(happened.VendorId, 1, happened.Name, happened.Url, happened.Domain.Value));
-        return (MartenOps.StartStream<Vendor>(happened.VendorId, happened), messages);
+        switch (happened)
+        {
+            case VendorAdded added:
+                messages.Add(new VendorSummary(added.VendorId, 1, added.Name, added.Url, added.Domain.Value));
+                return (MartenOps.StartStream<Vendor>(added.VendorId, added), messages);
+            case VendorRefused refused:
+                // There's no vendor for this to be about, so it's on a stream of its own, found by its domain.
+                return (MartenOps.StartStream(Guid.CreateVersion7(), refused), messages);
+            default:
+                return (MartenOps.Nothing(), messages);
+        }
     }
 }

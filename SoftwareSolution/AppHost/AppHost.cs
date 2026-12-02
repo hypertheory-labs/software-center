@@ -20,6 +20,14 @@ var identity = builder.AddContainer("identity", "ghcr.io/navikt/mock-oauth2-serv
     .WithEnvironment("JSON_CONFIG_PATH", "/app/resources/software/settings/config.json")
     .WithLifetime(ContainerLifetime.Persistent);
 
+var catalog = builder.AddDotnetProject("catalog", "../Catalog/Catalog.csproj")
+    .WithJasperFxCommands(opts => opts.IncludeMutatingCommands = true)
+    .WithReference(catalogDb)
+    .WithReference(natsTransport)
+    .WithHttpHealthCheck("/health") // it creates its NATS streams too
+    .WaitFor(natsTransport)
+    .WaitFor(catalogDb);
+
 var vendors = builder.AddDotnetProject("vendors", "../VendorManagement/VendorManagement.csproj")
 .WithJasperFxCommands(opts =>
 {
@@ -31,15 +39,9 @@ var vendors = builder.AddDotnetProject("vendors", "../VendorManagement/VendorMan
     // waiting for it has to mean "ready", not just "running".
     .WithHttpHealthCheck("/health")
     .WaitFor(natsTransport)
-    .WaitFor(softwareDb);
+    .WaitFor(softwareDb)
+    .WaitFor(catalog); // it listens to a stream that Catalog makes. Once they're up, either can be down.
 
-var catalog = builder.AddDotnetProject("catalog", "../Catalog/Catalog.csproj")
-    .WithJasperFxCommands(opts => opts.IncludeMutatingCommands = true)
-    .WithReference(catalogDb)
-    .WithReference(natsTransport)
-    .WithHttpHealthCheck("/health") // it creates its NATS streams too
-    .WaitFor(natsTransport)
-    .WaitFor(catalogDb);
 
 var frontend = builder.AddViteApp("frontend", "../frontend", "start");
 
