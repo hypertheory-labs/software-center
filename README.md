@@ -85,3 +85,7 @@ the compiler, into `SoftwareSolution/artifacts`.
 - [notes/guide.md](notes/guide.md): when to use an intent and when not to, and what we're unsure of.
 - [notes/critter-stack-questions.md](notes/critter-stack-questions.md): what we ran into with Wolverine and Marten.
 - [notes/requirements.md](notes/requirements.md): where it might go.
+
+## License
+
+[MIT](LICENSE).
