@@ -63,7 +63,7 @@ public static class ThingHandler
         logger.LogInformation("Got an accepted message for vendor {VendorId}", message.RequestId);
     }
 
-    public static void Handle(Vendor vendor, ILogger logger)
+    public static void Handle(VendorSummary vendor, ILogger logger)
     {
         logger.LogInformation("Got a vendor {VendorId} with name {Name} and url {Url}", vendor.Id, vendor.Name, vendor.Url);
     }

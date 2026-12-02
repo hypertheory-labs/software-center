@@ -9,9 +9,9 @@
     <ItemGroup>
       <PackageReference Include="Aspire.Npgsql" Version="17.0.0" />
       <PackageReference Include="Marten.AspNetCore" Version="9.64.0" />
-      <PackageReference Include="WolverineFx.Marten" Version="6.66.1" />
+      <PackageReference Include="WolverineFx.Marten" Version="6.67.0" />
       <PackageReference Include="WolverineFx.Nats" Version="6.67.0" />
-      <PackageReference Include="WolverineFx.RuntimeCompilation" Version="6.66.1" />
+      <PackageReference Include="WolverineFx.RuntimeCompilation" Version="6.67.0" />
     </ItemGroup>
 
     <ItemGroup>
