@@ -50,19 +50,20 @@ Catalog.CatalogItem ('stream_item.Aggregate') cannot be found".
 **What we'd like to know.** Could a nullable parameter mean not required? We read `?` that way, and
 expect others would.
 
-## 4. A handler can't take a typed `HttpClient`
+## 4. A typed `HttpClient` in a handler gives a baffling error
 
-**Versions:** WolverineFx 6.67.0, with `UseRuntimeCompilation()`.
+**Versions:** WolverineFx 6.67.0.
 
-**What we saw.** With `AddHttpClient<AccountsPayable>(...)`, and a handler
-`Handle(OpenPayablesAccount command, AccountsPayable payables, CancellationToken cancellation)`, handling
+**What we saw.** With `AddHttpClient<AccountsPayable>(...)` and a handler that takes an `AccountsPayable`, handling
 failed with "Frame chain is being re-arranged, tried to set Wolverine.Runtime.Handlers.MessageFrame as the
 'Next' property on JasperFx.CodeGeneration.Services.GetServiceFromScopedContainerFrame". `CreateVendor`
 failed too, and its handler doesn't use the client: it only sends the message whose handler does.
 
-**What we did.** `AccountsPayable` is a singleton that takes `IHttpClientFactory`.
+**What we did.** `opts.CodeGeneration.AlwaysUseServiceLocationFor<AccountsPayable>()`. We only found it because
+`codegen preview` says what's wrong: "The service registration for AccountsPayable is an 'opaque' lambda factory".
 
-**What we'd like to know.** Is it meant to work? Typed clients are how most people will have learned to do it.
+**What we'd like to know.** Could the running app say what `codegen preview` says? And could typed clients be
+allowed without asking? They're always registered that way, and it's how most people learned to do it.
 
 ## 5. The application assembly was the test project
 
@@ -74,7 +75,8 @@ handlers". Wolverine logged a very good warning: it had adopted the test project
 assembly, and named GH-3521. Only one host is started in that process. We haven't found out what picked the
 test project, or whether that edit is the reason.
 
-**What we did.** `opts.ApplicationAssembly = typeof(Vendor).Assembly` in VendorManagement.
+**What we did.** `opts.ApplicationAssembly = typeof(Vendor).Assembly`, and the same in the other services. The BFF's
+tests guessed wrong too, once its code was written ahead (`TypeLoadMode.Static`).
 
 **What we'd like to know.** Should every service set it, as a matter of course?
 
@@ -91,3 +93,20 @@ NATS guide does say so, in one sentence under dead letters.
 **What we did.** `.UseJetStream(...)` on every route, and a test that looks for endpoints that aren't durable.
 
 **What we'd like to know.** Could the policy log a warning at startup for each endpoint it skips?
+
+## 7. The docs: "dev-time only" doesn't turn the compiler off
+
+**Page:** https://wolverinefx.io/guide/codegen.html#recommended-pattern-dev-time-only (read 2026-12-02).
+**Versions:** WolverineFx.RuntimeCompilation 6.67.0.
+
+**What it says.** Reference the package for the whole project, "but only register it in development", with
+`if (builder.Environment.IsDevelopment()) opts.UseRuntimeCompilation();`.
+
+**What we saw.** Referencing the package registers it, as the same page says elsewhere. With the package there, no
+call to `UseRuntimeCompilation()` at all, a Release build and `Production`, it still compiled handlers at runtime
+(`TypeLoadMode.Dynamic`). So the `if` does nothing. What works is the next section's way: a `PackageReference` with
+`Condition="'$(Configuration)' == 'Debug'"`. That also took about 33 MB off the build.
+
+**What we'd suggest** (a PR, if they agree). Make the conditional reference the recommended way, and say that
+`UseRuntimeCompilation()` is only needed when extension discovery is `ManualOnly`. Also, in "Optimized Workflow", a
+comment says to use "Auto" in development and the code says `Dynamic`.
