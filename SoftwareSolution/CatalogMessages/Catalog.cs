@@ -5,8 +5,8 @@ namespace CatalogMessages;
 /// Made by whoever asks, and the same every time they ask for this. It's the item's id too.
 /// </param>
 /// <param name="VendorId">
-/// Whoever asks has seen this vendor announced. The catalog doesn't check: vendors are only ever
-/// added, so one that was announced still exists.
+/// Whoever asks has seen this vendor announced, so there was one. The catalog only knows whether it
+/// has been closed to new items since (ClosingVendors.cs).
 /// </param>
 /// <param name="Release">What the vendor calls this version of it: "2026.2". A new one is a new item.</param>
 public record ProposeItem(Guid RequestId, Guid VendorId, string Name, string Release, string Description, Guid ProposedBy);
@@ -28,6 +28,9 @@ public enum CatalogRejection
 {
     /// <summary>To a proposal: a manager said no.</summary>
     TurnedDown,
+
+    /// <summary>To a proposal: the vendor is being removed, or has been.</summary>
+    VendorClosed,
 
     // To a review:
     AlreadyApproved,

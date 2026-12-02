@@ -10,9 +10,15 @@ public record ItemProposed(
 /// <param name="RequestId">The review that decided it, so that review can be answered again.</param>
 public record ItemApproved(Guid ItemId, Guid RequestId, Guid ApprovedBy, DateTimeOffset ApprovedAt);
 
-public record ItemTurnedDown(Guid ItemId, Guid RequestId, string? Reason, Guid TurnedDownBy, DateTimeOffset TurnedDownAt);
+public record ItemTurnedDown(Guid ItemId, Guid VendorId, Guid RequestId, string? Reason, Guid TurnedDownBy, DateTimeOffset TurnedDownAt);
 
-public record ItemRetired(Guid ItemId, Guid RequestId, Guid RetiredBy, DateTimeOffset RetiredAt);
+/// <summary>It was proposed when its vendor was closed to new items, so it never got to a manager.</summary>
+/// <remarks>
+/// WHY keep a no: the vendor might open again, and then the same request would get a different answer.
+/// </remarks>
+public record ProposalRefused(Guid ItemId, Guid VendorId, CatalogRejection Reason, DateTimeOffset RefusedAt);
+
+public record ItemRetired(Guid ItemId, Guid VendorId, Guid RequestId, Guid RetiredBy, DateTimeOffset RetiredAt);
 
 /// <summary>An item as it stands now. Built from its events.</summary>
 public partial record CatalogItem
@@ -27,10 +33,16 @@ public partial record CatalogItem
     public Guid? DecidedByRequest { get; init; }
     public string? Reason { get; init; }
     public Guid? RetiredByRequest { get; init; }
+    public CatalogRejection Rejection { get; init; } = CatalogRejection.TurnedDown;
 
     public static CatalogItem Create(ItemProposed e) => new()
     {
         Id = e.ItemId, VendorId = e.VendorId, Name = e.Name, Release = e.Release, Description = e.Description,
+    };
+
+    public static CatalogItem Create(ProposalRefused e) => new()
+    {
+        Id = e.ItemId, VendorId = e.VendorId, Status = ItemStatus.TurnedDown, Rejection = e.Reason,
     };
 
     public CatalogItem Apply(ItemApproved e) => this with { Status = ItemStatus.Approved, DecidedByRequest = e.RequestId };
@@ -48,7 +60,7 @@ public partial record CatalogItem
     {
         // Retired later is still a yes: the same request gets the same answer.
         ItemStatus.Approved or ItemStatus.Retired => new CatalogRequestAccepted(Id, Id),
-        ItemStatus.TurnedDown => new CatalogRequestRejected(Id, CatalogRejection.TurnedDown, Reason),
+        ItemStatus.TurnedDown => new CatalogRequestRejected(Id, Rejection, Reason),
         _ => null,
     };
 }

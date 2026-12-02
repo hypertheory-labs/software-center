@@ -11,7 +11,7 @@ namespace Catalog;
 public static class ReviewItemHandler
 {
     // Two managers at once: the second save fails, and trying again finds the first one's decision.
-    // WHY no DCB here, as vendors have: the rule is about one item, so the item's own stream covers it.
+    // WHY no DCB here, as proposing has: the rule is about one item, so the item's own stream covers it.
     public static void Configure(HandlerChain chain) => chain.OnException<ConcurrencyException>().RetryTimes(3);
 
     public static (Events, OutgoingMessages) Handle(
@@ -37,7 +37,7 @@ public static class ReviewItemHandler
         }
         else
         {
-            var turnedDown = new ItemTurnedDown(item.Id, command.RequestId, command.Reason, command.ReviewedBy, now);
+            var turnedDown = new ItemTurnedDown(item.Id, item.VendorId, command.RequestId, command.Reason, command.ReviewedBy, now);
             (happened, decided) = (turnedDown, item.Apply(turnedDown));
         }
 

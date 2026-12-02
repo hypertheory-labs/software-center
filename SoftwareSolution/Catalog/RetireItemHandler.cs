@@ -22,7 +22,7 @@ public static class RetireItemHandler
         switch (item?.Status)
         {
             case ItemStatus.Approved:
-                var retired = new ItemRetired(item.Id, command.RequestId, command.RetiredBy, time.GetUtcNow());
+                var retired = new ItemRetired(item.Id, item.VendorId, command.RequestId, command.RetiredBy, time.GetUtcNow());
                 return ([retired], [yes, item.Apply(retired).Summary(item.Version + 1)]);
             case ItemStatus.Retired when item.RetiredByRequest == command.RequestId: // asked again
                 return ([], [yes]);
