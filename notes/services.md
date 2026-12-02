@@ -94,7 +94,35 @@ sequenceDiagram
   other is told "It had already been approved."
 - **What Catalog announces is the whole item and its version.** Whoever keeps a copy keeps the newest,
   so late or repeated news does no harm.
-- **Catalog has a vendor's id and nothing else about it.** The name is VendorManagement's to say.
+- **Catalog has a vendor's id, and whether it can be paid.** Nothing else: the name is VendorManagement's to say.
+
+### A no that can turn into a yes
+
+Anyone can propose an item for a vendor that can't be paid yet. A manager can't approve it until it can.
+
+```mermaid
+sequenceDiagram
+    participant M as Manager's browser
+    participant E as BFF
+    participant C as Catalog
+    participant V as VendorManagement
+    M->>E: approve item A (key: B)
+    E->>C: ReviewItem B
+    Note over C: no word that the vendor can be paid. Remembers the no
+    C->>E: catalog-requests.evt.B.rejected (VendorCannotBePaidYet)
+    E-->>M: "We can't pay that vendor yet. The item is still waiting..."
+    V->>C: vendors.evt.{id}.payable
+    Note over C: keeps its own copy
+    M->>E: approve item A (key: C)
+    E->>C: ReviewItem C
+    C->>E: accepted, B's answer unchanged
+```
+
+- **Catalog keeps a copy, and doesn't ask.** Otherwise nothing could be approved while VendorManagement is down.
+- **The copy can be old, and that's safe.** A vendor never stops being payable, so being old can only mean a no
+  that should have been a yes. It's never a yes that should have been a no.
+- **Asking again later is a new request.** The first one keeps its no, even if it's delivered again after the
+  vendor can be paid. So the no is an event (`ApprovalRefused`), and the item goes on waiting.
 
 ## Paying a vendor, when it's somebody else's system
 
