@@ -15,6 +15,8 @@ import { intentsStore } from './areas/intents/intents-store';
       @if (!live.connected()) {
         <span role="status" class="badge badge-warning">Not live: what you see may be behind</span>
       }
+    } @else {
+      <app-auth-login-state />
     }
     <app-error-list />
     <div class="container mx-auto mb-32 m-4 rounded-lg drop-shadow-2xl bg-base-300">
