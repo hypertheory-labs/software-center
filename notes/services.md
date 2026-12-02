@@ -196,6 +196,39 @@ sequenceDiagram
 - **The same request gets the same answer**, so the noes are remembered too. Otherwise an old request,
   delivered again after a domain is freed, would turn its no into a yes.
 
+## When something crashes
+
+"Saved first, then sent" has to be true at both ends, or a crash in the middle loses a message.
+
+```mermaid
+sequenceDiagram
+    participant D1 as BFF's database
+    participant E as BFF
+    participant N as NATS
+    participant V as VendorManagement
+    participant D2 as its database
+    E->>D1: the intent, and the command (outbox), together
+    E->>N: the command
+    N-->>E: got it
+    E->>D1: forget the command
+    N->>V: the command
+    V->>D2: the command (inbox)
+    V-->>N: got it
+    V->>D2: the vendor, the answer (outbox), and "handled", together
+    V->>N: the answer
+```
+
+- **At any arrow, whoever has it has saved it.** After a crash, it carries on from there.
+- **It can be sent twice, and that's fine.** A crash after sending and before forgetting sends it again. Same
+  id, same answer.
+- **It isn't instant.** If a service is killed, it's about a minute before the next one decides it's dead and
+  takes over what it had.
+- **It's easy to turn off without noticing.** Wolverine's outbox only works for JetStream, so each `Publish` has to
+  say which stream. Ours didn't, for a while, and the services listened without an inbox. We killed
+  VendorManagement in the middle of 5,000 requests: 1,803 were never answered. Now all of them are. Each
+  service has a test (`Crashes.cs`) that fails if a route isn't saved first.
+- **The BFF listens without an inbox**, and is still safe: it doesn't say "got it" until it has handled it.
+
 ## What runs
 
 NATS streams are shared, like the databases, so no service makes them. `nats-streams` does, from the files in

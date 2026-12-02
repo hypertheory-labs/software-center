@@ -15,7 +15,8 @@ sent, but none was (one was SCHEDULED for later: use ThenMessageScheduled)". The
 right subject. It's the same with and without the durable outbox, and with external
 transports disabled. The destination shows as `nats://subject/wolverine.topics.1`.
 
-**What we did.** The specs read JetStream instead (`VendorManagementHost.Published`).
+**What we did.** The specs read JetStream instead (`VendorManagementHost.Published`). (Those routes were
+core NATS when we first saw this. They're JetStream with a durable outbox now, and it says the same.)
 
 **What we'd like to know.** Is the report wrong for topic-routed messages, or are we
 configuring something wrong? We haven't read the source or tried another transport.
@@ -76,3 +77,17 @@ test project, or whether that edit is the reason.
 **What we did.** `opts.ApplicationAssembly = typeof(Vendor).Assembly` in VendorManagement.
 
 **What we'd like to know.** Should every service set it, as a matter of course?
+
+## 6. A durable outbox that isn't, without a word
+
+**Versions:** WolverineFx.Nats 6.67.0.
+
+**What we saw.** We had `opts.Policies.UseDurableOutboxOnAllSendingEndpoints()`, and routes like
+`opts.PublishMessage<CreateVendor>().ToNatsSubject("vendors.cmd.create")`, with a JetStream stream over
+`vendors.>`. Messages arrived in the stream, so it looked right. But without `.UseJetStream("VENDORS")` on the
+route it's core NATS, and the policy skips it. Killing the service lost answers it had saved vendors for. The
+NATS guide does say so, in one sentence under dead letters.
+
+**What we did.** `.UseJetStream(...)` on every route, and a test that looks for endpoints that aren't durable.
+
+**What we'd like to know.** Could the policy log a warning at startup for each endpoint it skips?
