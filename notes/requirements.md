@@ -47,7 +47,18 @@ Prefer using Signal Forms wherever there are forms.
 
 Just some thoughts as this takes shape:
 
-- Some real "integration" tests - I know the Aspire thing has an integration test project, I've never used Playwright in C# - would those in combination (and maybe with some Bobcat love) work for automating the browser? 
-- Trying to think of something we can add - maybe using WireMock (there is an Aspire integration, the "WebApi300" project has an example, I think)
-  - Something that is just "pass-through" - the frontend (Angular) makes a request for "/api/something", and Yarp just forwards it. (Maybe test the exchange cookie for token?)
-  - *Maybe* a fake (WireMock again?) RPC call from VendorManagement to an internal (other team) API to set up Accounts Payable for the new vendor or something?
+- TODO: Fix the codegen stuff for wolverine/marten 
+- - https://wolverinefx.io/guide/codegen.html#optimized-workflow
+- - https://wolverinefx.io/guide/codegen.html#recommended-pattern-dev-time-only 
+  - I have also done it in the past with a conditional package in the csproj for the runtime compilation stuff, and a `#IF Debug` or something around it. But the approach above is probably enough?
+- TODO: Transactional outbox/inboxes 
+- MAYBE: OpenApi for BFF (Scalar in Aspire?)
+- MAYBE: Headless for VendorManagement and Catalog, etc. https://wolverinefx.io/guide/configuration.html#headless-applications 
+- MAYBE: Create a "seeded" images for the Aspire postgres databases - some vendors, some items in the catalog, etc. (Just better demo...)
+  
+  
+## Questions for review 
+
+- Do you think having the shared messages in each feature in a class library is a good pattern, or, since this is one "app", having them all in one class library in "shared" or something?
+- - I think something like dotnet-affected in a github action would like this better, but open to whatever you've seen done. 
+- Is there anything else distributed messaging pattern wise we should/could work into this without making it too much a grab-bag of demos? 
