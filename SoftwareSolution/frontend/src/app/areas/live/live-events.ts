@@ -12,6 +12,8 @@ export const liveEvents = eventGroup({
     intentDecided: type<Intent>(),
     /** Only the version, because the list will change again. */
     vendorsChanged: type<{ version: number }>(),
+    /** Only which item, because it can change again and not everyone may see it. */
+    catalogChanged: type<{ itemId: string; version: number }>(),
     /** Nothing is arriving. We're trying to reconnect. */
     lost: type<void>(),
   },

@@ -14,6 +14,7 @@ import { liveStore } from './areas/live/live-store';
       <app-auth-login-state />
       @if (auth.isLoggedIn()) {
         <a class="link" routerLink="/vendors">Vendors</a>
+        <a class="link" routerLink="/catalog">Catalog</a>
         @if (!live.connected()) {
           <span role="status" class="badge badge-warning"
             >Not live: what you see may be behind</span

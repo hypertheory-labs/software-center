@@ -25,10 +25,14 @@ import { intentsStore } from '../intents-store';
               <span class="badge">Sending</span>
             }
             @case ('pending') {
-              <span class="badge badge-info">Waiting for an answer</span>
+              <span class="badge badge-info">{{
+                intent.kind === 'propose-item' ? 'Waiting for a manager' : 'Waiting for an answer'
+              }}</span>
             }
             @case ('accepted') {
-              <span class="badge badge-success">Yes</span>
+              <span class="badge badge-success">{{
+                intent.kind === 'review-item' ? 'Done' : 'Yes'
+              }}</span>
             }
             @case ('declined') {
               <span class="badge badge-warning">No</span>
@@ -60,6 +64,14 @@ export class MyIntents {
         const { name, url } = intent.ask as { name: string; url: string };
         return `Add ${name} (${url})`;
       }
+      case 'propose-item': {
+        const { name, release } = intent.ask as { name: string; release: string };
+        return `Put ${name} ${release} in the catalog`;
+      }
+      case 'review-item':
+        return (intent.ask as { approve: boolean }).approve
+          ? 'Approve an item'
+          : 'Turn down an item';
       default:
         return intent.kind;
     }

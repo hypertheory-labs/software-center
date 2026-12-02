@@ -91,17 +91,15 @@ export const intentsStore = signalStore(
           ),
         ),
       ),
-      loadFailed$: events
-        .on(intentEffectEvents.loadFailed)
-        .pipe(
-          tap(({ payload }) =>
-            errors.setError({
-              error: `Couldn't get what you've asked for.`,
-              feature: 'intents',
-              originalError: payload.error,
-            }),
-          ),
+      loadFailed$: events.on(intentEffectEvents.loadFailed).pipe(
+        tap(({ payload }) =>
+          errors.setError({
+            error: `Couldn't get what you've asked for.`,
+            feature: 'intents',
+            originalError: payload.error,
+          }),
         ),
+      ),
     }),
   ),
 );
