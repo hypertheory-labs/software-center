@@ -11,6 +11,7 @@ var natsTransport = builder.AddNats("nats")
 var postgres = builder.AddPostgres( "postgres");
 
 var softwareDb = postgres.AddDatabase("software");
+var catalogDb = postgres.AddDatabase("catalog");
 var bffDb = postgres.AddDatabase("bff-db"); // what people asked for; nobody else's business
 
 var identity = builder.AddContainer("identity", "ghcr.io/navikt/mock-oauth2-server:3.0.1")
@@ -32,6 +33,13 @@ var vendors = builder.AddDotnetProject("vendors", "../VendorManagement/VendorMan
     .WaitFor(natsTransport)
     .WaitFor(softwareDb);
 
+var catalog = builder.AddDotnetProject("catalog", "../Catalog/Catalog.csproj")
+    .WithJasperFxCommands(opts => opts.IncludeMutatingCommands = true)
+    .WithReference(catalogDb)
+    .WithReference(natsTransport)
+    .WithHttpHealthCheck("/health") // it creates its NATS streams too
+    .WaitFor(natsTransport)
+    .WaitFor(catalogDb);
 
 var frontend = builder.AddViteApp("frontend", "../frontend", "start");
 
@@ -43,6 +51,7 @@ var bff = builder.AddDotnetProject("bff", "../Bff.Yarp/Bff.Yarp.csproj")
     .WithEnvironment("Authentication__Schemes__OpenIdConnect__Authority", identity.GetEndpoint("http"))
     .WithHttpsEndpoint()
     .WaitFor(bffDb)
-    .WaitFor(vendors);
+    .WaitFor(vendors)
+    .WaitFor(catalog);
 
 builder.Build().Run();

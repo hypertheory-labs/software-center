@@ -4,7 +4,11 @@
     <Project Path="Bff.Yarp.Tests/Bff.Yarp.Tests.csproj" />
     <Project Path="Bff.Yarp/Bff.Yarp.csproj" />
   </Folder>
-  <Folder Name="/Catalog/" />
+  <Folder Name="/Catalog/">
+    <Project Path="Catalog.Tests/Catalog.Tests.csproj" />
+    <Project Path="Catalog/Catalog.csproj" />
+    <Project Path="CatalogMessages/CatalogMessages.csproj" />
+  </Folder>
   <Folder Name="/Shared/">
     <Project Path="ServiceDefaults/ServiceDefaults.csproj" />
   </Folder>

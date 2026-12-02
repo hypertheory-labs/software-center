@@ -1,0 +1,48 @@
+using CatalogMessages;
+
+namespace Catalog;
+
+// What can happen to an item: it's proposed, then a manager decides, once.
+
+public record ItemProposed(
+    Guid ItemId, Guid VendorId, string Name, string Release, string Description, Guid ProposedBy, DateTimeOffset ProposedAt);
+
+/// <param name="RequestId">The review that decided it, so that review can be answered again.</param>
+public record ItemApproved(Guid ItemId, Guid RequestId, Guid ApprovedBy, DateTimeOffset ApprovedAt);
+
+public record ItemTurnedDown(Guid ItemId, Guid RequestId, string? Reason, Guid TurnedDownBy, DateTimeOffset TurnedDownAt);
+
+/// <summary>An item as it stands now. Built from its events.</summary>
+public partial record CatalogItem
+{
+    public Guid Id { get; init; }
+    public int Version { get; init; }
+    public Guid VendorId { get; init; }
+    public string Name { get; init; } = "";
+    public string Release { get; init; } = "";
+    public string Description { get; init; } = "";
+    public ItemStatus Status { get; init; }
+    public Guid? DecidedByRequest { get; init; }
+    public string? Reason { get; init; }
+
+    public static CatalogItem Create(ItemProposed e) => new()
+    {
+        Id = e.ItemId, VendorId = e.VendorId, Name = e.Name, Release = e.Release, Description = e.Description,
+    };
+
+    public CatalogItem Apply(ItemApproved e) => this with { Status = ItemStatus.Approved, DecidedByRequest = e.RequestId };
+
+    public CatalogItem Apply(ItemTurnedDown e) =>
+        this with { Status = ItemStatus.TurnedDown, DecidedByRequest = e.RequestId, Reason = e.Reason };
+
+    /// <summary>What everyone else is told. The version is the one this will be once it's saved.</summary>
+    public CatalogItemSummary Summary(int version) => new(Id, version, VendorId, Name, Release, Description, Status);
+
+    /// <summary>The answer to whoever proposed it. Nothing, until a manager has decided.</summary>
+    public object? AnswerToProposal() => Status switch
+    {
+        ItemStatus.Approved => new CatalogRequestAccepted(Id, Id),
+        ItemStatus.TurnedDown => new CatalogRequestRejected(Id, CatalogRejection.TurnedDown, Reason),
+        _ => null,
+    };
+}

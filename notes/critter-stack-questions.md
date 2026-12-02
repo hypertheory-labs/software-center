@@ -34,3 +34,17 @@ affected. (Unrelated to question 1.)
 
 **What we'd like to know.** Could the span say "no handler" instead? We went looking for a
 JSON problem that wasn't there.
+
+## 3. A nullable `[WriteAggregate]` is still required, and the message vanishes
+
+**Versions:** WolverineFx.Marten 6.67.0.
+
+**What we saw.** A handler took `[WriteAggregate(nameof(ProposeItem.RequestId))] CatalogItem? item`,
+meaning "there may not be one yet". When there wasn't, the handler was never called and nothing
+failed: the only sign was a log line, "Not processing envelope ... because the required entity
+Catalog.CatalogItem ('stream_item.Aggregate') cannot be found".
+
+**What we did.** `Required = false`, with a comment.
+
+**What we'd like to know.** Could a nullable parameter mean not required? We read `?` that way, and
+expect others would.
