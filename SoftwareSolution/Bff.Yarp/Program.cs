@@ -1,9 +1,11 @@
 using Bff.Yarp.Endpoints.User;
 using Bff.Yarp.Extensions;
 using Bff.Yarp.Intents;
+using Bff.Yarp.Vendors;
 using Duende.AccessTokenManagement.OpenIdConnect;
 using JasperFx.Events.Projections;
 using Marten;
+using NATS.Client.JetStream.Models;
 using VendorMessages;
 using Wolverine;
 using Wolverine.Http;
@@ -31,6 +33,15 @@ builder.Host.UseWolverine(opts =>
         .UseJetStream("VENDOR-REQUESTS", "bff-api")
         .ProcessInline();
 
+    // New vendors, whoever asked for them (Vendors/). From the first one ever, so a BFF with
+    // an empty database builds the whole list.
+    // FOR REAL: that works while NATS remembers our place and we remember the list. Lose only
+    // the database, and this consumer has to be deleted too, or it carries on where it was.
+    opts.ListenToNatsSubject("vendors.evt.>")
+        .UseJetStream("VENDORS", "bff-vendor-list")
+        .DeliverFrom(ConsumerConfigDeliverPolicy.All)
+        .ProcessInline();
+
     // An intent and the command it sends are saved together, then the command is sent.
     opts.Policies.AutoApplyTransactions();
     opts.Policies.UseDurableOutboxOnAllSendingEndpoints();
@@ -38,6 +49,7 @@ builder.Host.UseWolverine(opts =>
 builder.Services.AddMarten(opts =>
     {
         opts.Projections.Snapshot<Intent>(SnapshotLifecycle.Inline);
+        opts.Projections.Snapshot<VendorList>(SnapshotLifecycle.Inline);
         opts.Schema.For<Intent>().Index(i => i.UserId); // "everything Mary asked for"
     }).UseNpgsqlDataSource()
     .UseLightweightSessions()

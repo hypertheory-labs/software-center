@@ -1,6 +1,7 @@
 using System.Security.Claims;
 using System.Text.Json;
 using Bff.Yarp.Extensions;
+using Bff.Yarp.Vendors;
 using JasperFx;
 using Marten;
 using Microsoft.AspNetCore.Authorization;
@@ -15,7 +16,12 @@ using Wolverine.Runtime.Handlers;
 namespace Bff.Yarp.Intents;
 
 /// <summary>What a manager sends to have a vendor added.</summary>
-public record AddVendor(string Name, string Url, PointOfContact Poc);
+/// <param name="ListVersion">
+/// The version of the vendor list they were looking at. It never decides anything: the same
+/// domain is a no either way. It's for telling them why ("that was added while you were
+/// filling this in", or "it's on your list").
+/// </param>
+public record AddVendor(string Name, string Url, PointOfContact Poc, int? ListVersion = null);
 
 /// <summary>The "add-vendor" intent: POST /api/intents/add-vendor.</summary>
 /// <remarks>
@@ -43,7 +49,7 @@ public static class AddVendorEndpoint
             return Only(Results.Problem("This request needs an Idempotency-Key header, with a UUID in it.", statusCode: 400));
         if (string.IsNullOrWhiteSpace(ask.Name))
             return Only(Invalid("name", "A vendor needs a name."));
-        if (!WebDomain.TryFrom(ask.Url, out _))
+        if (!WebDomain.TryFrom(ask.Url, out var domain))
             return Only(Invalid("url", "That isn't a web address. It should look like https://example.com."));
 
         var userId = user.Id();
@@ -56,13 +62,31 @@ public static class AddVendorEndpoint
                 ? Results.Ok(IntentView.Of(existing))
                 : Results.Problem("Something else was already asked for with this Idempotency-Key.", statusCode: 409));
 
-        var requested = new IntentRequested(id, userId, Kind, json, time.GetUtcNow());
+        var now = time.GetUtcNow();
+        var requested = new IntentRequested(id, userId, Kind, json, now);
+
+        // If it's on our list it exists, so we can say no without asking. We can't say yes:
+        // our list may be behind, so only VendorManagement knows.
+        var list = await session.LoadAsync<VendorList>(VendorList.TheOne, cancellation) ?? VendorList.Empty;
+        if (list.At(domain) is { } taken)
+        {
+            var declined = new IntentDeclined(id, AlreadyListed(taken, ask), taken.Id, now);
+            return (
+                Results.Created($"/api/intents/{id}", IntentView.Of(Intent.Create(requested).Apply(declined))),
+                MartenOps.StartStream<Intent>(id, requested, declined),
+                []);
+        }
+
         return (
             Results.Created($"/api/intents/{id}", IntentView.Of(Intent.Create(requested))),
             // Saved together: there's never an intent nobody was told about, or the reverse.
             MartenOps.StartStream<Intent>(id, requested),
             [new CreateVendor(id, ask.Name, ask.Url, ask.Poc, userId)]);
     }
+
+    private static string AlreadyListed(ListedVendor taken, AddVendor ask) => ask.ListVersion < taken.Since
+        ? $"{taken.Name} was added at {taken.Domain} while you were filling this in."
+        : $"There's already a vendor at {taken.Domain}: {taken.Name}.";
 
     private static (IResult, IMartenOp, OutgoingMessages) Only(IResult result) => (result, MartenOps.Nothing(), []);
 
@@ -92,8 +116,9 @@ public static class AddVendorAnswerHandler
         var url = JsonSerializer.Deserialize<AddVendor>(intent.Ask, JsonSerializerOptions.Web)!.Url;
         return answer.Reason switch
         {
+            // It wasn't on our list when they asked, or we'd have said no ourselves.
             VendorRejection.DomainAlreadyTaken when WebDomain.TryFrom(url, out var domain) =>
-                $"There's already a vendor at {domain.Value}.",
+                $"Another vendor was added at {domain.Value} just before yours.",
             _ => $"We can't add a vendor with the address {url}.",
         };
     }
