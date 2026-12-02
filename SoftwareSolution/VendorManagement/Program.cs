@@ -31,11 +31,7 @@ builder.UseWolverine(opts =>
     opts.UseNats(builder.Configuration.GetConnectionString("nats") ??
                  throw new Exception("No connection string found"))
         .AutoProvision()
-        .UseJetStream(js =>
-        {
-
-        }).DefineStream("VENDORS", stream => stream.WithSubject("vendors.>"))
-        .DefineStream("VENDOR-REQUESTS", stream => stream.WithSubject("vendor-requests.>"));
+        .UseJetStream(_ => { }); // the streams are in nats-data/streams
 
     // Only the commands: vendors.evt.> is what this service says, not what it's asked.
     opts.ListenToNatsSubject("vendors.cmd.>")

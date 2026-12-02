@@ -8,6 +8,11 @@
     </PropertyGroup>
 
     <ItemGroup>
+        <Compile Include="..\nats-data\NatsStreams.cs" Link="NatsStreams.cs"/>
+        <Content Include="..\nats-data\streams\*.json" LinkBase="streams" CopyToOutputDirectory="PreserveNewest"/>
+    </ItemGroup>
+
+    <ItemGroup>
         <Using Include="Xunit"/>
     </ItemGroup>
 

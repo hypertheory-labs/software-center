@@ -8,6 +8,15 @@ var natsTransport = builder.AddNats("nats")
 .WithTerminal()
 .WithJetStream();
 
+// Makes the streams, and stops. They're shared, like the databases: if a service made them, whoever listens to
+// that service would have to wait for it. Making one that's already there, the same, does nothing.
+var streams = builder.AddContainer("nats-streams", "natsio/nats-box:0.18.0")
+    .WithBindMount("../nats-data/streams", "/streams", isReadOnly: true)
+    .WithEnvironment("NATS_URL", natsTransport.Resource.ConnectionStringExpression)
+    .WithEntrypoint("/bin/sh")
+    .WithArgs("-c", "set -e; for f in /streams/*.json; do nats stream add --config \"$f\"; done")
+    .WaitFor(natsTransport);
+
 var postgres = builder.AddPostgres( "postgres");
 
 var softwareDb = postgres.AddDatabase("software");
@@ -29,8 +38,8 @@ var catalog = builder.AddDotnetProject("catalog", "../Catalog/Catalog.csproj")
     .WithJasperFxCommands(opts => opts.IncludeMutatingCommands = true)
     .WithReference(catalogDb)
     .WithReference(natsTransport)
-    .WithHttpHealthCheck("/health") // it creates its NATS streams too
-    .WaitFor(natsTransport)
+    .WithHttpHealthCheck("/health")
+    .WaitForCompletion(streams)
     .WaitFor(catalogDb);
 
 var vendors = builder.AddDotnetProject("vendors", "../VendorManagement/VendorManagement.csproj")
@@ -41,12 +50,9 @@ var vendors = builder.AddDotnetProject("vendors", "../VendorManagement/VendorMan
     .WithReference(softwareDb)
     .WithReference(natsTransport)
     .WithReference(payables.GetEndpoint("http")) // and no WaitFor: vendors can be added without it
-    // It creates the NATS streams as it starts, and the BFF can't start without them. So
-    // waiting for it has to mean "ready", not just "running".
     .WithHttpHealthCheck("/health")
-    .WaitFor(natsTransport)
-    .WaitFor(softwareDb)
-    .WaitFor(catalog); // it listens to a stream that Catalog makes. Once they're up, either can be down.
+    .WaitForCompletion(streams)
+    .WaitFor(softwareDb);
 
 
 var frontend = builder.AddViteApp("frontend", "../frontend", "start");
@@ -58,8 +64,7 @@ var bff = builder.AddDotnetProject("bff", "../Bff.Yarp/Bff.Yarp.csproj")
     .WithReference(bffDb)
     .WithEnvironment("Authentication__Schemes__OpenIdConnect__Authority", identity.GetEndpoint("http"))
     .WithHttpsEndpoint()
-    .WaitFor(bffDb)
-    .WaitFor(vendors)
-    .WaitFor(catalog);
+    .WaitForCompletion(streams) // and not the other services: what it asks them waits until they're there
+    .WaitFor(bffDb);
 
 builder.Build().Run();

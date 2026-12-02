@@ -54,6 +54,8 @@ public class CatalogHost : IAsyncLifetime
             _postgresContainer.StartAsync(TestContext.Current.CancellationToken),
             _natsContainer.StartAsync(TestContext.Current.CancellationToken));
 
+        await NatsStreams.Create(NatsUrl);
+
         Host = await AlbaHost.For<Program>()
             .WithConfiguration("ConnectionStrings:catalog-db", _postgresContainer.GetConnectionString())
             .WithConfiguration("ConnectionStrings:nats",

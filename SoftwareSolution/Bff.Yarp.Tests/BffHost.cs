@@ -12,7 +12,6 @@ using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using NATS.Client.Core;
 using NATS.Client.JetStream;
-using NATS.Client.JetStream.Models;
 using Testcontainers.PostgreSql;
 
 [assembly: AssemblyFixture(typeof(BffHost))]
@@ -38,13 +37,7 @@ public class BffHost : IAsyncLifetime
     {
         await Task.WhenAll(_postgres.StartAsync(), _nats.StartAsync());
 
-        // VendorManagement and Catalog own the streams, and the BFF waits for them.
-        await using var nats = new NatsConnection(new NatsOpts { Url = NatsUrl });
-        var jetStream = new NatsJSContext(nats);
-        await jetStream.CreateStreamAsync(new StreamConfig("VENDORS", ["vendors.>"]));
-        await jetStream.CreateStreamAsync(new StreamConfig("VENDOR-REQUESTS", ["vendor-requests.>"]));
-        await jetStream.CreateStreamAsync(new StreamConfig("CATALOG", ["catalog.>"]));
-        await jetStream.CreateStreamAsync(new StreamConfig("CATALOG-REQUESTS", ["catalog-requests.>"]));
+        await NatsStreams.Create(NatsUrl);
 
         Host = await AlbaHost.For<Program>(web => web.ConfigureServices(services =>
                 // Who's signed in comes from a header, in place of the cookie. Everything after

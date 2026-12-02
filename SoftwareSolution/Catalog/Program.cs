@@ -15,9 +15,7 @@ builder.UseWolverine(opts =>
 {
     opts.UseNats(builder.Configuration.GetConnectionString("nats") ?? throw new Exception("No connection string for nats"))
         .AutoProvision()
-        .UseJetStream(_ => { })
-        .DefineStream("CATALOG", stream => stream.WithSubject("catalog.>"))
-        .DefineStream("CATALOG-REQUESTS", stream => stream.WithSubject("catalog-requests.>"));
+        .UseJetStream(_ => { }); // the streams are in nats-data/streams
 
     opts.ListenToNatsSubject("catalog.cmd.>").UseJetStream("CATALOG", "catalog-api");
 

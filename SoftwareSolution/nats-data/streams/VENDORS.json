@@ -1,0 +1,13 @@
+{
+  "name": "VENDORS",
+  "description": "What VendorManagement is asked to do (cmd), and what it tells everyone (evt).",
+  "subjects": ["vendors.>"],
+  "retention": "limits",
+  "storage": "file",
+  "discard": "old",
+  "num_replicas": 1,
+  "max_consumers": -1,
+  "max_msgs": -1,
+  "max_bytes": -1,
+  "max_age": 0
+}
