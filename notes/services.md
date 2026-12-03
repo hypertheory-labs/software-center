@@ -287,6 +287,23 @@ sequenceDiagram
   service has a test (`Crashes.cs`) that fails if a route isn't saved first.
 - **The BFF listens without an inbox**, and is still safe: it doesn't say "got it" until it has handled it.
 
+## Every subject
+
+| Subject | Stream | From | To |
+| --- | --- | --- | --- |
+| `vendors.cmd.create` / `.remove` | `VENDORS` | BFF | VendorManagement |
+| `vendors.evt.{vendorId}.created` / `.removed` | `VENDORS` | VendorManagement | BFF |
+| `vendors.evt.{vendorId}.payable` | `VENDORS` | VendorManagement | BFF, Catalog |
+| `vendor-requests.evt.{requestId}.accepted` / `.rejected` | `VENDOR-REQUESTS` | VendorManagement | BFF |
+| `catalog.cmd.propose` / `.review` / `.retire` | `CATALOG` | BFF | Catalog |
+| `catalog.cmd.close` / `.reopen` | `CATALOG` | VendorManagement | Catalog |
+| `catalog.closing.{removalId}.closed` / `.has-items` | `CATALOG` | Catalog | VendorManagement |
+| `catalog.evt.{itemId}.proposed` / `.approved` / `.turneddown` / `.retired` | `CATALOG` | Catalog | BFF |
+| `catalog-requests.evt.{requestId}.accepted` / `.rejected` | `CATALOG-REQUESTS` | Catalog | BFF |
+
+`cmd` asks for something, `evt` says what happened, and `closing` is the two services talking about one removal. They're
+set up in each service's `Program.cs`.
+
 ## What runs
 
 NATS streams are shared, like the databases, so no service makes them. `nats-streams` does, from the files in
