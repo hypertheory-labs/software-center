@@ -70,23 +70,26 @@ import { LoginState } from './areas/auth/widgets/login-state';
       class="footer sm:footer-horizontal footer-center bg-base-300 text-base-content p-4 bottom-0 fixed"
     >
       <div class="flex flex-row gap-2 p-2">
-        <div
-          class="badge"
-          [class.badge-primary]="auth.isSoftwareCenterManager()"
-          [class.badge-outline]="auth.isSoftwareCenterManager()"
-          [class.badge-dash]="!auth.isSoftwareCenterManager()"
-        >
-          Software Center Manager
-        </div>
-        <div
-          class="badge"
-          [class.badge-primary]="auth.isSoftwareCenterEmployee()"
-          [class.badge-outline]="auth.isSoftwareCenterEmployee()"
-          [class.badge-dash]="!auth.isSoftwareCenterEmployee()"
-        >
-          Software Center Employee
-        </div>
-        <div class="badge badge-outline badge-primary">Employee</div>
+        @if (auth.isLoggedIn()) {
+          <div
+            class="badge"
+            [class.badge-primary]="auth.isSoftwareCenterManager()"
+            [class.badge-outline]="auth.isSoftwareCenterManager()"
+            [class.badge-dash]="!auth.isSoftwareCenterManager()"
+          >
+            Software Center Manager
+          </div>
+          <div
+            class="badge"
+            [class.badge-primary]="auth.isSoftwareCenterEmployee()"
+            [class.badge-outline]="auth.isSoftwareCenterEmployee()"
+            [class.badge-dash]="!auth.isSoftwareCenterEmployee()"
+          >
+            Software Center Employee
+          </div>
+
+          <div class="badge badge-outline badge-primary">Employee</div>
+        }
         <app-auth-login-state />
       </div>
     </footer>
