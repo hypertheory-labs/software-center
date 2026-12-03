@@ -1,10 +1,10 @@
 using System.Security.Claims;
-using Bff.Yarp.Extensions;
 using Bff.Yarp.Streaming;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authentication.OpenIdConnect;
 using Microsoft.AspNetCore.Http.HttpResults;
+using ServiceDefaults;
 
 namespace Bff.Yarp.Endpoints.User.Operations;
 

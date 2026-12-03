@@ -5,7 +5,7 @@ namespace VendorMessages;
 /// Made by whoever asks, and the same every time they ask for this. If the answer is yes, it
 /// becomes the vendor's id, so asking twice can't add two.
 /// </param>
-/// <param name="AddedBy">The person who asked, by the BFF's id for them (never their sub).</param>
+/// <param name="AddedBy">The person who asked, by our id for them, which is worked out from their sub (UserId).</param>
 public record CreateVendor(Guid RequestId, string Name, string Url, PointOfContact Poc, Guid AddedBy);
 
 public record PointOfContact(string Name, string Email, string Phone);

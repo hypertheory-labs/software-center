@@ -1,10 +1,10 @@
 using System.Net.Http.Json;
 using Alba;
-using Bff.Yarp.Extensions;
 using Bff.Yarp.Intents;
 using Bff.Yarp.Vendors;
 using Marten;
 using Microsoft.Extensions.DependencyInjection;
+using ServiceDefaults;
 using VendorMessages;
 using Wolverine;
 

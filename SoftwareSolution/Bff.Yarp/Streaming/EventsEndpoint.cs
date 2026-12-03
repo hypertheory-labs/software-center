@@ -1,6 +1,6 @@
 using System.Security.Claims;
-using Bff.Yarp.Extensions;
 using Microsoft.AspNetCore.Authentication;
+using ServiceDefaults;
 
 namespace Bff.Yarp.Streaming;
 

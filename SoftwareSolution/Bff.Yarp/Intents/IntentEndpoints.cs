@@ -1,9 +1,9 @@
 using System.Security.Claims;
 using System.Text.Json;
-using Bff.Yarp.Extensions;
 using Bff.Yarp.Streaming;
 using Marten;
 using Microsoft.AspNetCore.Authorization;
+using ServiceDefaults;
 using Wolverine.Http;
 
 namespace Bff.Yarp.Intents;

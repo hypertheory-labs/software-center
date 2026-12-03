@@ -2,7 +2,7 @@ using System.Security.Claims;
 using System.Security.Cryptography;
 using System.Text;
 
-namespace Bff.Yarp.Extensions;
+namespace ServiceDefaults;
 
 /// <summary>Our id for a person: always the same one for the same <c>sub</c>.</summary>
 /// <remarks>
@@ -10,6 +10,8 @@ namespace Bff.Yarp.Extensions;
 /// id goes into messages other services keep. As a Guid it can also be a stream id.
 /// WHY a version 5 UUID (a hash) and not 7: a 7 is made from the current time, so the same
 /// sub would get a new id each time. A 5 needs no lookup table.
+/// WHY every service has this: one may know someone by our id, from a message, and then meet them by their sub, in a
+/// token. This is how it knows they're the same person.
 /// It isn't a secret: anyone who can guess a sub can work out its id.
 /// </remarks>
 public static class UserId

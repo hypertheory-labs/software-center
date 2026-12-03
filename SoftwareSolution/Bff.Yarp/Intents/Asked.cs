@@ -1,8 +1,8 @@
 using System.Security.Claims;
 using System.Text.Json;
-using Bff.Yarp.Extensions;
 using Marten;
 using Microsoft.AspNetCore.Mvc;
+using ServiceDefaults;
 
 namespace Bff.Yarp.Intents;
 
