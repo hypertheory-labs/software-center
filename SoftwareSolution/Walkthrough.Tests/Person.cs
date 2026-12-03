@@ -89,11 +89,12 @@ public class Person(IPage page)
     // What they've asked for
 
     /// <summary>What's said about something they asked for. Waits for it to say that.</summary>
+    /// <remarks>WHY a minute: being told that it's late takes nearly half of one, even with the waits turned down.</remarks>
     public async Task IsTold(string about, params string[] words)
     {
         var request = page.Locator("app-my-intents li", new() { HasText = about });
         await Expect(request).ToHaveCountAsync(1);
-        foreach (var word in words) await Expect(request).ToContainTextAsync(word, new() { Timeout = 30_000 });
+        foreach (var word in words) await Expect(request).ToContainTextAsync(word, new() { Timeout = 60_000 });
     }
 
     public async Task<string> HearsAbout(string about, string orElse, string either)
