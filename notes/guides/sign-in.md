@@ -112,8 +112,7 @@ for one, it needs an antiforgery token, or a check that the browser's `Sec-Fetch
 ## What this doesn't do
 
 - **It doesn't stop script that gets into our page.** It can't take the cookie, but it can ask for things as you. An
-  antiforgery token wouldn't help, because the script can read that too. A Content Security Policy would, and we don't have
-  one yet ([#32](https://github.com/hypertheory-labs/software-center/issues/32)).
+  antiforgery token wouldn't help, because the script can read that too. A [Content Security Policy](content-security-policy.md) does.
 - **It doesn't notice a change of roles.** They're in the cookie, from when you signed in.
 - **It isn't ready for two BFFs.** They would have to share the keys that encrypt the cookie, and signing out only closes the
   streams in the process that hears it ([#27](https://github.com/hypertheory-labs/software-center/issues/27)).

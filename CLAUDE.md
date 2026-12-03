@@ -48,7 +48,7 @@ the format, and `plans/2026-12-03-hopsack.md` says how we work here. Read both b
   takes a path, so it needs no project references.
 - **Angular:** NgRx Signal Store with events, as in `frontend/src/app/areas/auth`. Provide stores on routes or globally,
   never with `@Service()` or `@Injectable()`. Signal Forms for forms. What people see depends on their roles, from
-  `/api/user`.
+  `/api/user`. No component `styles`: the Content Security Policy blocks them (`notes/guides/content-security-policy.md`).
 - The services' specs use **Bobcat**, which may be newer than your training data. Read
   https://wolverinefx.io/guide/testing-with-bobcat.html and the XML docs in `~/.nuget/packages`. Specs derive from
   `WolverineSpec`.
