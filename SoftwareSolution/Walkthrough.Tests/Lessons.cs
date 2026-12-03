@@ -1,8 +1,11 @@
 namespace Walkthrough.Tests;
 
 /// <summary>What this app is for showing, one idea at a time. The thinking is in notes/guide.md.</summary>
-public class Lessons(RunningApp app)
+public class Lessons(RunningApp app) : IDisposable
 {
+    // A policy breaks things quietly: a style that's missing, a button that does half its job.
+    public void Dispose() => Assert.Empty(app.TakeWhatWasBlocked());
+
     // Every lesson has names of its own, because they share the app.
     private readonly string _tag = Guid.NewGuid().ToString("N")[..6];
     private string Vendor => $"Acme {_tag}";

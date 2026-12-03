@@ -1,3 +1,4 @@
+using System.Collections.Concurrent;
 using System.Reflection;
 using Aspire.Hosting;
 using Aspire.Hosting.ApplicationModel;
@@ -27,6 +28,7 @@ public class RunningApp : IAsyncLifetime
     private IPlaywright _playwright = null!;
     private IBrowser _browser = null!;
     private string _url = "";
+    private readonly ConcurrentQueue<string> _blocked = new();
 
     public async ValueTask InitializeAsync()
     {
@@ -65,7 +67,19 @@ public class RunningApp : IAsyncLifetime
     private async Task<Person> SignIn(string name, params string[] roles)
     {
         var context = await _browser.NewContextAsync(new() { BaseURL = _url, IgnoreHTTPSErrors = true });
+        context.Console += (_, message) =>
+        {
+            if (message.Text.Contains("Content Security Policy")) _blocked.Enqueue(message.Text);
+        };
         return await Person.SignIn(await context.NewPageAsync(), name, roles);
+    }
+
+    /// <summary>What the browser has refused to do since we last asked, because of our policy.</summary>
+    public IReadOnlyList<string> TakeWhatWasBlocked()
+    {
+        var blocked = new List<string>();
+        while (_blocked.TryDequeue(out var message)) blocked.Add(message);
+        return blocked;
     }
 
     public Task Stop(string service) => Command(service, KnownResourceCommands.StopCommand);

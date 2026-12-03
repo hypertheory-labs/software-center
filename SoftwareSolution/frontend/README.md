@@ -4,6 +4,12 @@ This project was generated using [Angular CLI](https://github.com/angular/angula
 
 ## Development server
 
+If you are running this through Aspire, with the Bff pattern, to watch the logs here run:
+
+```bash
+aspire logs frontend --follow
+```
+
 To start a local development server, run:
 
 ```bash

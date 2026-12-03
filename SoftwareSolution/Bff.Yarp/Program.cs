@@ -101,6 +101,7 @@ builder.Services.AddOpenIdConnectAccessTokenManagement(options =>
     options.ChallengeScheme = Scheme.Parse(OpenIdConnectDefaults.AuthenticationScheme));
 builder.Services.AddProblemDetails();
 var app = builder.Build();
+app.UseMiddleware<PageHeaders>();
 app.MapDefaultEndpoints();
 app.MapReverseProxy();
 app.MapBffUserApi();
