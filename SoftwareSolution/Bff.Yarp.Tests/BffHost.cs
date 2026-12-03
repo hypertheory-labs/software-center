@@ -15,6 +15,7 @@ using Microsoft.IdentityModel.Protocols.OpenIdConnect;
 using NATS.Client.Core;
 using NATS.Client.JetStream;
 using Testcontainers.PostgreSql;
+using WireMock.Server;
 
 [assembly: AssemblyFixture(typeof(BffHost))]
 
@@ -27,6 +28,9 @@ public class BffHost : IAsyncLifetime
     public const string EndSession = "https://identity.test/endsession";
 
     public IAlbaHost Host { get; private set; } = null!;
+
+    /// <summary>Plays the vendors service, for what we forward to it, and the identity provider's token endpoint.</summary>
+    public WireMockServer Elsewhere { get; } = WireMockServer.Start();
 
     private readonly PostgreSqlContainer _postgres = new PostgreSqlBuilder("postgres:17").Build();
 
@@ -51,10 +55,16 @@ public class BffHost : IAsyncLifetime
                 services.PostConfigure<AuthenticationOptions>(options =>
                     options.SchemeMap[CookieAuthenticationDefaults.AuthenticationScheme].HandlerType = typeof(HeaderSignIn));
                 services.Configure<OpenIdConnectOptions>(OpenIdConnectDefaults.AuthenticationScheme, options =>
-                    options.Configuration = new OpenIdConnectConfiguration { EndSessionEndpoint = EndSession });
+                    options.Configuration = new OpenIdConnectConfiguration
+                    {
+                        Issuer = "https://identity.test",
+                        EndSessionEndpoint = EndSession,
+                        TokenEndpoint = $"{Elsewhere.Url}/token",
+                    });
             }))
             .WithConfiguration("ConnectionStrings:bff-db", _postgres.GetConnectionString())
             .WithConfiguration("ConnectionStrings:nats", NatsUrl)
+            .WithConfiguration("services:vendors:http:0", Elsewhere.Url!)
             .WithConfiguration("Authentication:Schemes:OpenIdConnect:Authority", "http://localhost:1")
             .StartAsync();
     }
@@ -89,6 +99,7 @@ public class BffHost : IAsyncLifetime
             Host.Dispose();
         }
 
+        Elsewhere.Dispose();
         await _postgres.DisposeAsync();
         await _nats.DisposeAsync();
     }
@@ -103,6 +114,9 @@ public class HeaderSignIn(IOptionsMonitor<CookieAuthenticationOptions> options, 
     /// <summary>When the cookie would expire. Without it, never.</summary>
     public const string Until = "X-Test-Until";
 
+    /// <summary>The access token we're keeping for them. With "expired" on the end, it's time for a new one.</summary>
+    public const string Token = "X-Test-Token";
+
     protected override Task<AuthenticateResult> HandleAuthenticateAsync()
     {
         if (Request.Headers[Header].ToString().Split(' ') is not [{ Length: > 0 } sub, .. var roles])
@@ -112,6 +126,13 @@ public class HeaderSignIn(IOptionsMonitor<CookieAuthenticationOptions> options, 
         {
             ExpiresUtc = DateTimeOffset.TryParse(Request.Headers[Until], out var until) ? until : null,
         };
+        if (Request.Headers[Token].ToString().Split(' ') is [{ Length: > 0 } token, .. var rest])
+            properties.StoreTokens([
+                new() { Name = "access_token", Value = token },
+                new() { Name = "token_type", Value = "Bearer" },
+                new() { Name = "refresh_token", Value = $"refresh-{token}" },
+                new() { Name = "expires_at", Value = DateTimeOffset.UtcNow.AddHours(rest is ["expired"] ? -1 : 1).ToString("o") },
+            ]);
         return Task.FromResult(AuthenticateResult.Success(
             new AuthenticationTicket(new ClaimsPrincipal(identity), properties, Scheme.Name)));
     }

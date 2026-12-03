@@ -6,9 +6,11 @@ using Bff.Yarp.Catalog;
 using Bff.Yarp.Intents;
 using Bff.Yarp.Streaming;
 using Bff.Yarp.Vendors;
+using Duende.AccessTokenManagement;
 using Duende.AccessTokenManagement.OpenIdConnect;
 using JasperFx.Events.Projections;
 using Marten;
+using Microsoft.AspNetCore.Authentication.OpenIdConnect;
 using NATS.Client.JetStream.Models;
 using CatalogMessages;
 using VendorMessages;
@@ -94,7 +96,9 @@ builder.AddServiceDefaults();
 builder.AddBffYarpReverseProxy();
 builder.AddAuthenticationSchemes();
 builder.Services.AddPolicies();
-builder.Services.AddOpenIdConnectAccessTokenManagement();
+// It renews a token with whichever scheme challenges by default, and ours is the cookie (Auth.cs), which can't.
+builder.Services.AddOpenIdConnectAccessTokenManagement(options =>
+    options.ChallengeScheme = Scheme.Parse(OpenIdConnectDefaults.AuthenticationScheme));
 builder.Services.AddProblemDetails();
 var app = builder.Build();
 app.MapDefaultEndpoints();

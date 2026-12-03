@@ -24,3 +24,9 @@ GET {{bff}}/api/intents/0b6e0c3e-6a5c-4c4e-9f6e-2f0d8f1c7a11
 
 ### Everything I've asked for
 GET {{bff}}/api/intents
+
+### Who to talk to at a vendor, from the vendors service. Use an id from the list.
+GET {{bff}}/api/vendors
+
+###
+GET {{bff}}/api/vendors/00000000-0000-0000-0000-000000000000/contact

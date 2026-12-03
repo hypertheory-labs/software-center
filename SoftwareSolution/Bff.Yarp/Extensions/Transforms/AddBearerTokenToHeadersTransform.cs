@@ -19,6 +19,8 @@ internal sealed class AddBearerTokenToHeadersTransform(ILogger<AddBearerTokenToH
                 "Could not get access token: {GetUserAccessTokenError} for request path: {RequestPath}. {Error}",
                 accessToken.FailedResult.Error, context.HttpContext.Request.Path.Value,
                 accessToken.FailedResult.ErrorDescription);
+            // Answering here is how a transform tells YARP not to forward the request.
+            context.HttpContext.Response.StatusCode = StatusCodes.Status401Unauthorized;
             return;
         }
 
