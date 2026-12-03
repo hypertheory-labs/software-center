@@ -15,6 +15,7 @@ Work in progress, and we may be wrong about some of it. If you've come to review
 flowchart LR
     browser["Browser (Angular)"] <--> bff["BFF: sign-in, intents, live updates"]
     bff <--> nats(["NATS JetStream"])
+    bff -->|looks things up| vendors
     nats <--> vendors["VendorManagement"]
     nats <--> catalog["Catalog"]
     vendors --> payables["Accounts Payable (a fake)"]

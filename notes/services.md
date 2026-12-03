@@ -50,10 +50,12 @@ sequenceDiagram
   before its vendor is on the list.
 - **What goes on the stream depends on whether it can change.** (Pat Helland, "Data on the
   Outside versus Data on the Inside".) A decided intent never changes, so it's sent whole. The
-  vendor list does, so only its version is sent, and the browser asks for the list.
+  vendor list does, so only its version is sent, and the browser asks for the list. (An intent that's late is
+  sent whole too, and it can still change. The browser never lets that undo a decision.)
 - **The stream is a convenience.** Nothing is replayed. `subscribed` means "you're live now, look
   again", and a browser that never opens the stream can still find everything out by asking:
-  `GET /api/intents/{id}` and `GET /api/vendors`.
+  `GET /api/intents/{id}` and `GET /api/vendors`. It ends when you sign out, or when the cookie it was opened
+  with expires ([signing in](guides/sign-in.md)).
 - **Everyone's list is a copy, and only VendorManagement decides.** The page has a copy of the BFF's
   copy. The page can hint, the BFF can say an early no, and neither can say yes.
 - **The browser makes the id when someone starts filling in the form, not when they click.** So
@@ -98,7 +100,7 @@ sequenceDiagram
 
 ### A no that can turn into a yes
 
-Anyone can propose an item for a vendor that can't be paid yet. A manager can't approve it until it can.
+An item can be proposed for a vendor that can't be paid yet. A manager can't approve it until it can.
 
 ```mermaid
 sequenceDiagram
@@ -229,8 +231,9 @@ sequenceDiagram
 
 ## Looking something up in another service
 
-Not everything is a message. A vendor's contact belongs to VendorManagement and nobody has a copy, so the BFF forwards the
-request, with a token. [How that works](guides/passing-on-who-you-are.md).
+Not everything is a message. A vendor's contact belongs to VendorManagement, which doesn't announce it, so the BFF forwards the
+request, with a token. [How that works](guides/passing-on-who-you-are.md). (What somebody typed when they asked for the vendor is
+in their intent, and in the command. That's what they asked for, and not who the contact is now.)
 
 ```mermaid
 sequenceDiagram

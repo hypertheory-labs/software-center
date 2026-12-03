@@ -61,15 +61,15 @@ both change. If nobody does, that's the missing service.
 - **Waiting needs a limit, and the limit isn't a no.** Ask again, then say it's late. Only the one who decides can
   say no.
 - **A copy can be old.** Know what being old can hurt. Ours may say no early, and never yes.
-- **Can it change after you send it?** If not, send all of it. If so, send its version.
+- **Can it change after you send it?** If not, send all of it. If so, say which version it is.
 - **Undoing is a message too**, and may arrive first.
 
 ## What we're not sure about
 
 - **One list of everything you've asked for, across apps.** See above. We like it, and haven't built it.
-- **What's reusable.** `/intents/` tried libraries, probably too soon. Wait until the repetition shows
+- **What's reusable.** An earlier experiment (not in this repository) tried libraries, probably too soon. Wait until the repetition shows
   what really varies. So far: three answer handlers in `Bff.Yarp/Intents` that are nearly the same.
 - **Who looks at a late intent.** The person is told, and there's an error in the log. Somebody then has to look:
   dead letters, perhaps in CritterWatch. Nothing here helps them yet.
-- **Remembering every no** (`VendorRefused`, `ProposalRefused`) is right, but a lot of code for something
+- **Remembering every no** (`VendorRefused`, `VendorRemovalRefused`, `ProposalRefused`, `ApprovalRefused`) is right, but a lot of code for something
   rare. A class version could leave it out.

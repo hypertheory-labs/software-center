@@ -6,7 +6,7 @@ Two ways, depending on how it's asked:
   token of whoever is signed in. The browser never sees the token ([signing in](sign-in.md)).
 - **A message** says who asked, and the service believes it.
 
-Reading a vendor's contact is an ordinary request. The vendors service owns the answer, and nobody else keeps a copy.
+Reading a vendor's contact is an ordinary request. The vendors service owns the answer, and nobody else is told it.
 
 ## The BFF adds the token
 
