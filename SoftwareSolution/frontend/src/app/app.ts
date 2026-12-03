@@ -1,13 +1,13 @@
 import { Component, inject } from '@angular/core';
-import { RouterLink, RouterOutlet, RouterLinkActive } from '@angular/router';
+import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { authStore } from './areas/auth/auth-store';
-import { LoginState } from './areas/auth/widgets/login-state';
 import { ErrorList } from './areas/errors/widgets/error-list';
-import { liveStore } from './areas/live/live-store';
 import { intentsStore } from './areas/intents/intents-store';
+import { liveStore } from './areas/live/live-store';
+import { LoginState } from './areas/auth/widgets/login-state';
 
 @Component({
-  imports: [RouterLink, RouterOutlet, LoginState, ErrorList, RouterLinkActive],
+  imports: [RouterLink, RouterOutlet, ErrorList, RouterLinkActive, LoginState],
   selector: 'app-root',
   styles: [],
   template: `
@@ -15,16 +15,12 @@ import { intentsStore } from './areas/intents/intents-store';
       @if (!live.connected()) {
         <span role="status" class="badge badge-warning">Not live: what you see may be behind</span>
       }
-    } @else {
-      <app-auth-login-state />
     }
-    <app-error-list />
-    <div class="container mx-auto mb-32 m-4 rounded-lg drop-shadow-2xl bg-base-300">
-      <router-outlet />
-    </div>
-
-    <div class="dock dock-xl" [class.aura-glow]="intents.hasPending()">
-      @if (auth.isLoggedIn()) {
+    <ul class="menu bg-base-200 lg:menu-horizontal rounded-box rounded-l-none mt-2">
+      <li>
+        <a routerLink="" class="font-extrabold text-accent">SOFTWARE CENTER</a>
+      </li>
+      <li>
         <a routerLink="vendors" routerLinkActive="dock-active">
           <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24">
             <!-- Icon from UIX Icons Solid by MD Rakib Shekh - https://github.com/mdrakibshekh/uix-icons/blob/main/LICENSE -->
@@ -36,7 +32,8 @@ import { intentsStore } from './areas/intents/intents-store';
           </svg>
           <span class="dock-label">Vendors</span>
         </a>
-
+      </li>
+      <li>
         <a routerLink="catalog" routerLinkActive="dock-active">
           <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24">
             <!-- Icon from UIX Icons Sharp by MD Rakib Shekh - https://github.com/mdrakibshekh/uix-icons/blob/main/LICENSE -->
@@ -51,8 +48,9 @@ import { intentsStore } from './areas/intents/intents-store';
           </svg>
           <span class="dock-label">Catalog</span>
         </a>
-
-        <button>
+      </li>
+      <li>
+        <a>
           <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24">
             <!-- Icon from Boxicons by Boxicons - https://github.com/box-icons/boxicons-core/blob/main/LICENSE -->
             <path
@@ -60,11 +58,38 @@ import { intentsStore } from './areas/intents/intents-store';
               d="M12 12c2.76 0 5-2.24 5-5s-2.24-5-5-5s-5 2.24-5 5s2.24 5 5 5m0-8c1.65 0 3 1.35 3 3s-1.35 3-3 3s-3-1.35-3-3s1.35-3 3-3M4 22h16c.55 0 1-.45 1-1v-1c0-3.86-3.14-7-7-7h-4c-3.86 0-7 3.14-7 7v1c0 .55.45 1 1 1m6-7h4c2.76 0 5 2.24 5 5H5c0-2.76 2.24-5 5-5"
             />
           </svg>
-          <span class="dock-label">Settings</span>
-        </button>
-        <app-auth-login-state />
-      }
+          <span class="dock-label">{{ auth.userName() }}</span>
+        </a>
+      </li>
+    </ul>
+    <app-error-list />
+    <div class="container mx-auto mb-32 m-4 rounded-lg drop-shadow-2xl bg-base-200">
+      <router-outlet />
     </div>
+    <footer
+      class="footer sm:footer-horizontal footer-center bg-base-300 text-base-content p-4 bottom-0 fixed"
+    >
+      <div class="flex flex-row gap-2 p-2">
+        <div
+          class="badge"
+          [class.badge-primary]="auth.isSoftwareCenterManager()"
+          [class.badge-outline]="auth.isSoftwareCenterManager()"
+          [class.badge-dash]="!auth.isSoftwareCenterManager()"
+        >
+          Software Center Manager
+        </div>
+        <div
+          class="badge"
+          [class.badge-primary]="auth.isSoftwareCenterEmployee()"
+          [class.badge-outline]="auth.isSoftwareCenterEmployee()"
+          [class.badge-dash]="!auth.isSoftwareCenterEmployee()"
+        >
+          Software Center Employee
+        </div>
+        <div class="badge badge-outline badge-primary">Employee</div>
+        <app-auth-login-state />
+      </div>
+    </footer>
   `,
 })
 export class App {

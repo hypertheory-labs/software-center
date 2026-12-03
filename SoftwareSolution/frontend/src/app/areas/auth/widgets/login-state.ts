@@ -8,11 +8,11 @@ import { authEvents } from '../auth-events';
   imports: [],
   template: `
     @if (store.isLoggedIn()) {
-      <button class="btn btn-error" (click)="events.logoutRequested()">
+      <button class="btn btn-error btn-sm" (click)="events.logoutRequested()">
         Log Out {{ store.userName() }}
       </button>
     } @else {
-      <button class="btn btn-primary" (click)="events.loginRequested()">Login</button>
+      <button class="btn btn-primary btn-sm" (click)="events.loginRequested()">Login</button>
     }
   `,
   styles: ``,

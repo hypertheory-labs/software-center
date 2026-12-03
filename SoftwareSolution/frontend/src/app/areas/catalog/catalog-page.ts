@@ -14,60 +14,65 @@ import { ReviewItem } from './widgets/review-item';
   selector: 'app-catalog-page',
   imports: [MyIntents, ProposeItem, RetireItem, ReviewItem],
   template: `
-    <div class="grid gap-8 p-4 md:grid-cols-2">
-      <div class="flex flex-col gap-8">
-        @if (auth.isSoftwareCenterManager()) {
-          <section data-list="proposed">
-            <h2 class="text-xl font-bold">Waiting for a manager</h2>
+    <div class="flex flex-col gap-4">
+      <div class="p-4">
+        <h2 class="text-2xl font-bold text-accent">Catalog and Catalog Management</h2>
+      </div>
+      <div class="grid gap-8 p-4 md:grid-cols-2">
+        <div class="flex flex-col gap-8">
+          @if (auth.isSoftwareCenterManager()) {
+            <section data-list="proposed">
+              <h2 class="text-xl font-bold">Waiting for a manager</h2>
+              <ul class="list">
+                @for (item of catalog.proposed(); track item.id) {
+                  <li class="list-row">
+                    <div class="list-col-grow">
+                      <p>
+                        {{ item.name }} {{ item.release }}, from
+                        {{ vendorNames()[item.vendorId] ?? '…' }}
+                      </p>
+                      <p class="text-sm opacity-70">{{ item.description }}</p>
+                      @if (cantBePaid().has(item.vendorId)) {
+                        <span class="badge badge-warning">Vendor can't be paid yet</span>
+                      }
+                      <app-review-item [item]="item" />
+                    </div>
+                  </li>
+                } @empty {
+                  <li class="list-row">Nothing.</li>
+                }
+              </ul>
+            </section>
+          }
+          <section data-list="approved">
+            <h2 class="text-xl font-bold">Catalog</h2>
             <ul class="list">
-              @for (item of catalog.proposed(); track item.id) {
+              @for (item of catalog.approved(); track item.id) {
                 <li class="list-row">
-                  <div class="list-col-grow">
+                  <div>
                     <p>
                       {{ item.name }} {{ item.release }}, from
                       {{ vendorNames()[item.vendorId] ?? '…' }}
                     </p>
                     <p class="text-sm opacity-70">{{ item.description }}</p>
-                    @if (cantBePaid().has(item.vendorId)) {
-                      <span class="badge badge-warning">Vendor can't be paid yet</span>
-                    }
-                    <app-review-item [item]="item" />
                   </div>
+                  @if (auth.isSoftwareCenterManager()) {
+                    <app-retire-item [item]="item" />
+                  }
                 </li>
               } @empty {
-                <li class="list-row">Nothing.</li>
+                <li class="list-row">Nothing yet.</li>
               }
             </ul>
           </section>
+        </div>
+        @if (auth.isSoftwareCenterEmployee()) {
+          <section class="flex flex-col gap-8">
+            <app-propose-item />
+            <app-my-intents />
+          </section>
         }
-        <section data-list="approved">
-          <h2 class="text-xl font-bold">Catalog</h2>
-          <ul class="list">
-            @for (item of catalog.approved(); track item.id) {
-              <li class="list-row">
-                <div>
-                  <p>
-                    {{ item.name }} {{ item.release }}, from
-                    {{ vendorNames()[item.vendorId] ?? '…' }}
-                  </p>
-                  <p class="text-sm opacity-70">{{ item.description }}</p>
-                </div>
-                @if (auth.isSoftwareCenterManager()) {
-                  <app-retire-item [item]="item" />
-                }
-              </li>
-            } @empty {
-              <li class="list-row">Nothing yet.</li>
-            }
-          </ul>
-        </section>
       </div>
-      @if (auth.isSoftwareCenterEmployee()) {
-        <section class="flex flex-col gap-8">
-          <app-propose-item />
-          <app-my-intents />
-        </section>
-      }
     </div>
   `,
 })
