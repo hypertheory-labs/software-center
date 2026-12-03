@@ -121,8 +121,9 @@ for one, it needs an antiforgery token, or a check that the browser's `Sec-Fetch
 ## What we didn't do
 
 - **Duende's BFF library.** It does all of this and more. It
-  [needs a licence for production](https://docs.duendesoftware.com/general/licensing/), and here the point is that you can
-  read it. For a real system, look at it first.
+  [needs a licence for production](https://docs.duendesoftware.com/general/licensing/), and we'd rather not build class
+  material on something people have to buy. For a real system, look at it first. We're watching it: when we need something it
+  does best, we'll add it, and a plan will say why.
 - **Make you sign in before the page loads.** It works better as a demonstration when you can see the steps
   ([#31](https://github.com/hypertheory-labs/software-center/issues/31)).
 

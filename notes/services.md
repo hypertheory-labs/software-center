@@ -227,6 +227,30 @@ sequenceDiagram
 - **It asks again once, not forever.** NATS keeps a request for a service that's down, so more copies wouldn't
   help. After that it needs a person, which is what the error in the log is for.
 
+## Looking something up in another service
+
+Not everything is a message. A vendor's contact belongs to VendorManagement and nobody has a copy, so the BFF forwards the
+request, with a token. [How that works](guides/passing-on-who-you-are.md).
+
+```mermaid
+sequenceDiagram
+    participant B as Browser
+    participant E as BFF
+    participant I as Identity provider
+    participant V as VendorManagement
+    B->>E: GET /api/vendors/{id}/contact (cookie)
+    opt the token has expired
+        E->>I: refresh token
+        I-->>E: a new one, saved in the cookie
+    end
+    E->>V: the same request (token, and no cookie)
+    Note over V: checks the token, then whether you may see it
+    V-->>E: the contact, and whether you can change it
+    E-->>B: the same answer
+```
+
+- **If VendorManagement is down, this fails**, and asking for a vendor doesn't. That's the difference an intent makes.
+
 ## When something crashes
 
 "Saved first, then sent" has to be true at both ends, or a crash in the middle loses a message.
@@ -271,11 +295,13 @@ flowchart LR
     bff --> frontend
     bff --> identity
     bff --> nats
+    bff -->|forwards| vendors
     bff --> bffdb["bff-db"]
     streams["nats-streams"] -.->|makes the streams, then stops| nats
     vendors --> nats
     vendors --> software
     vendors --> payables["accounts-payable"]
+    vendors -->|its public keys| identity
     catalog --> nats
     catalog --> catalogdb["catalog-db"]
     bffdb --> postgres
