@@ -44,6 +44,9 @@ Sign in by clicking one of the people on the login page, then the sign-in button
 | Earl | propose items. He works in the Software Center. |
 | Mary and Sue | do that, add and remove vendors, and review and retire items. They're managers. |
 
+It starts empty. **Add demo data**, on `bff` in the dashboard, fills it in a few seconds by asking for things as those people would.
+From a terminal, that's `aspire resource bff demo-data`. Pressing it twice does no harm.
+
 To see the point of it, stop `vendors` in the dashboard, add a vendor as Mary, and start it again.
 
 ## Test it
@@ -61,7 +64,7 @@ dotnet test --project Bff.Yarp.Tests --filter-class '*.Unanswered'
 | --- | --- | --- |
 | `Bff.Yarp.Tests` | The BFF. The tests play the other services. | xUnit, Alba |
 | `Catalog.Tests` and `VendorManagement.Tests` | Each service by itself, as specifications. | [Bobcat](https://wolverinefx.io/guide/testing-with-bobcat.html) |
-| `Walkthrough.Tests` | The whole app in a browser. Nine lessons, one idea each, and tests of who you are and what the page may do. | Aspire, Playwright |
+| `Walkthrough.Tests` | The whole app in a browser. Nine lessons, one idea each, and tests of who you are, what the page may do, and the demo data. | Aspire, Playwright |
 
 The lessons are the best way to see what this is about. To watch one:
 

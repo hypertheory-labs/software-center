@@ -91,7 +91,7 @@ public class RunningApp : IAsyncLifetime
         await _app.ResourceNotifications.WaitForResourceHealthyAsync(service, limit.Token);
     }
 
-    private async Task Command(string service, string command)
+    public async Task Command(string service, string command)
     {
         var result = await _app.Services.GetRequiredService<ResourceCommandService>().ExecuteCommandAsync(service, command);
         Assert.True(result.Success, $"Couldn't {command} {service}: {result.Message}");

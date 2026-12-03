@@ -66,6 +66,7 @@ var bff = builder.AddDotnetProject("bff", "../Bff.Yarp/Bff.Yarp.csproj")
     .WithEnvironment("Authentication__Schemes__OpenIdConnect__Authority", identity.GetEndpoint("http"))
     .WithHttpsEndpoint()
     .WaitForCompletion(streams) // and not the other services: what it asks them waits until they're there
-    .WaitFor(bffDb);
+    .WaitFor(bffDb)
+    .WithDemoData();
 
 builder.Build().Run();

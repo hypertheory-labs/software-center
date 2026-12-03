@@ -40,7 +40,7 @@ the format, and `plans/2026-12-03-hopsack.md` says how we work here. Read both b
 
 ## Working here
 
-- `aspire start` from `SoftwareSolution/` runs everything. `aspire otel traces --has-error true` is the quickest way to
+- `aspire start` from `SoftwareSolution/` runs everything, and `aspire resource bff demo-data` fills it (`AppHost/DemoData.cs`). `aspire otel traces --has-error true` is the quickest way to
   find trouble. If the app is running, build with `--artifacts-path` somewhere else.
 - Tests need Docker, and `Walkthrough.Tests` needs Chrome (about 140 seconds; `WATCH=1` shows the browser):
   `cd SoftwareSolution && dotnet test --solution SoftwareSolution.slnx`.
