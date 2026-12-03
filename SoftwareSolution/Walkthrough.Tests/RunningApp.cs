@@ -60,6 +60,7 @@ public class RunningApp : IAsyncLifetime
     public Task<Person> Mary() => SignIn("mary", "SoftwareCenter", "Manager");
     public Task<Person> Sue() => SignIn("sue", "SoftwareCenter", "Manager");
     public Task<Person> Earl() => SignIn("earl", "SoftwareCenter");
+    public Task<Person> Alice() => SignIn("alice");
 
     private async Task<Person> SignIn(string name, params string[] roles)
     {
