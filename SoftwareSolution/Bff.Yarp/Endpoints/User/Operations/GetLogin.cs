@@ -7,23 +7,8 @@ namespace Bff.Yarp.Endpoints.User.Operations;
 
 public static class GetLogin
 {
-    public static ChallengeHttpResult Handle(string? returnUrl, string? claimsChallenge, HttpContext context)
-    {
-        if (context.User.Identity is { IsAuthenticated: true })
-            return TypedResults.Challenge(new AuthenticationProperties
-                { RedirectUri = context.BuildRedirectUrl(returnUrl), IsPersistent = true }, [OpenIdConnectDefaults.AuthenticationScheme]);
-
-        var properties = new AuthenticationProperties
-        {
-            RedirectUri = context.BuildRedirectUrl(returnUrl)
-        };
-
-        if (claimsChallenge == null)
-            return TypedResults.Challenge(properties, [OpenIdConnectDefaults.AuthenticationScheme]);
-
-        var jsonString = claimsChallenge.Replace("\\", "", StringComparison.Ordinal).Trim(['"']);
-        properties.Items["claims"] = jsonString;
-
-        return TypedResults.Challenge(properties, [OpenIdConnectDefaults.AuthenticationScheme]);
-    }
+    public static ChallengeHttpResult Handle(string? returnUrl, HttpContext context) =>
+        TypedResults.Challenge(
+            new AuthenticationProperties { RedirectUri = context.BuildRedirectUrl(returnUrl) },
+            [OpenIdConnectDefaults.AuthenticationScheme]);
 }

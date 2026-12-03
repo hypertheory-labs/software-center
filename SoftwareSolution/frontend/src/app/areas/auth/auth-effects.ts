@@ -17,9 +17,6 @@ export function withAuthEffects() {
         errorEvents = injectDispatch(appErrorEvents),
 
       ) => ({
-        login$: events.on(authEvents.loginRequested).pipe(
-          tap(() => api.login()),
-        ),
         checkAuth$: events.on(authEvents.checkAuth).pipe(
           switchMap(() =>
             api.getUser().pipe(

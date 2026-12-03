@@ -14,7 +14,7 @@ public class Person(IPage page)
     public static async Task<Person> SignIn(IPage page, string name, string[] roles)
     {
         await page.GotoAsync("/");
-        await page.GetByRole(AriaRole.Button, new() { Name = "Login" }).ClickAsync();
+        await page.GetByRole(AriaRole.Link, new() { Name = "Login" }).ClickAsync();
         await page.Locator("[name=username]").FillAsync(name);
         await page.Locator("[name=claims]").FillAsync(JsonSerializer.Serialize(new { aud = "software-api", role = roles }));
         await page.Locator("button[type=submit]").ClickAsync();

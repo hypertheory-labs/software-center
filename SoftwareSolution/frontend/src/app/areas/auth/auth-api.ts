@@ -19,12 +19,4 @@ export class AuthApi {
   logOut() {
     this.#document.location.href = `/bff/logout?returnUrl=${encodeURIComponent('/')}`;
   }
-
-  login() {
-    return this.#client.get('/bff/login?returnUrl=/', { observe: 'response', responseType: 'text' }).subscribe((resp) => {
-      if (resp.url != null) {
-        window.location.href = resp.url;
-      }
-    });
-  }
 }

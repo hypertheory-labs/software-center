@@ -12,7 +12,8 @@ import { authEvents } from '../auth-events';
         Log Out {{ store.userName() }}
       </button>
     } @else {
-      <button class="btn btn-primary btn-sm" (click)="events.loginRequested()">Login</button>
+      <!-- A link, because signing in means leaving: the login page is the identity provider's. -->
+      <a class="btn btn-primary btn-sm" href="/bff/login">Login</a>
     }
   `,
   styles: ``,
