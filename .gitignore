@@ -491,3 +491,6 @@ $RECYCLE.BIN/
 # Written by SoftwareSolution/build-release.sh
 **/Internal/Generated/
 SoftwareSolution/artifacts/
+
+# phoropter: work in progress. What lands is plans/.
+/drafts/

@@ -17,6 +17,16 @@ It's read more than it's run, so plain code beats clever code, and each commit s
 
 Keep them true when the code changes.
 
+## Plans and guides
+
+Decisions are recorded as plans, with [phoropter](https://github.com/hypertheory-labs/phoropter). `phoropter guide` prints
+the format, and `plans/2026-12-03-hopsack.md` says how we work here. Read both before other work.
+
+- Nearly everything goes up as a draft first (`drafts/plan.draft.md`, not committed), and then an as-built after the work.
+- `phoropter affected <file>` lists what was decided about a file. If `phoropter url` finds no server, start `phoropter`.
+- `notes/guides/` says how we do things, in the present tense. When code a guide quotes changes, change the guide in the
+  same commit. Its code blocks are exact quotes, each under a link to its file.
+
 ## Rules the design depends on
 
 - **The same request gets the same answer.** One id the whole way, so asking again is always safe. Once something can be
