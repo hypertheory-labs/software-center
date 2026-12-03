@@ -8,7 +8,9 @@
 
     <ItemGroup>
       <PackageReference Include="Aspire.Npgsql" Version="17.0.0" />
+      <PackageReference Include="Wolverine.CritterWatch" Version="1.5.2" />
       <PackageReference Include="Marten.AspNetCore" Version="9.64.0" />
+      <PackageReference Include="WolverineFx.Http" Version="6.67.0" />
       <PackageReference Include="WolverineFx.Marten" Version="6.67.0" />
       <PackageReference Include="WolverineFx.Nats" Version="6.67.0" />
     </ItemGroup>

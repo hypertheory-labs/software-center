@@ -48,6 +48,9 @@ Sign in by clicking one of the people on the login page, then the sign-in button
 It starts empty. **Add demo data**, on `bff` in the dashboard, fills it in a few seconds by asking for things as those people would.
 From a terminal, that's `aspire resource bff demo-data`. Pressing it twice does no harm.
 
+[CritterWatch](https://critterwatch.jasperfx.net) is at <http://localhost:8001>, and shows what the services are sending each other and what
+failed. It needs no licence for looking. The buttons that do something need one.
+
 To see the point of it, stop `vendors` in the dashboard, add a vendor as Mary, and start it again.
 
 ## Test it
@@ -65,7 +68,7 @@ dotnet test --project Bff.Yarp.Tests --filter-class '*.Unanswered'
 | --- | --- | --- |
 | `Bff.Yarp.Tests` | The BFF. The tests play the other services. | xUnit, Alba |
 | `Catalog.Tests` and `VendorManagement.Tests` | Each service by itself, as specifications. | [Bobcat](https://wolverinefx.io/guide/testing-with-bobcat.html) |
-| `Walkthrough.Tests` | The whole app in a browser. Nine lessons, one idea each, and tests of who you are, what the page may do, and the demo data. | Aspire, Playwright |
+| `Walkthrough.Tests` | The whole app in a browser. Nine lessons, one idea each, and tests of who you are, what the page may do, the demo data, and CritterWatch. | Aspire, Playwright |
 
 The lessons are the best way to see what this is about. To watch one:
 

@@ -42,6 +42,9 @@ the format, and `plans/2026-12-03-hopsack.md` says how we work here. Read both b
 
 - `aspire start` from `SoftwareSolution/` runs everything, and `aspire resource bff demo-data` fills it (`AppHost/DemoData.cs`). `aspire otel traces --has-error true` is the quickest way to
   find trouble. If the app is running, build with `--artifacts-path` somewhere else.
+- CritterWatch (`CritterWatchConsole`, at `http://localhost:8001`) is there to look at, and nothing may depend on it. It talks HTTP,
+  because it won't start over NATS (#35). On the BFF that has a port of its own (`CritterWatchPort.cs`): its routes
+  take messages from anyone.
 - Tests need Docker, and `Walkthrough.Tests` needs Chrome (about 140 seconds; `WATCH=1` shows the browser):
   `cd SoftwareSolution && dotnet test --solution SoftwareSolution.slnx`.
 - `AppHost/` is a project on purpose: Rider and Visual Studio struggle with single-file AppHosts. `AddDotnetProject`

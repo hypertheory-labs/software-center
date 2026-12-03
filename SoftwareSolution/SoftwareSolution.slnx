@@ -10,6 +10,7 @@
     <Project Path="CatalogMessages/CatalogMessages.csproj" />
   </Folder>
   <Folder Name="/Shared/">
+    <Project Path="CritterWatchConsole/CritterWatchConsole.csproj" />
     <Project Path="ServiceDefaults/ServiceDefaults.csproj" />
   </Folder>
   <Folder Name="/Users/" />

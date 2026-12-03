@@ -328,3 +328,6 @@ flowchart LR
     software --> postgres
     catalogdb --> postgres
 ```
+
+`critterwatch` isn't in the picture. The three services tell it what they're doing, and it asks them things, over HTTP, and nobody
+waits for it. If it's down, the services carry on, and what they'd have told it is lost. It has a database of its own too.

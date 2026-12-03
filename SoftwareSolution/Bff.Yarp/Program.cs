@@ -15,7 +15,9 @@ using NATS.Client.JetStream.Models;
 using CatalogMessages;
 using VendorMessages;
 using Wolverine;
+using Wolverine.CritterWatch;
 using Wolverine.Http;
+using Wolverine.Http.Transport;
 using Wolverine.Marten;
 using Wolverine.Nats;
 
@@ -30,6 +32,7 @@ builder.Services.CritterStackDefaults(critters =>
     critters.Production.GeneratedCodeMode = TypeLoadMode.Static; // written ahead, by build-release.sh
     critters.Production.AssertAllPreGeneratedTypesExist = true; // and if it wasn't, don't start
 });
+var critterWatch = builder.Configuration.GetSection("CritterWatch");
 builder.Host.UseWolverine(opts =>
 {
     // Otherwise it guesses, and under test it can guess the test project and find no handlers.
@@ -42,6 +45,13 @@ builder.Host.UseWolverine(opts =>
         {
 
         });
+
+    // CritterWatch, if the AppHost says where it is: what we tell it, and where it can ask us things.
+    if (critterWatch["Console"] is { } console)
+    {
+        opts.UseHttpTransport();
+        opts.AddCritterWatchMonitoring(new Uri(console), new Uri(critterWatch["AskMe"]!));
+    }
 
     opts.PublishMessage<CreateVendor>().ToNatsSubject("vendors.cmd.create").UseJetStream("VENDORS");
     opts.PublishMessage<RemoveVendor>().ToNatsSubject("vendors.cmd.remove").UseJetStream("VENDORS");
@@ -102,6 +112,7 @@ builder.Services.AddOpenIdConnectAccessTokenManagement(options =>
 builder.Services.AddProblemDetails();
 var app = builder.Build();
 app.UseMiddleware<PageHeaders>();
+if (critterWatch.GetValue<int?>("Port") is { } port) app.MapForCritterWatch(port);
 app.MapDefaultEndpoints();
 app.MapReverseProxy();
 app.MapBffUserApi();

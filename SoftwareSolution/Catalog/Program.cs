@@ -6,6 +6,9 @@ using JasperFx.Events.Projections;
 using Marten;
 using NATS.Client.JetStream.Models;
 using Wolverine;
+using Wolverine.CritterWatch;
+using Wolverine.Http;
+using Wolverine.Http.Transport;
 using Wolverine.Marten;
 using Wolverine.Nats;
 
@@ -19,6 +22,7 @@ builder.Services.CritterStackDefaults(critters =>
     critters.Production.GeneratedCodeMode = TypeLoadMode.Static; // written ahead, by build-release.sh
     critters.Production.AssertAllPreGeneratedTypesExist = true; // and if it wasn't, don't start
 });
+var critterWatch = builder.Configuration.GetSection("CritterWatch");
 builder.UseWolverine(opts =>
 {
     // Otherwise it guesses, and under test it can guess the test project and find no handlers.
@@ -27,6 +31,13 @@ builder.UseWolverine(opts =>
     opts.UseNats(builder.Configuration.GetConnectionString("nats") ?? throw new Exception("No connection string for nats"))
         .AutoProvision()
         .UseJetStream(_ => { }); // the streams are in nats-data/streams
+
+    // CritterWatch, if the AppHost says where it is: what we tell it, and where it can ask us things.
+    if (critterWatch["Console"] is { } console)
+    {
+        opts.UseHttpTransport();
+        opts.AddCritterWatchMonitoring(new Uri(console), new Uri(critterWatch["AskMe"]!));
+    }
 
     opts.ListenToNatsSubject("catalog.cmd.>").UseJetStream("CATALOG", "catalog-api");
 
@@ -71,7 +82,11 @@ builder.Services.AddMarten(opts =>
     .UseLightweightSessions()
     .IntegrateWithWolverine();
 
+builder.Services.AddWolverineHttp(); // only for CritterWatch
+
 var app = builder.Build();
 app.MapDefaultEndpoints();
+// Takes messages from anyone who can reach it, so it's only here when there's a CritterWatch.
+if (critterWatch["AskMe"] is not null) app.MapWolverineHttpTransportEndpoints();
 
 return await app.RunJasperFxCommands(args);

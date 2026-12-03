@@ -69,4 +69,25 @@ var bff = builder.AddDotnetProject("bff", "../Bff.Yarp/Bff.Yarp.csproj")
     .WaitFor(bffDb)
     .WithDemoData();
 
+// Watches the others: what's running, what's being sent, and what failed. WHY nobody waits for it: they don't need it.
+var critterWatchDb = postgres.AddDatabase("critterwatch-db");
+var critterWatch = builder.AddDotnetProject("critterwatch", "../CritterWatchConsole/CritterWatchConsole.csproj")
+    .WithReference(critterWatchDb, connectionName: "critterwatch")
+    .WithHttpEndpoint(port: 8001)
+    .WithUrlForEndpoint("http", url => url.DisplayText = "Open CritterWatch")
+    .WithHttpHealthCheck("/health/live")
+    .WaitFor(critterWatchDb);
+
+// The services can be asked things at their ordinary address. The BFF's is open to the world, so it has another for this.
+bff.WithHttpEndpoint(name: "critterwatch")
+    .WithUrlForEndpoint("critterwatch", url => url.DisplayLocation = UrlDisplayLocation.DetailsOnly) // nothing to see there
+    .WithEnvironment("CritterWatch__Port", bff.GetEndpoint("critterwatch").Property(EndpointProperty.TargetPort));
+Watch(vendors, "http");
+Watch(catalog, "http");
+Watch(bff, "critterwatch");
+
 builder.Build().Run();
+
+void Watch<T>(IResourceBuilder<T> service, string endpoint) where T : IResourceWithEnvironment, IResourceWithEndpoints => service
+    .WithEnvironment("CritterWatch__Console", $"{critterWatch.GetEndpoint("http")}/_wolverine/batch/critterwatch")
+    .WithEnvironment("CritterWatch__AskMe", $"{service.GetEndpoint(endpoint)}/_wolverine/batch/critterwatch-control");

@@ -82,6 +82,8 @@ public class RunningApp : IAsyncLifetime
         return blocked;
     }
 
+    public HttpClient Http(string service, string endpoint) => _app.CreateHttpClient(service, endpoint);
+
     public Task Stop(string service) => Command(service, KnownResourceCommands.StopCommand);
 
     public async Task Start(string service)

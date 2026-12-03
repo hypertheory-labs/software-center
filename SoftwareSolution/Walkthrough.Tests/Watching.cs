@@ -1,0 +1,39 @@
+using System.Net;
+using System.Net.Http.Headers;
+
+namespace Walkthrough.Tests;
+
+/// <summary>CritterWatch, which watches the services (CritterWatchConsole).</summary>
+public class Watching(RunningApp app)
+{
+    [Fact]
+    public async Task Everyone_reports_to_it()
+    {
+        using var console = app.Http("critterwatch", "http");
+        var giveUp = DateTimeOffset.UtcNow.AddMinutes(1);
+        string[] everyone = ["Bff.Yarp", "VendorManagement", "Catalog"];
+        var heard = "";
+        while (!everyone.All(heard.Contains) && DateTimeOffset.UtcNow < giveUp)
+        {
+            await Task.Delay(1000, TestContext.Current.CancellationToken);
+            heard = await console.GetStringAsync("/api/critterwatch/services", TestContext.Current.CancellationToken);
+        }
+
+        Assert.All(everyone, service => Assert.Contains($"\"id\":\"{service}\"", heard));
+    }
+
+    [Theory]
+    [InlineData("https", "/_wolverine/batch/critterwatch-control", HttpStatusCode.NotFound)] // where people go: no messages
+    [InlineData("https", "/_wolverine/invoke", HttpStatusCode.NotFound)]
+    [InlineData("critterwatch", "/api/intents/add-vendor", HttpStatusCode.NotFound)] // where CritterWatch goes: nothing but
+    [InlineData("critterwatch", "/_wolverine/batch/critterwatch-control", HttpStatusCode.InternalServerError)] // it's there, and can't read this
+    public async Task The_BFF_takes_messages_only_at_the_other_port(string endpoint, string path, HttpStatusCode expected)
+    {
+        using var bff = app.Http("bff", endpoint);
+        var rubbish = new ByteArrayContent([1]) { Headers = { ContentType = new MediaTypeHeaderValue("binary/wolverine-envelopes") } };
+
+        var response = await bff.PostAsync(path, rubbish, TestContext.Current.CancellationToken);
+
+        Assert.Equal(expected, response.StatusCode);
+    }
+}
