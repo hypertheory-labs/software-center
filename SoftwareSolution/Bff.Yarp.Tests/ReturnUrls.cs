@@ -11,7 +11,7 @@ public class ReturnUrls
     [InlineData("https://evil.example", "https://app.test/")]
     [InlineData("//evil.example", "https://app.test//evil.example")]
     [InlineData("javascript:alert(1)", "https://app.test/")]
-    public void Signing_in_or_out_never_leaves_the_app(string? returnUrl, string expected)
+    public void Signing_in_never_leaves_the_app(string? returnUrl, string expected)
     {
         var context = new DefaultHttpContext { Request = { Scheme = "https", Host = new HostString("app.test") } };
 

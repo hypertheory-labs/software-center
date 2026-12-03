@@ -16,7 +16,7 @@ public static class BffUserApiExtensions
                 .WithSummary("Initiates the login process for the BFF user.")
                 .WithDescription("Initiates the login process for the BFF user.");
 
-            group.MapGet("/logout", GetLogout.Handle)
+            group.MapPost("/logout", PostLogout.Handle)
                 .WithName("BffUser_Logout")
                 .WithSummary("Initiates the logout process for the BFF user.")
                 .WithDescription("Initiates the logout process for the BFF user.");

@@ -5,7 +5,6 @@ import { User } from './auth-api';
 export const authEvents = eventGroup({
   source: 'Authentication Events',
   events: {
-    logoutRequested: type<void>(),
     checkAuth: type<void>(),
   },
 });

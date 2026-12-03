@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http';
-import { DOCUMENT, inject } from '@angular/core';
+import { inject } from '@angular/core';
 
 export type User = {
   name: string | null;
@@ -9,14 +9,8 @@ export type User = {
 export class AuthApi {
   #client = inject(HttpClient);
 
-  #document = inject(DOCUMENT);
-
   getUser() {
     // fake classroom stuff.
     return this.#client.get<User>('/api/user');
-  }
-
-  logOut() {
-    this.#document.location.href = `/bff/logout?returnUrl=${encodeURIComponent('/')}`;
   }
 }

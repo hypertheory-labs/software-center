@@ -5,7 +5,7 @@ import { inject } from '@angular/core';
 import { mapResponse } from '@ngrx/operators';
 import { signalStoreFeature } from '@ngrx/signals';
 import { Events, injectDispatch, withEventHandlers } from '@ngrx/signals/events';
-import { map, switchMap, tap } from 'rxjs';
+import { map, switchMap } from 'rxjs';
 
 export function withAuthEffects() {
   return signalStoreFeature(
@@ -40,11 +40,6 @@ export function withAuthEffects() {
             ),
           ),
         ),
-        handleLogout$: events.on(authEvents.logoutRequested).pipe(
-          tap(() => api.logOut(),
-          ),
-        ),
-
         handleLoginFailed$: events.on(authEffectEvents.loginFailed).pipe(
           map((a) => {
             errorEvents.setError({

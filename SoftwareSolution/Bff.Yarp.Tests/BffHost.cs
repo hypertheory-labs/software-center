@@ -7,9 +7,11 @@ using DotNet.Testcontainers.Builders;
 using DotNet.Testcontainers.Containers;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Authentication.OpenIdConnect;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
+using Microsoft.IdentityModel.Protocols.OpenIdConnect;
 using NATS.Client.Core;
 using NATS.Client.JetStream;
 using Testcontainers.PostgreSql;
@@ -21,6 +23,9 @@ namespace Bff.Yarp.Tests;
 /// <summary>The real BFF, on a throwaway Postgres and NATS. The tests play the other services.</summary>
 public class BffHost : IAsyncLifetime
 {
+    /// <summary>Where the identity provider would sign you out, if there were one.</summary>
+    public const string EndSession = "https://identity.test/endsession";
+
     public IAlbaHost Host { get; private set; } = null!;
 
     private readonly PostgreSqlContainer _postgres = new PostgreSqlBuilder("postgres:17").Build();
@@ -40,10 +45,14 @@ public class BffHost : IAsyncLifetime
         await NatsStreams.Create(NatsUrl);
 
         Host = await AlbaHost.For<Program>(web => web.ConfigureServices(services =>
+            {
                 // Who's signed in comes from a header, in place of the cookie. Everything after
                 // that (policies, and what a 401 looks like) is the app's own.
                 services.PostConfigure<AuthenticationOptions>(options =>
-                    options.SchemeMap[CookieAuthenticationDefaults.AuthenticationScheme].HandlerType = typeof(HeaderSignIn))))
+                    options.SchemeMap[CookieAuthenticationDefaults.AuthenticationScheme].HandlerType = typeof(HeaderSignIn));
+                services.Configure<OpenIdConnectOptions>(OpenIdConnectDefaults.AuthenticationScheme, options =>
+                    options.Configuration = new OpenIdConnectConfiguration { EndSessionEndpoint = EndSession });
+            }))
             .WithConfiguration("ConnectionStrings:bff-db", _postgres.GetConnectionString())
             .WithConfiguration("ConnectionStrings:nats", NatsUrl)
             .WithConfiguration("Authentication:Schemes:OpenIdConnect:Authority", "http://localhost:1")

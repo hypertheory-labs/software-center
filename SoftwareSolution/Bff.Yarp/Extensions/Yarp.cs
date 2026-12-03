@@ -39,7 +39,7 @@ public static class YarpExtensions
 
     extension(HttpContext context)
     {
-        /// <summary>Where to go after signing in or out: somewhere in this app, whatever the link said.</summary>
+        /// <summary>Where to go after signing in: somewhere in this app, whatever the link said.</summary>
         // WHY only paths: anyone can write a link to /bff/login. If it could name another
         // site, our sign-in would deliver people there.
         public string BuildRedirectUrl(string? returnUrl)

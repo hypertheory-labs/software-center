@@ -8,9 +8,10 @@ import { authEvents } from '../auth-events';
   imports: [],
   template: `
     @if (store.isLoggedIn()) {
-      <button class="btn btn-error btn-sm" (click)="events.logoutRequested()">
-        Log Out {{ store.userName() }}
-      </button>
+      <!-- A form, because it ends at the identity provider too, and a fetch can't go there. -->
+      <form method="post" action="/bff/logout">
+        <button class="btn btn-error btn-sm">Log Out {{ store.userName() }}</button>
+      </form>
     } @else {
       <!-- A link, because signing in means leaving: the login page is the identity provider's. -->
       <a class="btn btn-primary btn-sm" href="/bff/login">Login</a>
