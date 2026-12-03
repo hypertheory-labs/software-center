@@ -1,7 +1,7 @@
 @bff = https://localhost:8000
 
 ### Who am I? Sign in first, in a browser: {{bff}}/bff/login (mary or sue can add vendors).
-# Then copy the __SoftwareCenterBffAuth cookie into a Cookie header below.
+# Then copy the __Host-SoftwareCenter cookie into a Cookie header below.
 GET {{bff}}/api/user
 
 ### Ask for a vendor. Use a new UUID for a new request; send the same one to repeat it.

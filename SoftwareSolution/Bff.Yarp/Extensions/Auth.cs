@@ -19,7 +19,8 @@ public static class AuthExtensions
                 })
                 .AddCookie(CookieAuthenticationDefaults.AuthenticationScheme, options =>
                 {
-                    options.Cookie.Name = "__SoftwareCenterBffAuth";
+                    // "__Host-" is a rule browsers keep: only this exact host can set it, and only over https.
+                    options.Cookie.Name = "__Host-SoftwareCenter";
                     options.Cookie.SameSite = SameSiteMode.Strict;
                     options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
                     options.Events.OnRedirectToLogin = context =>
