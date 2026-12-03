@@ -1,5 +1,6 @@
 using System.Security.Claims;
 using Bff.Yarp.Extensions;
+using Microsoft.AspNetCore.Authentication;
 
 namespace Bff.Yarp.Streaming;
 
@@ -13,6 +14,9 @@ public static class EventsEndpoint
     /// </remarks>
     public static void MapBrowserEvents(this IEndpointRouteBuilder endpoints) =>
         endpoints.MapGet("/api/events", (ClaimsPrincipal user, BrowserStreams streams, HttpContext context) =>
-                TypedResults.ServerSentEvents(streams.Open(user.Id(), context.RequestAborted)))
+                TypedResults.ServerSentEvents(streams.Open(user.Id(), SignedInUntil(context), context.RequestAborted)))
             .RequireAuthorization();
+
+    private static DateTimeOffset? SignedInUntil(HttpContext context) =>
+        context.Features.Get<IAuthenticateResultFeature>()?.AuthenticateResult?.Properties?.ExpiresUtc;
 }

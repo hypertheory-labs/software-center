@@ -27,7 +27,11 @@ public sealed class BrowserStreams(IHostApplicationLifetime lifetime)
     // half of the events.
     private readonly ConcurrentDictionary<Guid, (Guid UserId, Channel<SseItem<object>> Channel)> _open = new();
 
-    public async IAsyncEnumerable<SseItem<object>> Open(Guid userId, [EnumeratorCancellation] CancellationToken cancellation)
+    /// <param name="signedInUntil">
+    /// When the cookie it was opened with expires. If that's been renewed since, the browser reconnects with the new one.
+    /// </param>
+    public async IAsyncEnumerable<SseItem<object>> Open(Guid userId, DateTimeOffset? signedInUntil,
+        [EnumeratorCancellation] CancellationToken cancellation)
     {
         var channel = Channel.CreateBounded<SseItem<object>>(Capacity);
         var id = Guid.NewGuid();
@@ -35,6 +39,7 @@ public sealed class BrowserStreams(IHostApplicationLifetime lifetime)
         _open[id] = (userId, channel);
         await using var heartbeat = new Timer(
             _ => Offer(channel, new SseItem<object>(new { }, "heartbeat")), null, Heartbeat, Heartbeat);
+        await using var expiry = new Timer(_ => channel.Writer.TryComplete(), null, Until(signedInUntil), Timeout.InfiniteTimeSpan);
         // An open stream is a request in flight, and shutting down would wait for it.
         await using var stopping = lifetime.ApplicationStopping.Register(() => channel.Writer.TryComplete());
 
@@ -54,6 +59,24 @@ public sealed class BrowserStreams(IHostApplicationLifetime lifetime)
         var item = new SseItem<object>(sent.Data, sent.Type);
         foreach (var (userId, channel) in _open.Values)
             if (sent.To is null || sent.To == userId) Offer(channel, item);
+    }
+
+    /// <summary>Ends all of someone's streams, because they signed out in one of their tabs.</summary>
+    /// <remarks>
+    /// Every tab reconnects by itself, a few seconds later. In the browser they signed out of, that's a 401, and the
+    /// page finds out. If they're signed in on another machine too, it carries on.
+    /// </remarks>
+    public void End(Guid userId)
+    {
+        foreach (var (owner, channel) in _open.Values)
+            if (owner == userId) channel.Writer.TryComplete();
+    }
+
+    private static TimeSpan Until(DateTimeOffset? time)
+    {
+        if (time is null) return Timeout.InfiniteTimeSpan;
+        var left = time.Value - DateTimeOffset.UtcNow;
+        return left > TimeSpan.Zero ? left : TimeSpan.Zero;
     }
 
     // Full: end the stream rather than drop the event. The browser reconnects and looks again.

@@ -39,6 +39,21 @@ public class LiveUpdates(BffHost app)
             return null;
         }
 
+        /// <summary>Whether the stream ends. Heartbeats and other tests' events may come first.</summary>
+        public async Task<bool> Ends(int withinMs = 5000)
+        {
+            using var limit = new CancellationTokenSource(withinMs);
+            try
+            {
+                while (await events.MoveNextAsync().AsTask().WaitAsync(limit.Token)) { }
+                return true;
+            }
+            catch (OperationCanceledException)
+            {
+                return false;
+            }
+        }
+
         public ValueTask DisposeAsync()
         {
             response.Dispose();
@@ -46,10 +61,11 @@ public class LiveUpdates(BffHost app)
         }
     }
 
-    private async Task<Tab> Open(string who)
+    private async Task<Tab> Open(string who, DateTimeOffset? until = null)
     {
         var request = new HttpRequestMessage(HttpMethod.Get, "/api/events");
         request.Headers.Add(HeaderSignIn.Header, who);
+        if (until is not null) request.Headers.Add(HeaderSignIn.Until, until.Value.ToString("O"));
         var response = await app.Host.Server.CreateClient()
             .SendAsync(request, HttpCompletionOption.ResponseHeadersRead, Cancellation);
         Assert.Equal("text/event-stream", response.Content.Headers.ContentType?.MediaType);
@@ -145,6 +161,33 @@ public class LiveUpdates(BffHost app)
         })).ReadAsJson<VendorListView>()!;
         Assert.True(list.Version >= version);
         Assert.Equal(version, Assert.Single(list.Vendors, v => v.Id == vendor.Id).Since);
+    }
+
+    [Fact]
+    public async Task Signing_out_ends_every_stream_of_yours_and_nobody_elses()
+    {
+        await using var one = await Open("signs-out");
+        await using var two = await Open("signs-out");
+        await using var sues = await Open(Sue);
+
+        await app.Host.Scenario(s =>
+        {
+            s.Post.Url("/bff/logout");
+            s.WithRequestHeader(HeaderSignIn.Header, "signs-out");
+            s.StatusCodeShouldBe(302);
+        });
+
+        Assert.True(await one.Ends());
+        Assert.True(await two.Ends());
+        Assert.False(await sues.Ends(withinMs: 500));
+    }
+
+    [Fact]
+    public async Task A_stream_doesnt_outlive_the_cookie()
+    {
+        await using var tab = await Open("expires", until: DateTimeOffset.UtcNow.AddSeconds(1));
+
+        Assert.True(await tab.Ends());
     }
 
     [Fact]

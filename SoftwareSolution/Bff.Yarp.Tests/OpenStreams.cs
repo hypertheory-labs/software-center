@@ -20,9 +20,9 @@ public class OpenStreams
     private readonly Guid _mary = Guid.NewGuid();
     private static CancellationToken Cancellation => TestContext.Current.CancellationToken;
 
-    private static async Task<IAsyncEnumerator<SseItem<object>>> Open(BrowserStreams streams, Guid userId)
+    private static async Task<IAsyncEnumerator<SseItem<object>>> Open(BrowserStreams streams, Guid userId, DateTimeOffset? signedInUntil = null)
     {
-        var stream = streams.Open(userId, Cancellation).GetAsyncEnumerator(Cancellation);
+        var stream = streams.Open(userId, signedInUntil, Cancellation).GetAsyncEnumerator(Cancellation);
         Assert.True(await stream.MoveNextAsync());
         Assert.Equal("subscribed", stream.Current.EventType);
         return stream;
@@ -37,6 +37,14 @@ public class OpenStreams
         _app.StopApplication();
 
         Assert.False(await next.WaitAsync(TimeSpan.FromSeconds(5), Cancellation));
+    }
+
+    [Fact]
+    public async Task A_stream_ends_when_the_sign_in_does()
+    {
+        await using var stream = await Open(new BrowserStreams(_app), _mary, DateTimeOffset.UtcNow.AddMilliseconds(300));
+
+        Assert.False(await stream.MoveNextAsync().AsTask().WaitAsync(TimeSpan.FromSeconds(5), Cancellation));
     }
 
     [Fact]

@@ -100,11 +100,19 @@ public class HeaderSignIn(IOptionsMonitor<CookieAuthenticationOptions> options, 
 {
     public const string Header = "X-Test-User";
 
+    /// <summary>When the cookie would expire. Without it, never.</summary>
+    public const string Until = "X-Test-Until";
+
     protected override Task<AuthenticateResult> HandleAuthenticateAsync()
     {
         if (Request.Headers[Header].ToString().Split(' ') is not [{ Length: > 0 } sub, .. var roles])
             return Task.FromResult(AuthenticateResult.NoResult());
         var identity = new ClaimsIdentity([new Claim("sub", sub), .. roles.Select(r => new Claim("role", r))], Scheme.Name);
-        return Task.FromResult(AuthenticateResult.Success(new AuthenticationTicket(new ClaimsPrincipal(identity), Scheme.Name)));
+        var properties = new AuthenticationProperties
+        {
+            ExpiresUtc = DateTimeOffset.TryParse(Request.Headers[Until], out var until) ? until : null,
+        };
+        return Task.FromResult(AuthenticateResult.Success(
+            new AuthenticationTicket(new ClaimsPrincipal(identity), properties, Scheme.Name)));
     }
 }
