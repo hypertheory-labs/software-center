@@ -50,6 +50,7 @@ var vendors = builder.AddDotnetProject("vendors", "../VendorManagement/VendorMan
     .WithReference(softwareDb)
     .WithReference(natsTransport)
     .WithReference(payables.GetEndpoint("http")) // and no WaitFor: vendors can be added without it
+    .WithEnvironment("Authentication__Schemes__Bearer__Authority", ReferenceExpression.Create($"{identity.GetEndpoint("http")}/software"))
     .WithHttpHealthCheck("/health")
     .WaitForCompletion(streams)
     .WaitFor(softwareDb);

@@ -6,6 +6,7 @@ using Marten;
 using VendorManagement;
 using VendorMessages;
 using Wolverine;
+using Wolverine.Http;
 using Wolverine.Marten;
 using Wolverine.Nats;
 
@@ -92,7 +93,15 @@ builder.Services.AddMarten(opts =>
     .UseLightweightSessions()
     .IntegrateWithWolverine();
 
+// The BFF has already checked who you are. We check for ourselves, because we're the ones who decide.
+// Who issues the tokens comes from the AppHost, and who they're for is in appsettings.json.
+builder.Services.AddAuthentication().AddJwtBearer();
+builder.Services.AddAuthorizationBuilder()
+    .AddPolicy(Contacts.CanSeeThem, policy => policy.RequireClaim("role", "SoftwareCenter"));
+builder.Services.AddWolverineHttp();
+
 var app = builder.Build();
 app.MapDefaultEndpoints();
+app.MapWolverineEndpoints();
 
 return await app.RunJasperFxCommands(args);

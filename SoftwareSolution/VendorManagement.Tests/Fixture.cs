@@ -2,6 +2,8 @@ using Alba;
 using System.Text.Json;
 using DotNet.Testcontainers.Builders;
 using DotNet.Testcontainers.Containers;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.Extensions.DependencyInjection;
 using NATS.Client.Core;
 using NATS.Client.JetStream;
 using Testcontainers.PostgreSql;
@@ -68,7 +70,10 @@ public class VendorManagementHost : IAsyncLifetime
             .RespondWith(Response.Create().WithBodyAsJson(request =>
                 new { accountNumber = AccountFor(Guid.Parse(request.PathSegments[1])) }));
 
-        Host = await AlbaHost.For<Program>()
+        Host = await AlbaHost.For<Program>(web => web.ConfigureServices(services =>
+                // What we'd have asked the identity provider for. Every check of a token is the service's own.
+                services.Configure<JwtBearerOptions>(JwtBearerDefaults.AuthenticationScheme,
+                    options => options.Configuration = Tokens.Provider)))
             .WithConfiguration("ConnectionStrings:software", _postgresContainer.GetConnectionString())
             .WithConfiguration("ConnectionStrings:nats",
                 NatsUrl)
