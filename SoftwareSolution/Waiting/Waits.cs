@@ -34,6 +34,7 @@ public record Waits
         { TotalDays: >= 2 } => $"{wait.TotalDays:0} days",
         { TotalHours: >= 2 } => $"{wait.TotalHours:0} hours",
         { TotalMinutes: >= 2 } => $"{wait.TotalMinutes:0} minutes",
-        _ => $"{wait.TotalSeconds:0} seconds",
+        { TotalSeconds: >= 2 } => $"{wait.TotalSeconds:0} seconds",
+        _ => "a moment",
     };
 }

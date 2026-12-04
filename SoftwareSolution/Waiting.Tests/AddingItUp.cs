@@ -35,6 +35,14 @@ public class AddingItUp
     }
 
     [Fact]
+    public void A_manager_was_looking()
+    {
+        var waits = new Waits().Hear("a", "proposed", Monday).Hear("a", "approved", Monday.AddMilliseconds(900));
+
+        Assert.Contains("the longest a moment.", waits.InWords(Monday));
+    }
+
+    [Fact]
     public void Nobody_has_asked_for_anything()
     {
         var words = new Waits().InWords(Monday);
