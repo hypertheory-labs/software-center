@@ -3,7 +3,7 @@ name: Build
 
 on:
   push:
-    branches: [main, pipeline]
+    branches: [main]
   pull_request:
 
 permissions:
