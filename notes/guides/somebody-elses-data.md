@@ -22,6 +22,7 @@ We didn't choose "copies" or "calls" for the app. We chose for each thing we nee
 
 - **If a vendor could stop being payable.** Here it never does, so an old copy can only say "not yet" when it could have said yes. The item goes on waiting, and somebody tries
   again. If it could stop, an old copy could say *yes*, and we'd owe money to somebody we can't pay. Then we'd ask, or let Accounts Payable have the last word.
+  (We do have a copy that goes both ways: [who can do what](sign-in.md#what-can-i-do). A yes that's a moment too late does no harm there.)
 - **If people needed the contact to do their work**, all day, whether VendorManagement was up or not. We'd have to think again about a copy, and about who may see it.
 
 ## What's true where you are?

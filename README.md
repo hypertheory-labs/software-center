@@ -16,8 +16,10 @@ flowchart LR
     browser["Browser (Angular)"] <--> bff["BFF: sign-in, intents, live updates"]
     bff <--> nats(["NATS JetStream"])
     bff -->|looks things up| vendors
+    bff -->|the admin's page| people
     nats <--> vendors["VendorManagement"]
     nats <--> catalog["Catalog"]
+    nats <--> people["People"]
     vendors --> payables["Accounts Payable (a fake)"]
 ```
 
@@ -37,15 +39,20 @@ aspire start
 It prints a link to the Aspire dashboard. The app is at <https://localhost:8000>. `aspire stop` stops it, and the data
 goes with it.
 
-Sign in by clicking one of the people on the login page, then the sign-in button. There are no passwords.
+Sign in by clicking one of the people on the login page, then the sign-in button. There are no passwords. The login page only says who you
+are, and the app decides what you can do.
 
 | | Can |
 | --- | --- |
-| Alice | look at the vendors and the catalog. No roles. |
-| Earl | propose items. He works in the Software Center. |
+| Alice, or any name you type | look at the vendors and the catalog. A newcomer. |
+| Earl | propose items. A member of the Software Center. |
 | Mary and Sue | do that, add and remove vendors, and review and retire items. They're managers. |
+| The admin | say what everyone else is, and none of the above. |
 
-It starts empty. **Add demo data**, on `bff` in the dashboard, fills it in a few seconds by asking for things as those people would.
+Earl, Mary and Sue are ready a few seconds after the app starts. To see how, sign in as somebody new in one browser and as the admin in another, and
+make the new one a manager.
+
+There are no vendors, and the catalog is empty. **Add demo data**, on `bff` in the dashboard, fills it in a few seconds by asking for things as those people would.
 From a terminal, that's `aspire resource bff demo-data`. Pressing it twice does no harm.
 
 [CritterWatch](https://critterwatch.jasperfx.net) is at <http://localhost:8001>, and shows what the services are sending each other and what
@@ -59,7 +66,7 @@ The tests start what they need in Docker, so nothing has to be running. `Walkthr
 these are run from `SoftwareSolution`.
 
 ```bash
-dotnet test --solution SoftwareSolution.slnx     # everything, in about three minutes
+dotnet test --solution SoftwareSolution.slnx     # everything, in about four minutes
 dotnet test --project Bff.Yarp.Tests             # one project
 dotnet test --project Bff.Yarp.Tests --filter-class '*.Unanswered'
 ```
@@ -68,7 +75,8 @@ dotnet test --project Bff.Yarp.Tests --filter-class '*.Unanswered'
 | --- | --- | --- |
 | `Bff.Yarp.Tests` | The BFF. The tests play the other services. | xUnit, Alba |
 | `Catalog.Tests` and `VendorManagement.Tests` | Each service by itself, as specifications. | [Bobcat](https://wolverinefx.io/guide/testing-with-bobcat.html) |
-| `Walkthrough.Tests` | The whole app in a browser. Nine lessons, one idea each, and tests of who you are, what the page may do, the demo data, and CritterWatch. | Aspire, Playwright |
+| `People.Tests` | Who can do what. Only NATS and HTTP, the way everyone else sees it. | xUnit, Alba |
+| `Walkthrough.Tests` | The whole app in a browser. Eleven lessons, one idea each, and tests of who you are, what the page may do, the demo data, and CritterWatch. | Aspire, Playwright |
 
 The lessons are the best way to see what this is about. To watch one:
 

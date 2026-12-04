@@ -29,6 +29,7 @@ Use an intent if any of these is true, and an ordinary request if none are:
 | Review an item | Borderline | Decided at once, but another manager may have been first |
 | Retire an item | Probably not | One service, at once, nobody to wait for. It is one today |
 | Change a vendor's contact | No | Same. Not built |
+| Make somebody a manager | No | Same. It says which version of them you were looking at, so an old one can't undo a newer one |
 
 ## Where intents live
 
@@ -60,7 +61,8 @@ both change. If nobody does, that's the missing service.
   say what isn't ready yet.
 - **Waiting needs a limit, and the limit isn't a no.** Ask again, then say it's late. Only the one who decides can
   say no.
-- **A copy can be old.** Know what being old can hurt. Ours may say no early, and never yes.
+- **A copy can be old.** Know what being old can hurt. Ours may say no early, and never yes, except for one: what
+  you can do. That can be taken away, so for a moment it can say yes when it shouldn't.
 - **Can it change after you send it?** If not, send all of it. If so, say which version it is.
 - **Undoing is a message too**, and may arrive first.
 

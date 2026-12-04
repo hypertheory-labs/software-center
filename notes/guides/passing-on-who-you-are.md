@@ -61,12 +61,19 @@ reach it could claim to be the BFF.
 
 ```csharp
 builder.Services.AddAuthentication().AddJwtBearer();
-builder.Services.AddAuthorizationBuilder()
-    .AddPolicy(Contacts.CanSeeThem, policy => policy.RequireClaim("role", "SoftwareCenter"));
 ```
 
 `AddJwtBearer` gets the identity provider's public keys by itself, and checks who signed the token, who issued it, who it's for,
 and whether it has expired. It doesn't have to ask anyone about each request.
+
+The token says who's asking, and not what they can do. That's for [People](sign-in.md#what-can-i-do) to say, and this service keeps its own
+copy, because the request came to it and it's the one that answers:
+
+[`Contacts.cs`](../../SoftwareSolution/VendorManagement/Contacts.cs)
+
+```csharp
+        await session.LoadAsync<PersonRole>(user.Id(), cancellation) is { Role: Role.Member or Role.Manager }
+```
 
 ## Is this the person who added the vendor?
 
@@ -93,5 +100,5 @@ Messages never carry someone's `sub`, because other services keep them. They car
 
 ## What else you could do
 
-Trust the BFF and send a header that says who it is, call the service from an endpoint in the BFF, or have a service that knows
-who everyone is. Why we didn't is in the plan, [calamanco](../../plans/2026-12-03-calamanco.md).
+Trust the BFF and send a header that says who it is, call the service from an endpoint in the BFF, or ask People each
+time. Why we didn't is in the plans, [calamanco](../../plans/2026-12-03-calamanco.md) and [nankeen](../../plans/2026-12-04-nankeen.md).

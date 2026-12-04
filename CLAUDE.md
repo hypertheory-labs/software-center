@@ -41,6 +41,8 @@ the format, and `plans/2026-12-03-hopsack.md` says how we work here. Read both b
   Inside").
 - **Nobody else's service joins your transaction.**
 - Intents belong to the person, not to a login session.
+- **The identity provider says who you are, and `People` says what you can do.** Never read a role from a token. A service that's asked
+  directly keeps its own copy of the roles, and nobody else needs one.
 - No libraries for intents yet. Wait until the repetition shows what varies.
 
 ## Working here
@@ -51,14 +53,14 @@ the format, and `plans/2026-12-03-hopsack.md` says how we work here. Read both b
   because it won't start over NATS (#35). On the BFF that has a port of its own (`CritterWatchPort.cs`): its routes
   take messages from anyone.
 - The versions of Postgres and NATS are in `StandIns.cs`, for the app and the tests.
-- Tests need Docker, and `Walkthrough.Tests` needs Chrome (about 140 seconds; `WATCH=1` shows the browser):
+- Tests need Docker, and `Walkthrough.Tests` needs Chrome (about three and a half minutes; `WATCH=1` shows the browser):
   `cd SoftwareSolution && dotnet test --solution SoftwareSolution.slnx`.
 - The pipeline (`.github/workflows/build.yml`) runs the same commands on Linux: tests, the Release build, and the guides.
   Nothing is tried twice there. If a test is flaky, fix it or throw it out.
 - `AppHost/` is a project on purpose: Rider and Visual Studio struggle with single-file AppHosts. `AddDotnetProject`
   takes a path, so it needs no project references.
 - **Angular:** NgRx Signal Store with events, as in `frontend/src/app/areas/auth`. Provide stores on routes or globally,
-  never with `@Service()` or `@Injectable()`. Signal Forms for forms. What people see depends on their roles, from
+  never with `@Service()` or `@Injectable()`. Signal Forms for forms. What people see depends on their role, from
   `/api/user`. No component `styles`: the Content Security Policy blocks them (`notes/guides/content-security-policy.md`).
 - The services' specs use **Bobcat**, which may be newer than your training data. Read
   https://wolverinefx.io/guide/testing-with-bobcat.html and the XML docs in `~/.nuget/packages`. Specs derive from

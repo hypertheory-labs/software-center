@@ -58,8 +58,8 @@ Not chosen, and why:
 
 ## What has to change first
 
-- **Sign-in.** Today you click on Mary and you're a manager. It needs a real provider, such as Authentik, that also says what
-  roles people have, and only people we've invited.
+- **Sign-in.** Today you click on Mary and you're a manager. It needs a real provider, such as Authentik, and only people
+  we've invited. It doesn't have to know what they can do, because the app does.
 - **Only the BFF is public.** The services have routes that take messages from anyone who can reach them
   (`Bff.Yarp/Extensions/CritterWatchPort.cs` says why), and NATS has no sign-in
   ([#26](https://github.com/hypertheory-labs/software-center/issues/26)). CritterWatch and any dashboards stay private.

@@ -23,13 +23,14 @@ The first four.
 | | Replaced inside | Reaches that isn't ours | How long |
 | --- | --- | --- | --- |
 | `Catalog.Tests` | Nothing, but see below | Nothing | 26 tests, 7 seconds |
-| `VendorManagement.Tests` | The identity provider's keys | Nothing. We play Accounts Payable | 33 tests, 30 seconds |
-| `Bff.Yarp.Tests` | The sign-in cookie: a header says who you are | Nothing. We play the other services | 72 tests, 11 seconds |
-| `Walkthrough.Tests` | Nothing | A stylesheet and a logo, from the internet | 18 tests, nearly 3 minutes |
+| `VendorManagement.Tests` | The identity provider's keys | Nothing. We play Accounts Payable | 34 tests, 30 seconds |
+| `People.Tests` | The identity provider's keys | Nothing. The tests only use NATS and HTTP | 14 tests, 9 seconds |
+| `Bff.Yarp.Tests` | The sign-in cookie: a header says who you are | Nothing. We play the other services | 79 tests, 11 seconds |
+| `Walkthrough.Tests` | Nothing | A stylesheet and a logo, from the internet | 20 tests, 3 and a half minutes |
 
-By our own rule, the first three could stop a release, and the last one nearly. There are 131 quick ones and 18 slow ones, which wasn't a plan. We ask something in the browser when it's only true with everything running.
+By our own rule, the first four could stop a release, and the last one nearly. There are 153 quick ones and 20 slow ones, which wasn't a plan. We ask something in the browser when it's only true with everything running.
 
-If you'd like names: we call all four **system tests**. Reaching somebody else's running copy would make one a **system integration test**. We have none of those, so nothing here can tell us if we're wrong about Accounts Payable.
+If you'd like names: we call all five **system tests**. Reaching somebody else's running copy would make one a **system integration test**. We have none of those, so nothing here can tell us if we're wrong about Accounts Payable.
 
 ## What would change our minds
 
@@ -73,12 +74,12 @@ The BFF keeps who you are in a cookie, and you get one by signing in. Its tests 
                     options.SchemeMap[CookieAuthenticationDefaults.AuthenticationScheme].HandlerType = typeof(HeaderSignIn));
 ```
 
-So a test can be anybody, with any roles, and with a token that ran out an hour ago, in a line or two. What we pay is that none of those 72 tests could notice if signing in were broken. The browser tests sign in for real, every time, and that's why we can afford it.
+So a test can be anybody, with a token that ran out an hour ago, in a line or two. What we pay is that none of those 79 tests could notice if signing in were broken. The browser tests sign in for real, every time, and that's why we can afford it.
 
 ## Where ours are weak
 
 - **The way in isn't tested.** The tests of `Catalog` and `VendorManagement` hand each command straight to Wolverine. The real ones arrive through NATS. We made both services listen in the wrong place, so that no command could ever reach them, and all 59 of their tests passed. A
-  lesson in the browser failed. ([#22](https://github.com/hypertheory-labs/software-center/issues/22))
+  lesson in the browser failed. ([#22](https://github.com/hypertheory-labs/software-center/issues/22)) `People` is newer, and its tests use nothing but NATS and HTTP. Break it the same way, and 13 of its 14 fail.
 - **We play both sides.** In the BFF's tests we play the vendors service, and in the vendors service's tests we play the BFF. They share the types of the messages, so the compiler catches some of it. It can't catch the two sides disagreeing about what a message *means*.
 - **The browser tests reach something that isn't ours.** The [fake login page](../../SoftwareSolution/MockOauth2/html/login.html) gets its stylesheet from a public site. If that were slow one day, every browser test might be.
 

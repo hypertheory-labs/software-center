@@ -254,6 +254,43 @@ sequenceDiagram
 
 - **If VendorManagement is down, this fails**, and asking for a vendor doesn't. That's the difference an intent makes.
 
+## Who can do what
+
+The identity provider says who you are, and People says what you can do. Nobody is invited: they sign in, and then the admin can see them.
+
+```mermaid
+sequenceDiagram
+    participant P as Pat's browser
+    participant A as The admin's browser
+    participant E as BFF
+    participant H as People
+    participant V as VendorManagement
+    P->>E: signs in
+    E->>H: people-arrivals.turned-up (PersonTurnedUp)
+    Note over H: never heard of Pat, so a newcomer. Nobody needs telling
+    E-->>P: in, as a newcomer
+    A->>E: GET /api/people
+    E->>H: the same request (the admin's token)
+    H-->>A: everyone, and each one's version
+    A->>E: PUT /api/people/{pat}/role (Manager, version 1)
+    E->>H: the same request (the admin's token)
+    Note over H: is it really the admin? Is Pat still at version 1?
+    H-->>A: Pat, version 2
+    H->>E: people.evt.{pat}.role (Manager, version 2)
+    H->>V: the same
+    Note over E,V: each keeps its own copy
+    E-->>P: role-changed (only Pat's tabs)
+    P->>E: GET /api/user
+    E-->>P: a manager. The buttons appear
+```
+
+- **If you aren't in the copy, you're a newcomer.** So an empty copy is safe, and only being *late* can do harm.
+- **This copy can say yes for too long,** because a role can be taken away. What you asked for while the BFF thought you could, stands.
+- **Catalog has no copy.** "May she ask?" is the BFF's question, and "does it happen?" is Catalog's, which is about the item.
+- **It's a request and not an intent.** One service decides, at once. If People is down, nobody's role can change, and everything else carries on.
+- **The version is in the request too.** An old "make Pat a manager" that turns up late can't undo a newer answer.
+- **Names don't stay on a stream.** An arrival has one, and NATS forgets it as soon as People has it. What's announced has only our id.
+
 ## When something crashes
 
 "Saved first, then sent" has to be true at both ends, or a crash in the middle loses a message.
@@ -300,6 +337,8 @@ sequenceDiagram
 | `catalog.closing.{removalId}.closed` / `.has-items` | `CATALOG` | Catalog | VendorManagement |
 | `catalog.evt.{itemId}.proposed` / `.approved` / `.turneddown` / `.retired` | `CATALOG` | Catalog | BFF |
 | `catalog-requests.evt.{requestId}.accepted` / `.rejected` | `CATALOG-REQUESTS` | Catalog | BFF |
+| `people-arrivals.turned-up` | `PEOPLE-ARRIVALS` | BFF | People |
+| `people.evt.{personId}.role` | `PEOPLE` | People | BFF, VendorManagement |
 
 `cmd` asks for something, `evt` says what happened, and `closing` is the two services talking about one removal. They're
 set up in each service's `Program.cs`.
@@ -318,16 +357,21 @@ flowchart LR
     bff -->|forwards| vendors
     bff --> bffdb["bff-db"]
     streams["nats-streams"] -.->|makes the streams, then stops| nats
+    bff -->|forwards| people
     vendors --> nats
     vendors --> software
     vendors --> payables["accounts-payable"]
     vendors -->|its public keys| identity
     catalog --> nats
     catalog --> catalogdb["catalog-db"]
+    people --> nats
+    people --> peopledb["people-db"]
+    people -->|its public keys| identity
     bffdb --> postgres
     software --> postgres
     catalogdb --> postgres
+    peopledb --> postgres
 ```
 
-`critterwatch` isn't in the picture. The three services tell it what they're doing, and it asks them things, over HTTP, and nobody
+`critterwatch` isn't in the picture. The four services tell it what they're doing, and it asks them things, over HTTP, and nobody
 waits for it. If it's down, the services carry on, and what they'd have told it is lost. It has a database of its own too.

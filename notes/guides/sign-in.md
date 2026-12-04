@@ -50,8 +50,8 @@ sign-in would deliver people there.
 
 ## Who am I?
 
-The page asks `GET /api/user`, which always answers 200 and says whether you're signed in, and your roles. The page uses
-them to decide what to *show*. What you're *allowed* to do is decided by the BFF's policies
+The page asks `GET /api/user`, which always answers 200 and says whether you're signed in, and your role. The page uses
+it to decide what to *show*. What you're *allowed* to do is decided by the BFF's policies
 ([`Policies.cs`](../../SoftwareSolution/Bff.Yarp/Extensions/Policies.cs)), every time you ask.
 
 If you aren't signed in, everything else under `/api` answers 401 and not a redirect, because a `fetch` can't do anything
@@ -66,6 +66,29 @@ useful with a login page:
                         return Task.CompletedTask;
                     };
 ```
+
+## What can I do?
+
+The identity provider says who you are. What you can do is for the app to say, and the `People` service does. When you sign in,
+the BFF tells it, with a message. If it's never heard of you, you're a newcomer, until the admin says otherwise.
+
+The BFF keeps a copy of everyone's role, and looks you up on every request:
+
+[`Roles.cs`](../../SoftwareSolution/Bff.Yarp/People/Roles.cs)
+
+```csharp
+        var known = await session.LoadAsync<PersonRole>(principal.Id());
+        var role = new Claim(Claim, (known?.Role ?? Role.Newcomer).ToString());
+        // A new one, because this can be called more than once for a request.
+        return new ClaimsPrincipal(new ClaimsIdentity(
+            [.. identity.Claims.Where(c => c.Type != Claim), role], identity.AuthenticationType, identity.NameClaimType, Claim));
+```
+
+So a role that's taken away is gone on your next request, and your page finds out by itself. If it were in the token, or the
+cookie, it would last until you signed in again. A role that *is* in the token is thrown away.
+
+What we pay is a look in the database for each request, and a copy that can be a moment behind. If the admin takes your role away
+as you click, the click may count.
 
 ## Signing out is a form
 
@@ -113,7 +136,10 @@ for one, it needs an antiforgery token, or a check that the browser's `Sec-Fetch
 
 - **It doesn't stop script that gets into our page.** It can't take the cookie, but it can ask for things as you. An
   antiforgery token wouldn't help, because the script can read that too. A [Content Security Policy](content-security-policy.md) does.
-- **It doesn't notice a change of roles.** They're in the cookie, from when you signed in.
+- **It doesn't stop somebody who has left.** Taking away their role doesn't sign them out. Ending the account is the identity
+  provider's job, and our cookie would go on working until it expires.
+- **There's one admin.** It's the person named in a setting, and nobody can make another
+  ([#30](https://github.com/hypertheory-labs/software-center/issues/30)).
 - **It isn't ready for two BFFs.** They would have to share the keys that encrypt the cookie, and signing out only closes the
   streams in the process that hears it ([#27](https://github.com/hypertheory-labs/software-center/issues/27)).
 
@@ -126,5 +152,5 @@ for one, it needs an antiforgery token, or a check that the browser's `Sec-Fetch
 - **Make you sign in before the page loads.** It works better as a demonstration when you can see the steps
   ([#31](https://github.com/hypertheory-labs/software-center/issues/31)).
 
-This was built before we wrote plans, so the reasons are here. The plan for guides is
-[hopsack](../../plans/2026-12-03-hopsack.md).
+Most of this was built before we wrote plans, so the reasons are here. Why the app decides what you can do is in
+[nankeen](../../plans/2026-12-04-nankeen.md), and the plan for guides is [hopsack](../../plans/2026-12-03-hopsack.md).
