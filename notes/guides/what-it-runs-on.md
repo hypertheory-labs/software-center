@@ -90,7 +90,8 @@ Here that's the Aspire dashboard, which is one more stand-in. It's easy to think
 ## Two stories about stand-ins
 
 **Two that disagreed.** For a while the app ran Postgres 18, and the tests ran 17. Nobody chose that. Aspire's package picked one, and we typed the other. It did no harm that we know of, and it might have: the point of testing on a real database is that it's the
-same one. Now both say which version, and they should say whatever production has. Nothing but a comment makes them agree. That's what we pay for choosing two rows of the table.
+same one. Now the versions are in one file that the app and the tests both use ([`StandIns.cs`](../../SoftwareSolution/StandIns.cs)), and it should say whatever production has. That's what we pay for choosing
+two rows of the table: somebody has to make them agree.
 
 **One that was shared.** The AppHost keeps the identity provider between runs. If the browser tests ran while the app was up, they took the app's one away and started another, at another address. From the app, the identity provider had just stopped answering, for no reason
 you could see. Now the tests have their own. It was "use a shared dev environment", on one laptop.
@@ -99,6 +100,6 @@ you could see. Now the tests have their own. It was "use a shared dev environmen
 
 Checked on 2026-12-04. To check again:
 
-- **The versions agree:** look for `postgres:` and `nats:` in the three test projects, and `WithImageTag` in `AppHost.cs`.
+- **The versions agree:** nothing in the AppHost or the test projects should name a version of Postgres or NATS. They should all say `StandIns`.
 - **The service runs without Aspire:** `dotnet test --project VendorManagement.Tests`. Nothing in it starts an AppHost.
 - **The browser tests leave a running app alone:** start the app, run a lesson, and sign in to the app again.

@@ -27,7 +27,8 @@ the format, and `plans/2026-12-03-hopsack.md` says how we work here. Read both b
 - Nearly everything goes up as a draft first (`drafts/plan.draft.md`, not committed), and then an as-built after the work.
 - `phoropter affected <file>` lists what was decided about a file. If `phoropter url` finds no server, start `phoropter`.
 - `notes/guides/` says how we do things, in the present tense. When code a guide quotes changes, change the guide in the
-  same commit. Its code blocks are exact quotes, each under a link to its file.
+  same commit. Its code blocks are exact quotes, each under a link to its file, and
+  `dotnet run notes/guides/Check.cs` checks them.
   New ones start with the discussion (what you might choose, when, and what you'd pay; what we did; what would change our minds) and end with how to check it's
   still true: `somebody-elses-data.md`, `what-it-runs-on.md`. The other three haven't been changed over yet.
 - A **test double** is inside our code, in place of some of it. A **stand-in** is outside it, like Postgres in a container. Not "mock" for both.
@@ -50,7 +51,7 @@ the format, and `plans/2026-12-03-hopsack.md` says how we work here. Read both b
 - CritterWatch (`CritterWatchConsole`, at `http://localhost:8001`) is there to look at, and nothing may depend on it. It talks HTTP,
   because it won't start over NATS (#35). On the BFF that has a port of its own (`CritterWatchPort.cs`): its routes
   take messages from anyone.
-- The versions of Postgres and NATS are in `AppHost.cs` and in all three services' test projects. Change them together.
+- The versions of Postgres and NATS are in `StandIns.cs`, for the app and the tests.
 - Tests need Docker, and `Walkthrough.Tests` needs Chrome (about 140 seconds; `WATCH=1` shows the browser):
   `cd SoftwareSolution && dotnet test --solution SoftwareSolution.slnx`.
 - `AppHost/` is a project on purpose: Rider and Visual Studio struggle with single-file AppHosts. `AddDotnetProject`
