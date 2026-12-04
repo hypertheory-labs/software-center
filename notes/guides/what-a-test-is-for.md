@@ -22,13 +22,13 @@ The first four.
 
 | | Replaced inside | Reaches that isn't ours | How long |
 | --- | --- | --- | --- |
-| `Catalog.Tests` | Nothing, but see below | Nothing | 26 tests, 7 seconds |
-| `VendorManagement.Tests` | The identity provider's keys | Nothing. We play Accounts Payable | 34 tests, 30 seconds |
+| `Catalog.Tests` | Nothing, but see below | Nothing | 27 tests, 7 seconds |
+| `VendorManagement.Tests` | The identity provider's keys | Nothing. We play Accounts Payable | 35 tests, 30 seconds |
 | `People.Tests` | The identity provider's keys | Nothing. The tests only use NATS and HTTP | 14 tests, 9 seconds |
-| `Bff.Yarp.Tests` | The sign-in cookie: a header says who you are | Nothing. We play the other services | 79 tests, 11 seconds |
+| `Bff.Yarp.Tests` | The sign-in cookie: a header says who you are | Nothing. We play the other services | 83 tests, 12 seconds |
 | `Walkthrough.Tests` | Nothing | A stylesheet and a logo, from the internet | 20 tests, 3 and a half minutes |
 
-By our own rule, the first four could stop a release, and the last one nearly. There are 153 quick ones and 20 slow ones, which wasn't a plan. We ask something in the browser when it's only true with everything running.
+By our own rule, the first four could stop a release, and the last one nearly. There are 159 quick ones and 20 slow ones, which wasn't a plan. We ask something in the browser when it's only true with everything running.
 
 If you'd like names: we call all five **system tests**. Reaching somebody else's running copy would make one a **system integration test**. We have none of those, so nothing here can tell us if we're wrong about Accounts Payable.
 
@@ -74,16 +74,28 @@ The BFF keeps who you are in a cookie, and you get one by signing in. Its tests 
                     options.SchemeMap[CookieAuthenticationDefaults.AuthenticationScheme].HandlerType = typeof(HeaderSignIn));
 ```
 
-So a test can be anybody, with a token that ran out an hour ago, in a line or two. What we pay is that none of those 79 tests could notice if signing in were broken. The browser tests sign in for real, every time, and that's why we can afford it.
+So a test can be anybody, with a token that ran out an hour ago, in a line or two. What we pay is that none of those 83 tests could notice if signing in were broken. The browser tests sign in for real, every time, and that's why we can afford it.
 
 ## Where ours are weak
 
-- **The way in isn't tested.** The tests of `Catalog` and `VendorManagement` hand each command straight to Wolverine. The real ones arrive through NATS. We made both services listen in the wrong place, so that no command could ever reach them, and all 59 of their tests passed. A
-  lesson in the browser failed. ([#22](https://github.com/hypertheory-labs/software-center/issues/22)) `People` is newer, and its tests use nothing but NATS and HTTP. Break it the same way, and 13 of its 14 fail.
+- **Most of them use a side door.** The real messages arrive through NATS. Most tests of `Catalog`, `VendorManagement` and the BFF hand them straight to Wolverine, because they're about what's decided. A few come in by the front ([the first story](#four-stories-about-tests) says why), and they only show that it opens.
 - **We play both sides.** In the BFF's tests we play the vendors service, and in the vendors service's tests we play the BFF. They share the types of the messages, so the compiler catches some of it. It can't catch the two sides disagreeing about what a message *means*.
 - **The browser tests reach something that isn't ours.** The [fake login page](../../SoftwareSolution/MockOauth2/html/login.html) gets its stylesheet from a public site. If that were slow one day, every browser test might be.
 
-## Three stories about tests
+## Four stories about tests
+
+**138 that passed when nobody could hear.** We made `Catalog`, `VendorManagement` and the BFF listen in the wrong places, so that most of the real messages could never reach them. Every one of their own tests passed. So did all of Catalog's when a message lost a field on its way through NATS, because
+handing over an object skips the JSON. Now each has a test or two that tell it everything it's ever told, through NATS, and wait for what comes out:
+
+[`ThroughNats.cs`](../../SoftwareSolution/VendorManagement.Tests/ThroughNats.cs)
+
+```csharp
+        var later = await AskToRemoveIt();
+        await app.Put($"catalog.closing.{later}.closed", new VendorIsClosed(later, _vendor));
+        await Hears("VENDOR-REQUESTS", $"vendor-requests.evt.{later}.accepted");
+```
+
+They take about a second and a half altogether. We didn't change the others: a door only needs opening once for each message. [`Check.cs`](Check.cs) fails the build if a service listens for something that none of its tests puts on NATS. Before these, it would have listed 21.
 
 **One that failed for a reason no Mac would show you.** We said the browser tests could run in a pipeline, and they did, on the fifth try. Two of them stop a container. On Linux that changes the machine's own network, and Chrome drops every connection when that happens. On a Mac
 it never notices, because containers run in a virtual machine. So the machine is a stand-in too, for the one it'll really run on. [`build.yml`](../../.github/workflows/build.yml) says what we did.
@@ -101,4 +113,4 @@ Checked on 2026-12-04. To check again:
 
 - **How many, and how long:** the last lines of the Tests job in the [pipeline](https://github.com/hypertheory-labs/software-center/actions). It runs one project at a time, and whichever goes first is slower than it should be.
 - **What's replaced:** look for `ConfigureServices` in the test projects. There should be one in `BffHost.cs`, one in VendorManagement's `Fixture.cs`, and no others.
-- **The way in isn't tested:** in `Catalog/Program.cs`, change `catalog.cmd.>` to something else, and run `Catalog.Tests`. If anything fails, this page is out of date, and that's good news.
+- **The front door:** in `Catalog/Program.cs`, change `catalog.cmd.>` to something else, and run `Catalog.Tests`. One should fail, and it should be the one in `ThroughNats.cs`.

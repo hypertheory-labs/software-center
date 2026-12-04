@@ -22,7 +22,7 @@ namespace People.Tests;
 
 /// <summary>The real service, on a throwaway Postgres and NATS. The tests only use what's outside it: NATS, and HTTP.</summary>
 /// <remarks>
-/// WHY not hand it messages through Wolverine, as the other services' tests do: then they'd pass if it were listening in the wrong
+/// WHY not hand it messages through Wolverine, as most of the other services' tests do: then they'd pass if it were listening in the wrong
 /// place (notes/guides/what-a-test-is-for.md).
 /// </remarks>
 public class PeopleHost : IAsyncLifetime
