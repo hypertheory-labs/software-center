@@ -1,6 +1,7 @@
 using System.Security.Claims;
 using Marten;
 using Microsoft.AspNetCore.Authorization;
+using PeopleMessages;
 using ServiceDefaults;
 using VendorMessages;
 using Wolverine.Http;
@@ -14,13 +15,17 @@ public record VendorContact(PointOfContact Contact, bool CanChange);
 /// <remarks>
 /// WHY it isn't in what we announce about a vendor: that stays on a stream for good, which is no place for
 /// someone's phone number.
+/// WHY the token isn't asked what they can do: it only says who they are. That's People's to say, and we have a copy.
 /// </remarks>
 public static class Contacts
 {
-    /// <summary>Anyone in the software center. Their role is in the token, and this is the only place that knows.</summary>
-    public const string CanSeeThem = nameof(CanSeeThem);
+    /// <summary>Anyone in the software center can see them.</summary>
+    public static async Task<IResult> BeforeAsync(ClaimsPrincipal user, IQuerySession session, CancellationToken cancellation) =>
+        await session.LoadAsync<PersonRole>(user.Id(), cancellation) is { Role: Role.Member or Role.Manager }
+            ? WolverineContinue.Result()
+            : Results.Forbid();
 
-    [Authorize(CanSeeThem)]
+    [Authorize]
     [WolverineGet("/api/vendors/{id}/contact")]
     public static async Task<VendorContact?> Get(
         Guid id, ClaimsPrincipal user, IQuerySession session, CancellationToken cancellation)

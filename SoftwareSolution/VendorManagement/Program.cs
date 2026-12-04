@@ -3,6 +3,8 @@ using CatalogMessages;
 using JasperFx;
 using JasperFx.Events.Projections;
 using Marten;
+using NATS.Client.JetStream.Models;
+using PeopleMessages;
 using VendorManagement;
 using VendorMessages;
 using Wolverine;
@@ -57,6 +59,11 @@ builder.UseWolverine(opts =>
     opts.ListenToNatsSubject("vendors.cmd.>")
         .UseJetStream("VENDORS", "vendor-api");
 
+    // What everyone can do (Roles.cs). From the first one ever, so we know about people from before we were here.
+    opts.ListenToNatsSubject("people.evt.>")
+        .UseJetStream("PEOPLE", "vendor-roles")
+        .DeliverFrom(ConsumerConfigDeliverPolicy.All);
+
     // What Catalog says about a vendor we're removing (RemovingVendors.cs).
     opts.ListenToNatsSubject("catalog.closing.>")
         .UseJetStream("CATALOG", "vendor-removals");
@@ -92,6 +99,7 @@ builder.UseWolverine(opts =>
 builder.Services.AddMarten(opts =>
     {
         opts.Projections.Snapshot<Vendor>(SnapshotLifecycle.Inline);
+        opts.Schema.For<PersonRole>().UseNumericRevisions(true);
 
         // "One vendor per domain" spans streams, so it's a consistency boundary over every
         // event tagged with the domain (DCB), not a rule inside one vendor's stream.
@@ -106,8 +114,7 @@ builder.Services.AddMarten(opts =>
 // The BFF has already checked who you are. We check for ourselves, because we're the ones who decide.
 // Who issues the tokens comes from the AppHost, and who they're for is in appsettings.json.
 builder.Services.AddAuthentication().AddJwtBearer();
-builder.Services.AddAuthorizationBuilder()
-    .AddPolicy(Contacts.CanSeeThem, policy => policy.RequireClaim("role", "SoftwareCenter"));
+builder.Services.AddAuthorization();
 builder.Services.AddWolverineHttp();
 
 var app = builder.Build();

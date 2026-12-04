@@ -13,7 +13,8 @@ public static class Tokens
 
     public static readonly OpenIdConnectConfiguration Provider = new() { Issuer = Issuer, SigningKeys = { Key } };
 
-    public static string For(string sub, string[] roles, string issuer = Issuer, string audience = "software-api",
+    /// <param name="roles">In case it says what they can do. That isn't its to say, so it should make no difference.</param>
+    public static string For(string sub, string[]? roles = null, string issuer = Issuer, string audience = "software-api",
         TimeSpan? expiresIn = null, RsaSecurityKey? key = null)
     {
         var expires = DateTime.UtcNow + (expiresIn ?? TimeSpan.FromMinutes(5));
@@ -24,7 +25,7 @@ public static class Tokens
             IssuedAt = expires.AddHours(-1),
             NotBefore = expires.AddHours(-1),
             Expires = expires,
-            Claims = new Dictionary<string, object> { ["sub"] = sub, ["role"] = roles },
+            Claims = new Dictionary<string, object> { ["sub"] = sub, ["role"] = roles ?? [] },
             SigningCredentials = new SigningCredentials(key ?? Key, SecurityAlgorithms.RsaSha256),
         });
     }

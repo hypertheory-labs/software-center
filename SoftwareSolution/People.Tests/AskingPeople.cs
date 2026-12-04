@@ -25,7 +25,7 @@ public abstract class AskingPeople(PeopleHost app)
             var result = await app.Host.Scenario(s =>
             {
                 s.Get.Url("/api/people");
-                s.WithRequestHeader("Authorization", $"Bearer {Tokens.For("admin", [])}");
+                s.WithRequestHeader("Authorization", $"Bearer {Tokens.For("admin")}");
             });
             var people = JsonSerializer.Deserialize<PersonView[]>(await result.ReadAsTextAsync(), Json)!;
             if (people.SingleOrDefault(p => p.Id == UserId.FromSub(sub)) is { } found) return found;
@@ -46,7 +46,7 @@ public abstract class AskingPeople(PeopleHost app)
         var result = await app.Host.Scenario(s =>
         {
             s.Put.Json(new { role = role.ToString(), version }).ToUrl($"/api/people/{UserId.FromSub(sub)}/role");
-            if (token != "") s.WithRequestHeader("Authorization", $"Bearer {token ?? Tokens.For("admin", [])}");
+            if (token != "") s.WithRequestHeader("Authorization", $"Bearer {token ?? Tokens.For("admin")}");
             s.StatusCodeShouldBe(expect);
         });
         return expect == 200 ? JsonSerializer.Deserialize<PersonView>(await result.ReadAsTextAsync(), Json) : null;

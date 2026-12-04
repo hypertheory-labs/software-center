@@ -3,6 +3,7 @@ using Alba;
 using Bobcat;
 using CatalogMessages;
 using Microsoft.IdentityModel.Tokens;
+using PeopleMessages;
 using ServiceDefaults;
 using VendorMessages;
 using Wolverine.Bobcat;
@@ -13,7 +14,6 @@ namespace VendorManagement.Tests;
 public class SeeingContacts : WolverineSpec
 {
     private static readonly PointOfContact Pat = new("Pat Jones", "pat@example.com", "555-1212");
-    private static readonly string[] Manager = ["SoftwareCenter", "Manager"];
 
     private readonly VendorManagementHost app;
 
@@ -47,17 +47,35 @@ public class SeeingContacts : WolverineSpec
     {
         var vendor = await GivenMaryAddedAVendor();
 
-        Assert.Equal(new VendorContact(Pat, CanChange: true), await Ask(vendor, Tokens.For("mary", Manager)));
-        Assert.Equal(new VendorContact(Pat, CanChange: false), await Ask(vendor, Tokens.For("sue", Manager)));
+        Assert.Equal(new VendorContact(Pat, CanChange: true), await Ask(vendor, Tokens.For("mary")));
+        Assert.Equal(new VendorContact(Pat, CanChange: false), await Ask(vendor, Tokens.For("sue")));
     }
 
     [Fact]
-    public async Task Outside_the_software_center_you_cant_see_it() =>
-        await Ask(await GivenMaryAddedAVendor(), Tokens.For("alice", []), expect: 403);
+    public async Task Outside_the_software_center_you_cant_see_it_whatever_your_token_says()
+    {
+        var vendor = await GivenMaryAddedAVendor();
+        await app.PeopleSays("the-admin", 2, Role.Admin);
+
+        await Ask(vendor, Tokens.For("alice"), expect: 403);
+        await Ask(vendor, Tokens.For("alice", ["SoftwareCenter", "Member", "Manager"]), expect: 403);
+        await Ask(vendor, Tokens.For("the-admin"), expect: 403);
+    }
+
+    [Fact]
+    public async Task And_once_youve_left_it_you_cant_any_more()
+    {
+        var (vendor, pat) = (await GivenMaryAddedAVendor(), $"pat-{Guid.NewGuid():N}");
+        await app.PeopleSays(pat, 2, Role.Member);
+        await Ask(vendor, Tokens.For(pat));
+
+        await app.PeopleSays(pat, 3, Role.Newcomer);
+        await Ask(vendor, Tokens.For(pat), expect: 403);
+    }
 
     [Fact]
     public async Task There_isnt_one_for_a_vendor_we_dont_have() =>
-        await Ask(Guid.NewGuid(), Tokens.For("mary", Manager), expect: 404);
+        await Ask(Guid.NewGuid(), Tokens.For("mary"), expect: 404);
 
     [Fact]
     public async Task Or_for_one_thats_been_removed()
@@ -67,16 +85,16 @@ public class SeeingContacts : WolverineSpec
         await GivenReceived(new RemoveVendor(removal, vendor, UserId.FromSub("mary")));
         await GivenReceived(new VendorIsClosed(removal, vendor));
 
-        await Ask(vendor, Tokens.For("mary", Manager), expect: 404);
+        await Ask(vendor, Tokens.For("mary"), expect: 404);
     }
 
     public static TheoryData<string, string?> BadTokens => new()
     {
         { "none", null },
-        { "somebody else signed it", Tokens.For("mary", Manager, key: new RsaSecurityKey(RSA.Create(2048)) { KeyId = "ours" }) },
-        { "from another provider", Tokens.For("mary", Manager, issuer: "https://elsewhere.test") },
-        { "for another service", Tokens.For("mary", Manager, audience: "payroll") },
-        { "expired", Tokens.For("mary", Manager, expiresIn: TimeSpan.FromMinutes(-10)) },
+        { "somebody else signed it", Tokens.For("mary", key: new RsaSecurityKey(RSA.Create(2048)) { KeyId = "ours" }) },
+        { "from another provider", Tokens.For("mary", issuer: "https://elsewhere.test") },
+        { "for another service", Tokens.For("mary", audience: "payroll") },
+        { "expired", Tokens.For("mary", expiresIn: TimeSpan.FromMinutes(-10)) },
     };
 
     [Theory]

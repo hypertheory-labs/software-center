@@ -2,10 +2,13 @@ using Alba;
 using System.Text.Json;
 using DotNet.Testcontainers.Builders;
 using DotNet.Testcontainers.Containers;
+using Marten;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.Extensions.DependencyInjection;
 using NATS.Client.Core;
 using NATS.Client.JetStream;
+using PeopleMessages;
+using ServiceDefaults;
 using Testcontainers.PostgreSql;
 using WireMock.RequestBuilders;
 using WireMock.ResponseBuilders;
@@ -79,6 +82,32 @@ public class VendorManagementHost : IAsyncLifetime
                 NatsUrl)
             .WithConfiguration("services:accounts-payable:http:0", Payables.Url!)
             .StartAsync();
+
+        await PeopleSays("mary", 2, Role.Manager);
+        await PeopleSays("sue", 2, Role.Manager);
+        await PeopleSays("earl", 2, Role.Member);
+    }
+
+    /// <summary>Puts on NATS what People does when somebody's role changes, and waits until we've heard.</summary>
+    public async Task PeopleSays(string sub, int version, Role role)
+    {
+        await using var nats = new NatsConnection(new NatsOpts { Url = NatsUrl });
+        var id = UserId.FromSub(sub);
+        (await new NatsJSContext(nats).PublishAsync($"people.evt.{id}.role",
+            JsonSerializer.SerializeToUtf8Bytes(new PersonSummary(id, version, role)),
+            headers: new NatsHeaders
+            {
+                ["id"] = Guid.NewGuid().ToString(),
+                ["message-type"] = typeof(PersonSummary).FullName,
+                ["content-type"] = "application/json",
+            })).EnsureSuccess();
+
+        await using var session = Host.Services.GetRequiredService<IDocumentStore>().QuerySession();
+        for (var attempt = 0; (await session.LoadAsync<PersonRole>(id))?.Role != role; attempt++)
+        {
+            Assert.True(attempt < 50, $"{sub} never became a {role}.");
+            await Task.Delay(100);
+        }
     }
 
     public async ValueTask DisposeAsync()
