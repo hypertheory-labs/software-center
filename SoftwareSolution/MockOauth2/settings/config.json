@@ -6,38 +6,10 @@
       "issuerId": "software",
       "requestMappings": [
         {
-          "requestParam": "subject",
-          "match": "alice",
+          "requestParam": "grant_type",
+          "match": "*",
           "claims": {
-            "sub": "alice",
             "aud": "software-api"
-          }
-        },
-        {
-          "requestParam": "subject",
-          "match": "earl",
-          "claims": {
-            "sub": "earl",
-            "aud": "software-api",
-            "role": ["SoftwareCenter"]
-          }
-        },
-        {
-          "requestParam": "subject",
-          "match": "mary",
-          "claims": {
-            "sub": "mary",
-            "aud": "software-api",
-            "role": ["SoftwareCenter", "Manager"]
-          }
-        },
-        {
-          "requestParam": "subject",
-          "match": "sue",
-          "claims": {
-            "sub": "sue",
-            "aud": "software-api",
-            "role": ["SoftwareCenter", "Manager"]
           }
         }
       ]

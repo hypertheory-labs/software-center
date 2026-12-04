@@ -27,7 +27,7 @@ var bffDb = postgres.AddDatabase("bff-db"); // what people asked for; nobody els
 
 var identity = builder.AddContainer("identity", "ghcr.io/navikt/mock-oauth2-server:7.0.2")
     .WithHttpEndpoint(9069, 8080)
-    .WithBindMount("../MockOauth2/", "/app/resources/software/") // the users and the login page
+    .WithBindMount("../MockOauth2/", "/app/resources/software/") // the login page, and who its tokens are for
     .WithEnvironment("JSON_CONFIG_PATH", "/app/resources/software/settings/config.json")
     .WithLifetime(ContainerLifetime.Persistent);
 
@@ -80,6 +80,7 @@ var bff = builder.AddDotnetProject("bff", "../Bff.Yarp/Bff.Yarp.csproj")
     .WithHttpsEndpoint()
     .WaitForCompletion(streams) // and not the other services: what it asks them waits until they're there
     .WaitFor(bffDb)
+    .WithDemoPeople()
     .WithDemoData();
 
 // Watches the others: what's running, what's being sent, and what failed. WHY nobody waits for it: they don't need it.

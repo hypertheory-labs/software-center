@@ -64,19 +64,23 @@ public class RunningApp : IAsyncLifetime
         });
     }
 
-    public Task<Person> Mary() => SignIn("mary");
-    public Task<Person> Sue() => SignIn("sue");
-    public Task<Person> Earl() => SignIn("earl");
-    public Task<Person> Alice() => SignIn("alice");
+    public Task<Person> Mary() => SignIn("mary", "Manager");
+    public Task<Person> Sue() => SignIn("sue", "Manager");
+    public Task<Person> Earl() => SignIn("earl", "Member");
+    public Task<Person> Alice() => SignIn("alice", "Newcomer");
+    public Task<Person> TheAdmin() => SignIn("admin", "Admin");
+    public Task<Person> SomebodyNew(string name) => SignIn(name, "Newcomer");
 
-    private async Task<Person> SignIn(string name)
+    private async Task<Person> SignIn(string name, string role)
     {
         var context = await _browser.NewContextAsync(new() { BaseURL = _url, IgnoreHTTPSErrors = true });
         context.Console += (_, message) =>
         {
             if (message.Text.Contains("Content Security Policy")) _blocked.Enqueue(message.Text);
         };
-        return await Person.SignIn(await context.NewPageAsync(), name);
+        var person = await Person.SignIn(await context.NewPageAsync(), name);
+        await person.IsA(role); // the first time, it may be a few seconds after the app starts (AppHost/DemoData.cs)
+        return person;
     }
 
     /// <summary>What the browser has refused to do since we last asked, because of our policy.</summary>

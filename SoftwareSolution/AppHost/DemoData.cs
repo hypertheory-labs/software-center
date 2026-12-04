@@ -2,15 +2,63 @@ using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
 using System.Text.RegularExpressions;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
+using Microsoft.Extensions.Logging;
 
-/// <summary>A button in the dashboard, so there's something to see. Or: aspire resource bff demo-data</summary>
+/// <summary>
+/// People, when the app starts, because without any nobody could do anything. And a button in the dashboard for everything else,
+/// because sometimes you want to start without it. Or: aspire resource bff demo-data
+/// </summary>
 /// <remarks>
-/// It signs in as Mary, Sue and Earl, and asks for things the way their pages do, so every rule applies.
+/// It signs in as Mary, Sue, Earl and the admin, and asks for things the way their pages do, so every rule applies.
 /// WHY the ids never change: the same request gets the same answer, so it can be pressed twice, or again if it stopped halfway.
 /// </remarks>
 public static class DemoData
 {
+    /// <summary>Mary and Sue are managers, and Earl's a member.</summary>
+    public static IResourceBuilder<T> WithDemoPeople<T>(this IResourceBuilder<T> bff) where T : IResourceWithEndpoints =>
+        bff.OnResourceReady((resource, ready, cancellation) =>
+        {
+            // In the background, because it waits for People, and the BFF is ready without it.
+            _ = Task.Run(async () =>
+            {
+                var log = ready.Services.GetRequiredService<ResourceLoggerService>().GetLogger(resource);
+                for (var tries = 1; ; tries++)
+                    try
+                    {
+                        await AddPeople(new Uri(bff.GetEndpoint("https").Url), cancellation);
+                        log.LogInformation("Mary and Sue are managers, and Earl's a member.");
+                        return;
+                    }
+                    // It's started, and that doesn't mean it's answering yet.
+                    catch (Exception e) when (tries < 30 && IsOurs(e)) { await Task.Delay(TimeSpan.FromSeconds(2), cancellation); }
+                    catch (Exception e) when (IsOurs(e))
+                    {
+                        log.LogError(e, "Mary, Sue and Earl can't do anything yet. The demo data button tries again.");
+                        return;
+                    }
+            }, cancellation);
+            return Task.CompletedTask;
+        });
+
+    private static bool IsOurs(Exception e) => e is HttpRequestException or TimeoutException or InvalidOperationException;
+
+    private static async Task AddPeople(Uri bff, CancellationToken cancellation)
+    {
+        using var mary = await Someone.SignsIn(bff, "mary", cancellation);
+        using var sue = await Someone.SignsIn(bff, "sue", cancellation);
+        using var earl = await Someone.SignsIn(bff, "earl", cancellation);
+        using var admin = await Someone.SignsIn(bff, "admin", cancellation);
+
+        await admin.Makes("mary", "Manager");
+        await admin.Makes("sue", "Manager");
+        await admin.Makes("earl", "Member");
+        await mary.Is("Manager");
+        await sue.Is("Manager");
+        await earl.Is("Member");
+    }
+
     public static IResourceBuilder<T> WithDemoData<T>(this IResourceBuilder<T> bff) where T : IResourceWithEndpoints =>
         bff.WithCommand("demo-data", "Add demo data",
             async context =>
@@ -20,7 +68,7 @@ public static class DemoData
                     await Add(new Uri(bff.GetEndpoint("https").Url), context.CancellationToken);
                     return CommandResults.Success("There's something in every part of the page now. Sign in as Mary, Sue or Earl.");
                 }
-                catch (Exception e) when (e is HttpRequestException or TimeoutException or InvalidOperationException)
+                catch (Exception e) when (IsOurs(e))
                 {
                     return CommandResults.Failure($"{e.Message} Nothing is lost: press it again and it carries on.");
                 }
@@ -36,6 +84,8 @@ public static class DemoData
 
     private static async Task Add(Uri bff, CancellationToken cancellation)
     {
+        await AddPeople(bff, cancellation); // again, in case that didn't work when the app started
+
         using var mary = await Someone.SignsIn(bff, "mary", cancellation);
         using var sue = await Someone.SignsIn(bff, "sue", cancellation);
         using var earl = await Someone.SignsIn(bff, "earl", cancellation);
@@ -86,6 +136,26 @@ public static class DemoData
             (await http.GetAsync("/api/intents", cancellation)).EnsureSuccessStatusCode(); // a 401 if that didn't work
             return new Someone(http, cancellation);
         }
+
+        /// <summary>For the admin. If somebody has already said what they are, it's left alone.</summary>
+        public async Task Makes(string name, string role)
+        {
+            Person? person = null;
+            await Until(async () =>
+            {
+                // Until People has heard that the admin turned up, it says no to this.
+                var response = await http.GetAsync("/api/people", cancellation);
+                if (response.IsSuccessStatusCode)
+                    person = (await response.Content.ReadFromJsonAsync<Person[]>(cancellation))!.FirstOrDefault(p => p.Name == name);
+                return person is not null;
+            }, $"{name} to turn up (is people running?)");
+
+            if (person is { Version: 1 })
+                (await http.PutAsJsonAsync($"/api/people/{person.Id}/role", new { role, person.Version }, cancellation)).EnsureSuccessStatusCode();
+        }
+
+        public Task Is(string role) => Until(
+            async () => (await Get<User>("/api/user")).Claims.Any(c => c is { Type: "role" } && c.Value == role), $"the BFF to hear about a {role}");
 
         /// <returns>The vendor's id. If the answer is no, it's the vendor that was there already.</returns>
         public async Task<Guid> AddsAVendor(int number, string name, string url, string contact)
@@ -173,4 +243,7 @@ public static class DemoData
     private record Vendor(Guid Id, bool CanBePaid);
     private record VendorList(Vendor[] Vendors);
     private record Item(Guid Id);
+    private record Person(Guid Id, string Name, int Version);
+    private record User(Claim[] Claims);
+    private record Claim(string Type, string Value);
 }

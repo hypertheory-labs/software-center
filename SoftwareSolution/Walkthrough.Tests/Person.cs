@@ -26,6 +26,10 @@ public class Person(IPage page)
         await page.WaitForURLAsync($"**/{place.ToLowerInvariant()}");
     }
 
+    /// <summary>What the page says they can do. It changes by itself when that does.</summary>
+    public Task IsA(string role) =>
+        Expect(page.Locator("footer").GetByText(role, new() { Exact = true })).ToBeVisibleAsync(new() { Timeout = 60_000 });
+
     public Task Reloads() => page.ReloadAsync();
 
     // Vendors
@@ -84,6 +88,29 @@ public class Person(IPage page)
 
     public Task Approves(string item) => Waiting(item).GetByRole(AriaRole.Button, new() { Name = "Approve" }).ClickAsync();
 
+    // People
+
+    /// <summary>Looks again until they're on the list: it isn't live.</summary>
+    public async Task Finds(string name)
+    {
+        for (var tries = 0; await Listed(name).CountAsync() == 0; tries++)
+        {
+            Assert.True(tries < 60, $"{name} never turned up.");
+            await Button("Look again").ClickAsync();
+            await Task.Delay(500);
+        }
+    }
+
+    public async Task Makes(string name, string role)
+    {
+        await Finds(name);
+        await Listed(name).GetByRole(AriaRole.Button, new() { Name = role }).ClickAsync();
+        await Expect(Listed(name).GetByRole(AriaRole.Button, new() { Name = role, Pressed = true })).ToBeVisibleAsync();
+    }
+
+    public Task CanAskForAVendor() => Expect(Button("Ask")).ToBeVisibleAsync();
+    public Task CantAskForAVendor() => Expect(Button("Ask")).ToHaveCountAsync(0);
+
     // What they've asked for
 
     /// <summary>What's said about something they asked for. Waits for it to say that.</summary>
@@ -105,5 +132,6 @@ public class Person(IPage page)
     private ILocator Field(string label) => page.GetByLabel(label, new() { Exact = true });
     private ILocator Button(string name) => page.GetByRole(AriaRole.Button, new() { Name = name, Exact = true });
     private ILocator Row(string vendor) => page.Locator("app-vendors-page section").First.Locator("li", new() { HasText = vendor });
+    private ILocator Listed(string person) => page.Locator("app-people-page li", new() { HasText = person });
     private ILocator Waiting(string item) => page.Locator("[data-list=proposed] li", new() { HasText = item });
 }

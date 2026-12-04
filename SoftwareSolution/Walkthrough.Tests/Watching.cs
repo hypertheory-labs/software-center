@@ -11,7 +11,7 @@ public class Watching(RunningApp app)
     {
         using var console = app.Http("critterwatch", "http");
         var giveUp = DateTimeOffset.UtcNow.AddMinutes(1);
-        string[] everyone = ["Bff.Yarp", "VendorManagement", "Catalog"];
+        string[] everyone = ["Bff.Yarp", "VendorManagement", "Catalog", "People"];
         var heard = "";
         while (!everyone.All(heard.Contains) && DateTimeOffset.UtcNow < giveUp)
         {

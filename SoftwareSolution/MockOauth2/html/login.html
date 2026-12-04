@@ -71,12 +71,13 @@
             }
         }
     })
-    // Who they are and what their roles are is in ../settings/config.json. For anyone else, fill in the claims.
+    // Only names. What each of them can do is up to the app, and somebody new is a newcomer: type any name and see.
     const examples = [
-        { description: 'Alice - an employee, no roles', username: 'alice' },
-        { description: 'Earl - works in the Software Center', username: 'earl' },
-        { description: 'Mary - Software Center manager', username: 'mary' },
-        { description: 'Sue - Software Center manager', username: 'sue' }
+        { description: 'Alice', username: 'alice' },
+        { description: 'Earl', username: 'earl' },
+        { description: 'Mary', username: 'mary' },
+        { description: 'Sue', username: 'sue' },
+        { description: 'The admin', username: 'admin' }
     ]
     examples.forEach(example => {
         const btn = document.createElement('button');
