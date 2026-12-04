@@ -32,7 +32,7 @@ public class BffHost : IAsyncLifetime
     /// <summary>Plays the vendors service, for what we forward to it, and the identity provider's token endpoint.</summary>
     public WireMockServer Elsewhere { get; } = WireMockServer.Start();
 
-    private readonly PostgreSqlContainer _postgres = new PostgreSqlBuilder("postgres:17").Build();
+    private readonly PostgreSqlContainer _postgres = new PostgreSqlBuilder("postgres:18.6").Build();
 
     private readonly IContainer _nats = new ContainerBuilder("nats:2.15")
         .WithCommand("-js")

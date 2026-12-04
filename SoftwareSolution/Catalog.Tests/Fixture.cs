@@ -15,7 +15,7 @@ public class CatalogHost : IAsyncLifetime
 {
     public IAlbaHost Host { get; private set; } = null!;
 
-    private readonly PostgreSqlContainer _postgresContainer = new PostgreSqlBuilder("postgres:17").Build();
+    private readonly PostgreSqlContainer _postgresContainer = new PostgreSqlBuilder("postgres:18.6").Build();
 
     private readonly IContainer _natsContainer = new ContainerBuilder("nats:2.15")
         .WithCommand("-js")
