@@ -93,7 +93,7 @@ the compiler, into `SoftwareSolution/artifacts`.
 - [notes/services.md](notes/services.md): how the services talk, with a diagram for each flow.
 - [notes/guide.md](notes/guide.md): when to use an intent and when not to, and what we're unsure of.
 - [notes/guides](notes/guides): how we do things, one question each. So far: [asking another service or keeping a copy](notes/guides/somebody-elses-data.md),
-  [signing in and out](notes/guides/sign-in.md),
+  [what's yours and what's a stand-in](notes/guides/what-it-runs-on.md), [signing in and out](notes/guides/sign-in.md),
   [how a service knows who's asking](notes/guides/passing-on-who-you-are.md), and
   [stopping other people's scripts](notes/guides/content-security-policy.md).
 - [plans](plans): what we decided before doing it, and why.

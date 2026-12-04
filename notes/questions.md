@@ -6,6 +6,8 @@ some for this app, in the words people use.
 They aren't a test. Nobody expects you to know the answers, and for a few of them we don't either. Pick the one that's bothering you. Look at the
 code, try what it says, and decide what *you'd* do. Then compare. What we did was right for us, for reasons, and yours may be different.
 
+Asking an AI is a good way to do this. Tell it what's true where you are first, and ask what goes wrong each way before you ask what to do. Then ask it for the best argument against what it just said.
+
 Look before you compare: the comments in the code often give our reasons away. Paths are in [`SoftwareSolution`](../SoftwareSolution), and the
 [README](../README.md) says how to run it.
 
@@ -118,6 +120,14 @@ These are in [`frontend/src/app/areas`](../SoftwareSolution/frontend/src/app/are
 
 **Try:** which of the things it starts are ours, and which stand in for something somebody else runs? Now start `VendorManagement` by itself, without Aspire. What does it
 need to be told?
+
+**Compare:** [What's yours, and what's a stand-in](guides/what-it-runs-on.md)
+
+### 13. "Is that a unit test or an integration test?"
+
+**Look at** [`Catalog.Tests/Fixture.cs`](../SoftwareSolution/Catalog.Tests/Fixture.cs), then [`Bff.Yarp.Tests/BffHost.cs`](../SoftwareSolution/Bff.Yarp.Tests/BffHost.cs).
+
+**Try:** forget the names. For each, what did we replace inside our own code? What does it reach that we don't run? Which of them would you let stop a release?
 
 **Compare:** we haven't written ours down yet.
 
