@@ -96,7 +96,7 @@ the compiler, into `SoftwareSolution/artifacts`.
 - [notes/questions.md](notes/questions.md): questions to ask about this code, with a place to look and something to try.
 - [notes/services.md](notes/services.md): how the services talk, with a diagram for each flow.
 - [notes/guide.md](notes/guide.md): when to use an intent and when not to, and what we're unsure of.
-- [notes/guides](notes/guides): how we do things, one question each. So far: [asking another service or keeping a copy](notes/guides/somebody-elses-data.md),
+- [notes/guides](notes/guides): our current thinking, one question each. So far: [asking another service or keeping a copy](notes/guides/somebody-elses-data.md),
   [what's yours and what's a stand-in](notes/guides/what-it-runs-on.md), [what a test is for](notes/guides/what-a-test-is-for.md),
   [signing in and out](notes/guides/sign-in.md),
   [how a service knows who's asking](notes/guides/passing-on-who-you-are.md), and
