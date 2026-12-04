@@ -78,6 +78,10 @@ WATCH=1 dotnet test --project Walkthrough.Tests --filter-method '*Asking_twice_i
 
 The tests log a lot of warnings while things start. The summary at the end is what counts.
 
+GitHub runs all of it on every push to `main` and every pull request, and
+[`build.yml`](.github/workflows/build.yml) is the same commands. If you're on Linux, read its comments: the services
+have to trust the development certificate, and the lessons that stop a container need IPv6 turned off.
+
 ## Build it for release
 
 ```bash

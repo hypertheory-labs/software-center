@@ -54,6 +54,8 @@ the format, and `plans/2026-12-03-hopsack.md` says how we work here. Read both b
 - The versions of Postgres and NATS are in `StandIns.cs`, for the app and the tests.
 - Tests need Docker, and `Walkthrough.Tests` needs Chrome (about 140 seconds; `WATCH=1` shows the browser):
   `cd SoftwareSolution && dotnet test --solution SoftwareSolution.slnx`.
+- The pipeline (`.github/workflows/build.yml`) runs the same commands on Linux: tests, the Release build, and the guides.
+  Nothing is tried twice there. If a test is flaky, fix it or throw it out.
 - `AppHost/` is a project on purpose: Rider and Visual Studio struggle with single-file AppHosts. `AddDotnetProject`
   takes a path, so it needs no project references.
 - **Angular:** NgRx Signal Store with events, as in `frontend/src/app/areas/auth`. Provide stores on routes or globally,
