@@ -30,7 +30,7 @@ the format, and `plans/2026-12-03-hopsack.md` says how we work here. Read both b
   same commit. Its code blocks are exact quotes, each under a link to its file, and
   `dotnet run notes/guides/Check.cs` checks them.
   New ones start with the discussion (what you might choose, when, and what you'd pay; what we did; what would change our minds) and end with how to check it's
-  still true: `somebody-elses-data.md`, `what-it-runs-on.md`. The other three haven't been changed over yet.
+  still true: `somebody-elses-data.md`, `what-it-runs-on.md`, `what-a-test-is-for.md`. The other three haven't been changed over yet.
 - A **test double** is inside our code, in place of some of it. A **stand-in** is outside it, like Postgres in a container. Not "mock" for both.
 
 ## Rules the design depends on

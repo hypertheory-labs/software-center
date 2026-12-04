@@ -129,7 +129,7 @@ need to be told?
 
 **Try:** forget the names. For each, what did we replace inside our own code? What does it reach that we don't run? Which of them would you let stop a release?
 
-**Compare:** we haven't written ours down yet.
+**Compare:** [What a test is for](guides/what-a-test-is-for.md)
 
 ## One that isn't here
 
