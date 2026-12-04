@@ -22,6 +22,7 @@ var postgres = builder.AddPostgres("postgres").WithImageTag(StandIns.Postgres);
 
 var softwareDb = postgres.AddDatabase("software");
 var catalogDb = postgres.AddDatabase("catalog-db");
+var peopleDb = postgres.AddDatabase("people-db");
 var bffDb = postgres.AddDatabase("bff-db"); // what people asked for; nobody else's business
 
 var identity = builder.AddContainer("identity", "ghcr.io/navikt/mock-oauth2-server:7.0.2")
@@ -56,6 +57,16 @@ var vendors = builder.AddDotnetProject("vendors", "../VendorManagement/VendorMan
     .WaitForCompletion(streams)
     .WaitFor(softwareDb);
 
+// Who's who, and what they can do. The setting is the sub of whoever is the first admin.
+var people = builder.AddDotnetProject("people", "../People/People.csproj")
+    .WithJasperFxCommands(opts => opts.IncludeMutatingCommands = true)
+    .WithReference(peopleDb)
+    .WithReference(natsTransport)
+    .WithEnvironment("Authentication__Schemes__Bearer__Authority", ReferenceExpression.Create($"{identity.GetEndpoint("http")}/software"))
+    .WithEnvironment("FirstAdmin", "admin")
+    .WithHttpHealthCheck("/health")
+    .WaitForCompletion(streams)
+    .WaitFor(peopleDb);
 
 var frontend = builder.AddViteApp("frontend", "../frontend", "start");
 
@@ -85,6 +96,7 @@ bff.WithHttpEndpoint(name: "critterwatch")
     .WithEnvironment("CritterWatch__Port", bff.GetEndpoint("critterwatch").Property(EndpointProperty.TargetPort));
 Watch(vendors, "http");
 Watch(catalog, "http");
+Watch(people, "http");
 Watch(bff, "critterwatch");
 
 builder.Build().Run();

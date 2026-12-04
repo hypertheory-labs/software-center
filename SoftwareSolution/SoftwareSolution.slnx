@@ -13,7 +13,11 @@
     <Project Path="CritterWatchConsole/CritterWatchConsole.csproj" />
     <Project Path="ServiceDefaults/ServiceDefaults.csproj" />
   </Folder>
-  <Folder Name="/Users/" />
+  <Folder Name="/People/">
+    <Project Path="People.Tests/People.Tests.csproj" />
+    <Project Path="People/People.csproj" />
+    <Project Path="PeopleMessages/PeopleMessages.csproj" />
+  </Folder>
   <Project Path="Walkthrough.Tests/Walkthrough.Tests.csproj" />
   <Folder Name="/Vendors/">
     <Project Path="VendorManagement.Tests/VendorManagement.Tests.csproj" />

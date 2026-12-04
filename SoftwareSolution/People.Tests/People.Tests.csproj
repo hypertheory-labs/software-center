@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+        <OutputType>Exe</OutputType>
+        <TargetFramework>net11.0</TargetFramework>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <Compile Include="..\nats-data\NatsStreams.cs" Link="NatsStreams.cs"/>
+        <Compile Include="..\StandIns.cs" Link="StandIns.cs"/>
+        <Compile Include="..\nats-data\NatsEndpoints.cs" Link="NatsEndpoints.cs"/>
+        <Compile Include="..\VendorManagement.Tests\Tokens.cs" Link="Tokens.cs"/>
+        <Content Include="..\nats-data\streams\*.json" LinkBase="streams" CopyToOutputDirectory="PreserveNewest"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <Using Include="Xunit"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Alba" Version="9.0.0" />
+        <PackageReference Include="Testcontainers.PostgreSql" Version="4.17.0" />
+        <PackageReference Include="xunit.v3.mtp-v2" Version="4.0.3"/>
+    </ItemGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\People\People.csproj" />
+    </ItemGroup>
+
+</Project>

@@ -1,0 +1,13 @@
+{
+  "name": "PEOPLE-ARRIVALS",
+  "description": "Who has signed in. There are names in these, so each is forgotten once People has it.",
+  "subjects": ["people-arrivals.>"],
+  "retention": "workqueue",
+  "storage": "file",
+  "discard": "old",
+  "num_replicas": 1,
+  "max_consumers": -1,
+  "max_msgs": -1,
+  "max_bytes": -1,
+  "max_age": 0
+}
