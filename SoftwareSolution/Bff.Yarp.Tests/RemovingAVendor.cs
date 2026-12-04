@@ -9,8 +9,8 @@ namespace Bff.Yarp.Tests;
 
 public class RemovingAVendor(BffHost app)
 {
-    private const string Mary = "mary SoftwareCenter Manager";
-    private const string Earl = "earl SoftwareCenter";
+    private const string Mary = "mary";
+    private const string Earl = "earl";
 
     private readonly Guid _id = Guid.NewGuid();
     private readonly Guid _vendor = Guid.NewGuid();

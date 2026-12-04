@@ -1,6 +1,8 @@
 import { HttpClient } from '@angular/common/http';
 import { inject } from '@angular/core';
 
+export type Role = 'Newcomer' | 'Member' | 'Manager' | 'Admin';
+
 export type User = {
   name: string | null;
   isAuthenticated: boolean;

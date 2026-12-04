@@ -12,9 +12,9 @@ namespace Bff.Yarp.Tests;
 
 public class AddingAVendor(BffHost app)
 {
-    private const string Mary = "mary SoftwareCenter Manager";
-    private const string Sue = "sue SoftwareCenter Manager";
-    private const string Earl = "earl SoftwareCenter";
+    private const string Mary = "mary";
+    private const string Sue = "sue";
+    private const string Earl = "earl";
 
     private readonly Guid _id = Guid.NewGuid();
 
@@ -152,6 +152,7 @@ public class AddingAVendor(BffHost app)
     public async Task The_first_vendors_announced_at_once_are_all_listed()
     {
         await app.Host.Services.GetRequiredService<IDocumentStore>().Advanced.ResetAllData(TestContext.Current.CancellationToken);
+        await app.PeopleSaysWhoEveryoneIs(); // it forgot them too
         Assert.Equal(0, (await Vendors()).Version);
         var many = Enumerable.Range(0, 5)
             .Select(n => new VendorSummary(Guid.NewGuid(), 1, $"V{n}", $"https://{n}.{_domain}", $"{n}.{_domain}")).ToArray();

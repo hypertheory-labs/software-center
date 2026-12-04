@@ -19,6 +19,7 @@ export class LiveApi {
       hear('intent-changed', (data) => liveEvents.intentChanged(JSON.parse(data)));
       hear('vendors-changed', (data) => liveEvents.vendorsChanged(JSON.parse(data)));
       hear('catalog-changed', (data) => liveEvents.catalogChanged(JSON.parse(data)));
+      hear('role-changed', (data) => liveEvents.roleChanged(JSON.parse(data)));
       hear('heartbeat', () => null);
 
       source.onerror = () => {

@@ -1,6 +1,8 @@
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authentication.OpenIdConnect;
 using Microsoft.IdentityModel.Protocols.OpenIdConnect;
+using PeopleMessages;
+using Wolverine;
 
 namespace Bff.Yarp.Extensions;
 
@@ -42,6 +44,14 @@ public static class AuthExtensions
                     options.MetadataAddress = options.Authority + "/software/.well-known/openid-configuration";
                     options.ResponseMode = OpenIdConnectResponseMode.FormPost;
                     options.ResponseType = OpenIdConnectResponseType.Code;
+
+                    // People hears about everyone who signs in. WHY a message: if People is down, they still get in.
+                    options.Events.OnTicketReceived = async context =>
+                    {
+                        var sub = context.Principal!.FindFirst("sub")!.Value;
+                        await context.HttpContext.RequestServices.GetRequiredService<IMessageBus>()
+                            .PublishAsync(new PersonTurnedUp(sub, context.Principal.FindFirst("name")?.Value ?? sub));
+                    };
                 });
 
             return builder;

@@ -5,6 +5,7 @@ using Alba;
 using Bff.Yarp.Intents;
 using Bff.Yarp.Vendors;
 using Microsoft.Extensions.DependencyInjection;
+using PeopleMessages;
 using VendorMessages;
 using Wolverine;
 
@@ -12,8 +13,8 @@ namespace Bff.Yarp.Tests;
 
 public class LiveUpdates(BffHost app)
 {
-    private const string Mary = "mary SoftwareCenter Manager";
-    private const string Sue = "sue SoftwareCenter Manager";
+    private const string Mary = "mary";
+    private const string Sue = "sue";
 
     private readonly Guid _id = Guid.NewGuid();
     private readonly string _domain = $"{Guid.NewGuid():N}.example.com";
@@ -161,6 +162,19 @@ public class LiveUpdates(BffHost app)
         })).ReadAsJson<VendorListView>()!;
         Assert.True(list.Version >= version);
         Assert.Equal(version, Assert.Single(list.Vendors, v => v.Id == vendor.Id).Since);
+    }
+
+    [Fact]
+    public async Task Only_you_hear_that_your_role_changed()
+    {
+        var pat = $"pat-{_id:N}";
+        await using var pats = await Open(pat);
+        await using var sues = await Open(Sue);
+
+        await app.PeopleSays(pat, 2, Role.Manager);
+
+        Assert.NotNull(await pats.Next("role-changed", _ => true));
+        Assert.Null(await sues.Next("role-changed", _ => true, withinMs: 500));
     }
 
     [Fact]

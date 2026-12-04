@@ -10,8 +10,8 @@ namespace Bff.Yarp.Tests;
 
 public class CatalogItems(BffHost app)
 {
-    private const string Earl = "earl SoftwareCenter";
-    private const string Mary = "mary SoftwareCenter Manager";
+    private const string Earl = "earl";
+    private const string Mary = "mary";
     private const string Alice = "alice";
 
     private readonly Guid _id = Guid.NewGuid();

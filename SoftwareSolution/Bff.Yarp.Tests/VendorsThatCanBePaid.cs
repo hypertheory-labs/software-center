@@ -15,7 +15,7 @@ public class VendorsThatCanBePaid(BffHost app)
     private async Task<VendorListView> TheList() => (await app.Host.Scenario(s =>
     {
         s.Get.Url("/api/vendors");
-        s.WithRequestHeader(HeaderSignIn.Header, "mary SoftwareCenter Manager");
+        s.WithRequestHeader(HeaderSignIn.Header, "mary");
     })).ReadAsJson<VendorListView>()!;
 
     private async Task Receive(params object[] messages)

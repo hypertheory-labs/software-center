@@ -14,6 +14,9 @@ using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Protocols.OpenIdConnect;
 using NATS.Client.Core;
 using NATS.Client.JetStream;
+using NATS.Client.JetStream.Models;
+using PeopleMessages;
+using ServiceDefaults;
 using Testcontainers.PostgreSql;
 using WireMock.Server;
 
@@ -67,6 +70,50 @@ public class BffHost : IAsyncLifetime
             .WithConfiguration("services:vendors:http:0", Elsewhere.Url!)
             .WithConfiguration("Authentication:Schemes:OpenIdConnect:Authority", "http://localhost:1")
             .StartAsync();
+
+        await PeopleSaysWhoEveryoneIs();
+    }
+
+    /// <summary>Mary and Sue are managers, and Earl's a member. Anyone else is a newcomer.</summary>
+    public async Task PeopleSaysWhoEveryoneIs()
+    {
+        await PeopleSays("mary", 2, Role.Manager);
+        await PeopleSays("sue", 2, Role.Manager);
+        await PeopleSays("earl", 2, Role.Member);
+    }
+
+    /// <summary>Puts on NATS what People does when somebody's role changes, and waits until their next request would know.</summary>
+    /// <param name="orElse">What they are afterwards, if it's not what People said, because that was old news.</param>
+    public async Task PeopleSays(string sub, int version, Role role, Role? orElse = null)
+    {
+        await using var nats = new NatsConnection(new NatsOpts { Url = NatsUrl });
+        var id = UserId.FromSub(sub);
+        (await new NatsJSContext(nats).PublishAsync($"people.evt.{id}.role",
+            JsonSerializer.SerializeToUtf8Bytes(new PersonSummary(id, version, role)),
+            headers: new NatsHeaders
+            {
+                ["id"] = Guid.NewGuid().ToString(),
+                ["message-type"] = typeof(PersonSummary).FullName,
+                ["content-type"] = "application/json",
+            })).EnsureSuccess();
+
+        for (var attempt = 0; await RoleOf(sub) != (orElse ?? role).ToString(); attempt++)
+        {
+            Assert.True(attempt < 50, $"{sub} never became a {orElse ?? role}.");
+            await Task.Delay(100);
+        }
+    }
+
+    /// <summary>What their page is told they can do.</summary>
+    public async Task<string?> RoleOf(string who)
+    {
+        var result = await Host.Scenario(s =>
+        {
+            s.Get.Url("/api/user");
+            s.WithRequestHeader(HeaderSignIn.Header, who);
+        });
+        return result.ReadAsJson<JsonElement>().GetProperty("claims").EnumerateArray()
+            .SingleOrDefault(c => c.GetProperty("type").GetString() == "role").GetProperty("value").GetString();
     }
 
     /// <summary>The commands sent for a request, once there are this many.</summary>
@@ -91,6 +138,22 @@ public class BffHost : IAsyncLifetime
         }
     }
 
+    /// <summary>What we told People this person is called. Null if we never said they'd signed in.</summary>
+    public async Task<string?> NameOfWhoTurnedUp(string sub)
+    {
+        await using var nats = new NatsConnection(new NatsOpts { Url = NatsUrl });
+        // Each message is only given out once, and nobody else here is listening.
+        var people = await new NatsJSContext(nats).CreateOrUpdateConsumerAsync("PEOPLE-ARRIVALS", new ConsumerConfig("people-api"));
+        await foreach (var message in people.FetchAsync<byte[]>(new NatsJSFetchOpts { MaxMsgs = 100, Expires = TimeSpan.FromSeconds(5) }))
+        {
+            await message.AckAsync();
+            var who = JsonSerializer.Deserialize<PersonTurnedUp>(message.Data!, JsonSerializerOptions.Web)!;
+            if (who.Sub == sub) return who.Name;
+        }
+
+        return null;
+    }
+
     public async ValueTask DisposeAsync()
     {
         if (Host is not null)
@@ -105,7 +168,8 @@ public class BffHost : IAsyncLifetime
     }
 }
 
-/// <summary>"X-Test-User: mary SoftwareCenter Manager" is mary, with those roles. No header, nobody.</summary>
+/// <summary>"X-Test-User: mary" is mary. No header, nobody.</summary>
+/// <remarks>"mary Admin" is mary, with a role in her token that isn't ours to believe.</remarks>
 public class HeaderSignIn(IOptionsMonitor<CookieAuthenticationOptions> options, ILoggerFactory logger, UrlEncoder encoder)
     : CookieAuthenticationHandler(options, logger, encoder)
 {

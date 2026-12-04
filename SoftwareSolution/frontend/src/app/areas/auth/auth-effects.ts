@@ -6,6 +6,7 @@ import { mapResponse } from '@ngrx/operators';
 import { signalStoreFeature } from '@ngrx/signals';
 import { Events, injectDispatch, withEventHandlers } from '@ngrx/signals/events';
 import { map, switchMap } from 'rxjs';
+import { liveEvents } from '../live/live-events';
 
 export function withAuthEffects() {
   return signalStoreFeature(
@@ -17,7 +18,8 @@ export function withAuthEffects() {
         errorEvents = injectDispatch(appErrorEvents),
 
       ) => ({
-        checkAuth$: events.on(authEvents.checkAuth).pipe(
+        // "subscribed" too, because our role can change while we aren't live.
+        checkAuth$: events.on(authEvents.checkAuth, liveEvents.roleChanged, liveEvents.subscribed).pipe(
           switchMap(() =>
             api.getUser().pipe(
               mapResponse({

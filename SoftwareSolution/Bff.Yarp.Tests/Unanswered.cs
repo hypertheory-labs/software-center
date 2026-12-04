@@ -14,7 +14,7 @@ namespace Bff.Yarp.Tests;
 /// <summary>Nobody answers here unless a test does. The reminders come when a test sends them.</summary>
 public class Unanswered(BffHost app)
 {
-    private const string Mary = "mary SoftwareCenter Manager";
+    private const string Mary = "mary";
 
     private readonly Guid _id = Guid.NewGuid();
     private readonly Guid _vendor = Guid.NewGuid();

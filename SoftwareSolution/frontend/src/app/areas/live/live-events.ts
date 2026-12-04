@@ -16,6 +16,8 @@ export const liveEvents = eventGroup({
     vendorsChanged: type<{ version: number }>(),
     /** Only which item, because it can change again and not everyone may see it. */
     catalogChanged: type<{ itemId: string; version: number }>(),
+    /** What we can do has changed. Not what to, because it can change again: look. */
+    roleChanged: type<{ version: number }>(),
     /** Nothing is arriving. We're trying to reconnect. */
     lost: type<void>(),
   },

@@ -4,15 +4,18 @@ using Bff.Yarp.Endpoints.User;
 using Bff.Yarp.Extensions;
 using Bff.Yarp.Catalog;
 using Bff.Yarp.Intents;
+using Bff.Yarp.People;
 using Bff.Yarp.Streaming;
 using Bff.Yarp.Vendors;
 using Duende.AccessTokenManagement;
 using Duende.AccessTokenManagement.OpenIdConnect;
 using JasperFx.Events.Projections;
 using Marten;
+using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.OpenIdConnect;
 using NATS.Client.JetStream.Models;
 using CatalogMessages;
+using PeopleMessages;
 using VendorMessages;
 using Wolverine;
 using Wolverine.CritterWatch;
@@ -58,6 +61,7 @@ builder.Host.UseWolverine(opts =>
     opts.PublishMessage<ProposeItem>().ToNatsSubject("catalog.cmd.propose").UseJetStream("CATALOG");
     opts.PublishMessage<ReviewItem>().ToNatsSubject("catalog.cmd.review").UseJetStream("CATALOG");
     opts.PublishMessage<RetireItem>().ToNatsSubject("catalog.cmd.retire").UseJetStream("CATALOG");
+    opts.PublishMessage<PersonTurnedUp>().ToNatsSubject("people-arrivals.turned-up").UseJetStream("PEOPLE-ARRIVALS");
 
     // Answers to what we asked for (Intents/).
     opts.ListenToNatsSubject("vendor-requests.evt.>")
@@ -82,6 +86,12 @@ builder.Host.UseWolverine(opts =>
         .DeliverFrom(ConsumerConfigDeliverPolicy.All)
         .ProcessInline();
 
+    // What everyone can do, the same way (People/).
+    opts.ListenToNatsSubject("people.evt.>")
+        .UseJetStream("PEOPLE", "bff-roles")
+        .DeliverFrom(ConsumerConfigDeliverPolicy.All)
+        .ProcessInline();
+
     // A reminder to see if we got one (Intents/Unanswered.cs). In the database, so a restart doesn't forget it.
     opts.LocalQueueFor<StillWaiting>().UseDurableInbox();
 
@@ -95,6 +105,7 @@ builder.Services.AddMarten(opts =>
         opts.Projections.Snapshot<Intent>(SnapshotLifecycle.Inline);
         opts.Projections.Snapshot<VendorList>(SnapshotLifecycle.Inline);
         opts.Schema.For<ListedItem>().UseNumericRevisions(true).Index(i => i.Status);
+        opts.Schema.For<PersonRole>().UseNumericRevisions(true);
         opts.Schema.For<Intent>().Index(i => i.UserId); // "everything Mary asked for"
     }).UseNpgsqlDataSource()
     .UseLightweightSessions()
@@ -106,6 +117,7 @@ builder.AddServiceDefaults();
 builder.AddBffYarpReverseProxy();
 builder.AddAuthenticationSchemes();
 builder.Services.AddPolicies();
+builder.Services.AddScoped<IClaimsTransformation, RoleFromOurCopy>();
 // It renews a token with whichever scheme challenges by default, and ours is the cookie (Auth.cs), which can't.
 builder.Services.AddOpenIdConnectAccessTokenManagement(options =>
     options.ChallengeScheme = Scheme.Parse(OpenIdConnectDefaults.AuthenticationScheme));

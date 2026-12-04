@@ -34,7 +34,7 @@ public class ForwardingToVendors(BffHost app)
     {
         GivenTheServiceAnswers(200);
 
-        var response = await Ask("mary SoftwareCenter", _token);
+        var response = await Ask("mary", _token);
 
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
         Assert.Contains("canChange", await response.Content.ReadAsStringAsync(Cancellation));
@@ -65,7 +65,7 @@ public class ForwardingToVendors(BffHost app)
     {
         GivenTheServiceAnswers(200);
 
-        Assert.Equal(HttpStatusCode.Unauthorized, (await Ask("mary SoftwareCenter", token: null)).StatusCode);
+        Assert.Equal(HttpStatusCode.Unauthorized, (await Ask("mary", token: null)).StatusCode);
         Assert.Empty(Forwarded);
     }
 
@@ -79,7 +79,7 @@ public class ForwardingToVendors(BffHost app)
                 access_token = $"new-{_token}", token_type = "Bearer", expires_in = 3600, refresh_token = "another",
             }));
 
-        var response = await Ask("mary SoftwareCenter", $"{_token} expired");
+        var response = await Ask("mary", $"{_token} expired");
 
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
         Assert.Equal($"Bearer new-{_token}", Assert.Single(Assert.Single(Forwarded).Headers!["Authorization"]));

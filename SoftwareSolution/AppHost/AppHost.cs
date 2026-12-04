@@ -72,6 +72,7 @@ var frontend = builder.AddViteApp("frontend", "../frontend", "start");
 
 var bff = builder.AddDotnetProject("bff", "../Bff.Yarp/Bff.Yarp.csproj")
     .WithReference(vendors)
+    .WithReference(people)
     .WithReference(frontend)
     .WithReference(natsTransport)
     .WithReference(bffDb)
