@@ -71,46 +71,12 @@
             }
         }
     })
+    // Who they are and what their roles are is in ../settings/config.json. For anyone else, fill in the claims.
     const examples = [
-        {
-            description: 'Alice - an employee, no roles',
-            data: {
-                username: 'alice',
-                claims: `{
-    "aud": "software-api"
- }`
-            }
-        },
-        {
-            description: 'Earl - works in the Software Center',
-            data: {
-                username: 'earl',
-                claims: `{
-    "aud": "software-api",
-    "role": ["SoftwareCenter"]
- }`
-            }
-        },
-        {
-            description: 'Mary - Software Center manager',
-            data: {
-                username: 'mary',
-                claims: `{
-    "aud": "software-api",
-    "role": ["SoftwareCenter", "Manager"]
- }`
-            }
-        },
-        {
-            description: 'Sue - Software Center manager',
-            data: {
-                username: 'sue',
-                claims: `{
-    "aud": "software-api",
-    "role": ["SoftwareCenter", "Manager"]
- }`
-            }
-        }
+        { description: 'Alice - an employee, no roles', username: 'alice' },
+        { description: 'Earl - works in the Software Center', username: 'earl' },
+        { description: 'Mary - Software Center manager', username: 'mary' },
+        { description: 'Sue - Software Center manager', username: 'sue' }
     ]
     examples.forEach(example => {
         const btn = document.createElement('button');
@@ -118,8 +84,8 @@
         btn.textContent = example.description;
         btn.addEventListener('click', (e) => {
             e.preventDefault();
-            userNameEntry.value = example.data.username;
-            claimsEntry.value = JSON.parse(example.data.claims) ? example.data.claims : '';
+            userNameEntry.value = example.username;
+            claimsEntry.value = '';
         });
         examplesElement.appendChild(btn);
         examplesElement.appendChild(document.createElement('br'));

@@ -36,9 +36,9 @@ public static class DemoData
 
     private static async Task Add(Uri bff, CancellationToken cancellation)
     {
-        using var mary = await Someone.SignsIn(bff, "mary", ["SoftwareCenter", "Manager"], cancellation);
-        using var sue = await Someone.SignsIn(bff, "sue", ["SoftwareCenter", "Manager"], cancellation);
-        using var earl = await Someone.SignsIn(bff, "earl", ["SoftwareCenter"], cancellation);
+        using var mary = await Someone.SignsIn(bff, "mary", cancellation);
+        using var sue = await Someone.SignsIn(bff, "sue", cancellation);
+        using var earl = await Someone.SignsIn(bff, "earl", cancellation);
 
         var jetBrains = await mary.AddsAVendor(1, "JetBrains", "https://www.jetbrains.com", "Robin Hill");
         var microsoft = await mary.AddsAVendor(2, "Microsoft", "https://www.microsoft.com", "Kim Reed");
@@ -63,7 +63,7 @@ public static class DemoData
     {
         private static readonly TimeSpan Patience = TimeSpan.FromSeconds(30);
 
-        public static async Task<Someone> SignsIn(Uri bff, string name, string[] roles, CancellationToken cancellation)
+        public static async Task<Someone> SignsIn(Uri bff, string name, CancellationToken cancellation)
         {
             var http = new HttpClient(new HttpClientHandler
             {
@@ -74,8 +74,7 @@ public static class DemoData
 
             var login = (await http.GetAsync("/bff/login", cancellation)).Headers.Location
                 ?? throw new InvalidOperationException("The BFF didn't send us to the login page.");
-            var claims = JsonSerializer.Serialize(new { aud = "software-api", role = roles });
-            var page = await (await http.PostAsync(login, Form(("username", name), ("claims", claims)), cancellation))
+            var page = await (await http.PostAsync(login, Form(("username", name)), cancellation))
                 .EnsureSuccessStatusCode().Content.ReadAsStringAsync(cancellation);
 
             // What comes back is a form that a browser would send to the BFF by itself.

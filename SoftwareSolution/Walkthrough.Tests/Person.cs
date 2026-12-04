@@ -1,4 +1,3 @@
-using System.Text.Json;
 using System.Text.RegularExpressions;
 using Microsoft.Playwright;
 using static Microsoft.Playwright.Assertions;
@@ -11,12 +10,11 @@ public class Person(IPage page)
     /// <summary>For when a lesson needs to get between the browser and the server.</summary>
     public IPage Page => page;
 
-    public static async Task<Person> SignIn(IPage page, string name, string[] roles)
+    public static async Task<Person> SignIn(IPage page, string name)
     {
         await page.GotoAsync("/");
         await page.GetByRole(AriaRole.Link, new() { Name = "Login" }).ClickAsync();
         await page.Locator("[name=username]").FillAsync(name);
-        await page.Locator("[name=claims]").FillAsync(JsonSerializer.Serialize(new { aud = "software-api", role = roles }));
         await page.Locator("button[type=submit]").ClickAsync();
         await Expect(page.GetByRole(AriaRole.Button, new() { Name = "Log Out" })).ToBeVisibleAsync();
         return new Person(page);

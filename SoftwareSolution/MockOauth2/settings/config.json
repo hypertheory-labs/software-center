@@ -1,13 +1,12 @@
 {
   "loginPagePath": "/app/resources/software/html/login.html",
   "interactiveLogin": true,
-  "httpServer": "MockWebServerWrapper",
   "tokenCallbacks": [
     {
       "issuerId": "software",
       "requestMappings": [
         {
-          "requestParam": "code",
+          "requestParam": "subject",
           "match": "alice",
           "claims": {
             "sub": "alice",
@@ -15,38 +14,30 @@
           }
         },
         {
-          "requestParam": "code",
+          "requestParam": "subject",
           "match": "earl",
           "claims": {
             "sub": "earl",
             "aud": "software-api",
-            "role": [
-              "SoftwareCenter"
-            ]
+            "role": ["SoftwareCenter"]
           }
         },
         {
-          "requestParam": "code",
+          "requestParam": "subject",
           "match": "mary",
           "claims": {
             "sub": "mary",
             "aud": "software-api",
-            "role": [
-              "SoftwareCenter",
-              "Manager"
-            ]
+            "role": ["SoftwareCenter", "Manager"]
           }
         },
         {
-          "requestParam": "code",
+          "requestParam": "subject",
           "match": "sue",
           "claims": {
             "sub": "sue",
             "aud": "software-api",
-            "role": [
-              "SoftwareCenter",
-              "Manager"
-            ]
+            "role": ["SoftwareCenter", "Manager"]
           }
         }
       ]

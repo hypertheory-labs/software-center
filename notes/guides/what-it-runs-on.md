@@ -7,7 +7,7 @@ Yes, because the hard part isn't starting things. It's knowing which of them are
 | `vendors`, `catalog`, `bff`, `frontend` | **Yours.** You build them, and they go to production | |
 | Postgres | Somebody runs the server. What's *in* the database is yours | Nobody else is using it, it starts empty, and we may do anything we like to it |
 | NATS | Somebody runs the server. The streams are yours, so they're [files in this repository](../../SoftwareSolution/nats-data/streams) | There's one of it, with a login that can do everything |
-| The identity provider | Not yours at all | Anyone can be Mary, with no password. It gives out refresh tokens whether you ask properly or not |
+| The identity provider | Not yours at all | Anyone can be Mary, with no password. Any client will do, with any secret, and it gives out refresh tokens whether you ask properly or not |
 | Accounts Payable | Another team's | It says what *we think* they say |
 
 We call the last four **stand-ins**. A stand-in is outside your code: all of your code runs, and talks to something that may not be quite like the real one. A **test double** is inside your code, in place of some of it, so that part never ran. They go wrong

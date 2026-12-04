@@ -25,7 +25,7 @@ var softwareDb = postgres.AddDatabase("software");
 var catalogDb = postgres.AddDatabase("catalog-db");
 var bffDb = postgres.AddDatabase("bff-db"); // what people asked for; nobody else's business
 
-var identity = builder.AddContainer("identity", "ghcr.io/navikt/mock-oauth2-server:3.0.1")
+var identity = builder.AddContainer("identity", "ghcr.io/navikt/mock-oauth2-server:7.0.2")
     .WithHttpEndpoint(9069, 8080)
     .WithBindMount("../MockOauth2/", "/app/resources/software/") // the users and the login page
     .WithEnvironment("JSON_CONFIG_PATH", "/app/resources/software/settings/config.json")
