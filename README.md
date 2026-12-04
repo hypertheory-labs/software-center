@@ -96,6 +96,7 @@ the compiler, into `SoftwareSolution/artifacts`.
   [stopping other people's scripts](notes/guides/content-security-policy.md).
 - [plans](plans): what we decided before doing it, and why.
 - [notes/requirements.md](notes/requirements.md): where it might go.
+- [notes/deploy-speculative.md](notes/deploy-speculative.md): what we worked out about deploying it, which nobody has done.
 - [Issues](https://github.com/hypertheory-labs/software-center/issues): `design` is what we'd like opinions on, `critter-stack` is what we ran into with Wolverine and Marten,
   `gap` is what we know isn't right, and `enhancement` is what might come next.
 
