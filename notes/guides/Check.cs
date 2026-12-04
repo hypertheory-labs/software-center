@@ -1,5 +1,5 @@
-// Is the code in the guides still the code, do the links between our pages go somewhere, and are the NATS subjects in
-// notes/services.md the ones the services use?
+// Is the code in the guides still the code, do the links between our pages go somewhere, are the NATS subjects in
+// notes/services.md the ones the services use, and does every service have a test that it hears what it's told?
 //   dotnet run notes/guides/Check.cs
 // It can't tell if what a page says is still true. Somebody has to read it for that.
 using System.Text.RegularExpressions;
@@ -42,10 +42,12 @@ Console.WriteLine($"{pages.Length} pages, {quotes} quotes, {links} links, {subje
 return wrong.Count == 0 ? 0 : 1;
 
 // The table "Every subject" has to say what each Program.cs says: who sends it, who listens, and which stream it's on.
+// And whoever listens needs a test that puts one on NATS, or nothing would notice if they couldn't hear it.
 int CheckSubjects(string page)
 {
     var sends = new List<(string Service, string Subject, string Stream)>();
     var hears = new List<(string Service, string Subject, string Stream)>();
+    var tested = new List<(string Service, string Subject)>();
     foreach (var program in Directory.GetDirectories(Path.Combine(root, "SoftwareSolution")).Select(d => Path.Combine(d, "Program.cs")).Where(File.Exists))
     {
         var (code, name) = (Read(program), Path.GetFileName(Path.GetDirectoryName(program)!));
@@ -53,6 +55,12 @@ int CheckSubjects(string page)
         var found = Regex.Matches(code, @"(Listen|Publish)?\w*ToNatsSubject(?:<\w+>)?\((?:\w+ => )?\$?""(.+?)""\)\s*\.UseJetStream\(""([^""]+)""");
         foreach (Match use in found)
             (use.Groups[1].Value == "Listen" ? hears : sends).Add((service, AnyId(use.Groups[2].Value), use.Groups[3].Value));
+
+        // app.Put("catalog.cmd.close", ...)
+        var tests = Path.Combine(root, "SoftwareSolution", $"{name}.Tests");
+        foreach (var test in Directory.Exists(tests) ? Directory.GetFiles(tests, "*.cs") : [])
+            tested.AddRange(Regex.Matches(Read(test), @"\bPut\((?:NatsUrl, )?\$?""([^""]+)""").Select(put => (service, AnyId(put.Groups[1].Value))));
+
         if (found.Count != Regex.Count(code, "ToNatsSubject")) wrong.Add($"{service}'s Program.cs sets up a subject in a way this can't read.");
     }
 
@@ -67,6 +75,9 @@ int CheckSubjects(string page)
             rows.Add(subject);
             Same("From", row.Groups[3].Value, sends);
             Same("To", row.Groups[4].Value, hears);
+            foreach (var service in hears.Where(h => h.Stream == row.Groups[2].Value && Matches(h.Subject, subject)).Select(h => h.Service).Distinct())
+                if (!tested.Any(t => t.Service == service && Matches(t.Subject, subject)))
+                    Wrong(page, text, row.Index, $"{service} listens for {subject}, and none of its tests puts one on NATS");
 
             void Same(string column, string said, List<(string Service, string Subject, string Stream)> code)
             {
