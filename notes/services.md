@@ -341,7 +341,7 @@ sequenceDiagram
 | `people.evt.{personId}.role` | `PEOPLE` | People | BFF, VendorManagement |
 
 `cmd` asks for something, `evt` says what happened, and `closing` is the two services talking about one removal. They're
-set up in each service's `Program.cs`.
+set up in each service's `Program.cs`, and [`Check.cs`](guides/Check.cs) fails the build if this page says something else.
 
 ## What runs
 

@@ -8,7 +8,8 @@ It's read more than it's run, so plain code beats clever code, and each commit s
 ## Where things are
 
 - `notes/questions.md`: questions people ask about this code. A place to look, something to try, and no answer. A question is about the problem, never a library.
-- `notes/services.md`: how the services talk, with the NATS subjects. A new flow gets a Mermaid diagram here.
+- `notes/services.md`: how the services talk, with the NATS subjects. A new flow gets a Mermaid diagram here. `Check.cs` (below)
+  compares the subjects with each `Program.cs`, and nothing checks the rest, such as the picture of what runs.
 - `notes/guide.md`: when to use an intent and when an ordinary request is better, and what's unsure.
 - `notes/requirements.md`: where it *might* go. Don't build ahead into it.
 - `notes/deploy-speculative.md`: what we worked out about deploying it. Nobody has, and there's no plan to yet.

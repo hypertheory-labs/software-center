@@ -1,6 +1,7 @@
-// Is the code in the guides still the code, and do the links between our pages go somewhere?
+// Is the code in the guides still the code, do the links between our pages go somewhere, and are the NATS subjects in
+// notes/services.md the ones the services use?
 //   dotnet run notes/guides/Check.cs
-// It can't tell if what a guide says is still true. Somebody has to read it for that.
+// It can't tell if what a page says is still true. Somebody has to read it for that.
 using System.Text.RegularExpressions;
 
 var root = Directory.GetCurrentDirectory();
@@ -34,9 +35,70 @@ foreach (var page in pages)
     }
 }
 
+var subjects = CheckSubjects(Path.Combine(root, "notes", "services.md"));
+
 foreach (var problem in wrong) Console.WriteLine(problem);
-Console.WriteLine($"{pages.Length} pages, {quotes} quotes, {links} links: {(wrong.Count == 0 ? "all good" : $"{wrong.Count} wrong")}.");
+Console.WriteLine($"{pages.Length} pages, {quotes} quotes, {links} links, {subjects} subjects: {(wrong.Count == 0 ? "all good" : $"{wrong.Count} wrong")}.");
 return wrong.Count == 0 ? 0 : 1;
+
+// The table "Every subject" has to say what each Program.cs says: who sends it, who listens, and which stream it's on.
+int CheckSubjects(string page)
+{
+    var sends = new List<(string Service, string Subject, string Stream)>();
+    var hears = new List<(string Service, string Subject, string Stream)>();
+    foreach (var program in Directory.GetDirectories(Path.Combine(root, "SoftwareSolution")).Select(d => Path.Combine(d, "Program.cs")).Where(File.Exists))
+    {
+        var (code, name) = (Read(program), Path.GetFileName(Path.GetDirectoryName(program)!));
+        var service = name == "Bff.Yarp" ? "BFF" : name;
+        var found = Regex.Matches(code, @"(Listen|Publish)?\w*ToNatsSubject(?:<\w+>)?\((?:\w+ => )?\$?""(.+?)""\)\s*\.UseJetStream\(""([^""]+)""");
+        foreach (Match use in found)
+            (use.Groups[1].Value == "Listen" ? hears : sends).Add((service, AnyId(use.Groups[2].Value), use.Groups[3].Value));
+        if (found.Count != Regex.Count(code, "ToNatsSubject")) wrong.Add($"{service}'s Program.cs sets up a subject in a way this can't read.");
+    }
+
+    var text = Read(page);
+    var rows = new List<string>();
+    foreach (Match row in Regex.Matches(text, @"^\| (`.+`) \| `([^`]+)` \| ([^|]+) \| ([^|]+) \|$", RegexOptions.Multiline))
+    {
+        // `vendors.cmd.create` / `.remove` is two subjects that only differ at the end.
+        var names = Regex.Matches(row.Groups[1].Value, "`([^`]+)`").Select(m => m.Groups[1].Value).ToArray();
+        foreach (var subject in names.Select(n => AnyId(n[0] == '.' ? names[0][..names[0].LastIndexOf('.')] + n : n)))
+        {
+            rows.Add(subject);
+            Same("From", row.Groups[3].Value, sends);
+            Same("To", row.Groups[4].Value, hears);
+
+            void Same(string column, string said, List<(string Service, string Subject, string Stream)> code)
+            {
+                var really = string.Join(", ", code.Where(c => c.Stream == row.Groups[2].Value && Matches(c.Subject, subject)).Select(c => c.Service).Distinct().Order());
+                if (said.Trim() != really) Wrong(page, text, row.Index, $"{subject} on {row.Groups[2].Value}: \"{column}\" says {said.Trim()}, and the code says {(really == "" ? "nobody" : really)}");
+            }
+        }
+    }
+
+    foreach (var (service, subject, _) in sends.Concat(hears).Where(c => !rows.Any(r => Matches(c.Subject, r))))
+        Wrong(page, text, text.IndexOf("## Every subject"), $"{service} uses {subject}, and it isn't in the table");
+
+    // And the ones in the diagrams and the words.
+    var first = string.Join('|', sends.Select(s => s.Subject.Split('.')[0]).Distinct());
+    foreach (Match used in Regex.Matches(text, $@"(?<![\w./-])(?:{first})(?:\.(?:[\w-]+|\{{\w+\}}))+"))
+        if (!sends.Any(s => Matches(s.Subject, AnyId(used.Value)))) Wrong(page, text, used.Index, $"nobody sends {used.Value}");
+
+    return rows.Count;
+}
+
+// {vendorId} in the page, and {v.Id} in the code, are both "any one word". So is a word the code works out, such as an item's status.
+string AnyId(string subject) => Regex.Replace(subject, @"\{[^{}]*\}", "*");
+
+bool Matches(string pattern, string subject)
+{
+    var (p, s) = (pattern.Split('.'), subject.Split('.'));
+    return p[^1] == ">"
+        ? s.Length >= p.Length && p[..^1].Zip(s).All(Word)
+        : s.Length == p.Length && p.Zip(s).All(Word);
+
+    static bool Word((string A, string B) w) => w.A == w.B || w.A == "*" || w.B == "*";
+}
 
 string Read(string file) => File.ReadAllText(file).ReplaceLineEndings("\n");
 
