@@ -14,4 +14,9 @@ export const routes: Routes = [
     canActivate: [signedInGuard],
     loadChildren: () => import('./areas/catalog/catalog-routes'),
   },
+  {
+    path: 'people',
+    canActivate: [signedInGuard],
+    loadChildren: () => import('./areas/people/people-routes'),
+  },
 ];

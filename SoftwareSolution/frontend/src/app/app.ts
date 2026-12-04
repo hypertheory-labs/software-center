@@ -50,6 +50,19 @@ import { LoginState } from './areas/auth/widgets/login-state';
             <span class="dock-label">Catalog</span>
           </a>
         </li>
+        @if (auth.isAdmin()) {
+          <li>
+            <a routerLink="people" routerLinkActive="dock-active">
+              <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24">
+                <path
+                  fill="currentColor"
+                  d="M9 12a4 4 0 1 0 0-8a4 4 0 0 0 0 8m-7 8v-1a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1zm14-8a3 3 0 1 0 0-6v6m2 8h4v-1a5 5 0 0 0-5-5z"
+                />
+              </svg>
+              <span class="dock-label">People</span>
+            </a>
+          </li>
+        }
         <li>
           <a>
             <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24">

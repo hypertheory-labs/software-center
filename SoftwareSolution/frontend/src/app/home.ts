@@ -10,6 +10,9 @@ import { authStore } from './areas/auth/auth-store';
       @if (auth.isSoftwareCenterManager()) {
         <p>You are a manager.</p>
       }
+      @if (auth.isAdmin()) {
+        <p>You say who's a manager. The list is under People.</p>
+      }
       @if (auth.isSoftwareCenterEmployee()) {
         <p>You Work in the software center.</p>
       }
