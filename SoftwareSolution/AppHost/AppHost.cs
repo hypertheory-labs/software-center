@@ -2,9 +2,8 @@ using JasperFx.Aspire;
 
 var builder = DistributedApplication.CreateBuilder(args);
 
-// The tests start a NATS and a Postgres of their own. Change a version here, and change it there.
 var natsTransport = builder.AddNats("nats")
-.WithImageTag("2.15")
+.WithImageTag(StandIns.Nats)
 .WithBindMount("../nats-data/nats.conf", "/etc/nats/nats.conf", true)
 .WithArgs("-c", "/etc/nats/nats.conf")
 .WithTerminal()
@@ -19,7 +18,7 @@ var streams = builder.AddContainer("nats-streams", "natsio/nats-box:0.18.0")
     .WithArgs("-c", "set -e; for f in /streams/*.json; do nats stream add --config \"$f\"; done")
     .WaitFor(natsTransport);
 
-var postgres = builder.AddPostgres("postgres").WithImageTag("18.6");
+var postgres = builder.AddPostgres("postgres").WithImageTag(StandIns.Postgres);
 
 var softwareDb = postgres.AddDatabase("software");
 var catalogDb = postgres.AddDatabase("catalog-db");

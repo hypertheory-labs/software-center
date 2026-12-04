@@ -20,9 +20,9 @@ public class VendorManagementHost : IAsyncLifetime
 {
     public IAlbaHost Host { get; private set; } = null!;
 
-    private readonly PostgreSqlContainer _postgresContainer = new PostgreSqlBuilder("postgres:18.6").Build();
+    private readonly PostgreSqlContainer _postgresContainer = new PostgreSqlBuilder($"postgres:{StandIns.Postgres}").Build();
 
-    private readonly IContainer _natsContainer = new ContainerBuilder("nats:2.15")
+    private readonly IContainer _natsContainer = new ContainerBuilder($"nats:{StandIns.Nats}")
         .WithCommand("-js")
         .WithPortBinding(4222, assignRandomHostPort: true)
         .WithWaitStrategy(Wait.ForUnixContainer().UntilMessageIsLogged("Server is ready"))

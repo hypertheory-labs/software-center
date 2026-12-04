@@ -9,6 +9,7 @@
 
     <ItemGroup>
         <Compile Include="..\nats-data\NatsStreams.cs" Link="NatsStreams.cs"/>
+        <Compile Include="..\StandIns.cs" Link="StandIns.cs"/>
         <Compile Include="..\nats-data\NatsEndpoints.cs" Link="NatsEndpoints.cs"/>
         <Content Include="..\nats-data\streams\*.json" LinkBase="streams" CopyToOutputDirectory="PreserveNewest"/>
     </ItemGroup>
