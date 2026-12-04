@@ -1,3 +1,6 @@
+using System.Net;
+using System.Net.Http.Headers;
+using System.Net.Http.Json;
 using PeopleMessages;
 using ServiceDefaults;
 using VendorManagement.Tests;
@@ -54,6 +57,25 @@ public class ChangingRoles(PeopleHost app) : AskingPeople(app)
         await Make(pat, Role.Manager, version: 1, expect: 409);
 
         Assert.Equal(Role.Newcomer, (await Find(pat))!.Role);
+    }
+
+    // Whoever saves second was looking at something old, the same as if they'd been a minute later.
+    [Fact]
+    public async Task Two_at_the_same_moment_and_one_counts()
+    {
+        var http = App.Host.Server.CreateClient();
+        http.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", Tokens.For("admin"));
+        for (var round = 0; round < 20; round++)
+        {
+            var pat = Somebody();
+            await HasTurnedUp(pat);
+
+            var answers = await Task.WhenAll(new[] { "Member", "Manager", "Member", "Manager" }.Select(role => http.PutAsJsonAsync(
+                $"/api/people/{UserId.FromSub(pat)}/role", new { role, version = 1 }, TestContext.Current.CancellationToken)));
+
+            Assert.All(answers, a => Assert.Contains(a.StatusCode, new[] { HttpStatusCode.OK, HttpStatusCode.Conflict }));
+            Assert.Equal(2, (await Find(pat))!.Version);
+        }
     }
 
     [Fact]

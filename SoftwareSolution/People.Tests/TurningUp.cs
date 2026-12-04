@@ -30,6 +30,22 @@ public class TurningUp(PeopleHost app) : AskingPeople(app)
     }
 
     [Fact]
+    public async Task Signing_in_twice_at_the_same_moment_is_one_person()
+    {
+        for (var round = 0; round < 10; round++)
+        {
+            var pat = Somebody();
+
+            await Task.WhenAll(Enumerable.Range(0, 5).Select(_ => App.TurnsUp(pat)));
+
+            await HasTurnedUp(Somebody());
+            Assert.Equal(1, (await Find(pat))?.Version);
+        }
+
+        Assert.Empty(await App.GivenUpOn());
+    }
+
+    [Fact]
     public async Task The_first_admin_is_whoever_the_settings_name_and_only_once()
     {
         await App.TurnsUp("admin");

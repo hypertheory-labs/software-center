@@ -10,8 +10,11 @@ using NATS.Client.JetStream.Models;
 using People.Tests;
 using PeopleMessages;
 using ServiceDefaults;
+using JasperFx.Core;
 using Testcontainers.PostgreSql;
 using VendorManagement.Tests;
+using Wolverine.Persistence.Durability;
+using Wolverine.Persistence.Durability.DeadLetterManagement;
 
 [assembly: AssemblyFixture(typeof(PeopleHost))]
 
@@ -85,6 +88,11 @@ public class PeopleHost : IAsyncLifetime
     /// <summary>How many arrivals NATS still has.</summary>
     public async Task<long> ArrivalsKept() =>
         (await JetStream.GetStreamAsync("PEOPLE-ARRIVALS", new StreamInfoRequest())).Info.State.Messages;
+
+    /// <summary>Messages it couldn't handle, however often it tried.</summary>
+    public async Task<IReadOnlyList<string>> GivenUpOn() =>
+        [.. (await Host.Services.GetRequiredService<IMessageStore>().DeadLetters.QueryAsync(new DeadLetterEnvelopeQuery(TimeRange.AllTime()), default))
+            .Envelopes.Select(e => $"{e.MessageType}: {e.ExceptionMessage}")];
 
     public async ValueTask DisposeAsync()
     {
