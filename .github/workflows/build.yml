@@ -1,0 +1,59 @@
+# The same commands you'd run yourself. Nothing is deployed, and nothing is tried twice.
+name: Build
+
+on:
+  push:
+    branches: [main, pipeline]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: Tests
+    runs-on: ubuntu-26.04 # has .NET 11, Docker and Chrome
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+      # Building the AppHost needs it.
+      - run: dotnet tool install --global Aspire.Cli --version 17.0.0
+      # The services talk to each other over https. It says it failed, because it can't tell every program to trust the
+      # certificate. .NET is the one we need, and it looks in SSL_CERT_DIR.
+      - run: |
+          dotnet dev-certs https --trust || true
+          echo "SSL_CERT_DIR=$HOME/.aspnet/dev-certs/trust:/usr/lib/ssl/certs" >> "$GITHUB_ENV"
+      # On Linux, a container that starts or stops changes the machine's own network, and Chrome drops every connection
+      # when that happens (ERR_NETWORK_CHANGED). Some lessons stop containers. Without IPv6, it doesn't notice.
+      - run: sudo sysctl -w net.ipv6.conf.all.disable_ipv6=1 net.ipv6.conf.default.disable_ipv6=1
+      - run: npm ci
+        working-directory: SoftwareSolution/frontend
+      # One project at a time, because there are only four processors, and each project starts containers of its own.
+      - run: dotnet test --solution SoftwareSolution.slnx --max-parallel-test-modules 1
+        working-directory: SoftwareSolution
+
+  # No test covers these two.
+  release:
+    name: Release
+    runs-on: ubuntu-26.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+      - run: ./build-release.sh
+        working-directory: SoftwareSolution
+      - run: npm ci && npm run build
+        working-directory: SoftwareSolution/frontend
+
+  guides:
+    name: Guides
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - run: dotnet run notes/guides/Check.cs
