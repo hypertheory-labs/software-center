@@ -18,6 +18,10 @@
     <Project Path="People/People.csproj" />
     <Project Path="PeopleMessages/PeopleMessages.csproj" />
   </Folder>
+  <Folder Name="/Waiting/">
+    <Project Path="Waiting.Tests/Waiting.Tests.csproj" />
+    <Project Path="Waiting/Waiting.csproj" />
+  </Folder>
   <Project Path="Walkthrough.Tests/Walkthrough.Tests.csproj" />
   <Folder Name="/Vendors/">
     <Project Path="VendorManagement.Tests/VendorManagement.Tests.csproj" />

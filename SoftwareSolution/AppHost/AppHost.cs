@@ -83,6 +83,11 @@ var bff = builder.AddDotnetProject("bff", "../Bff.Yarp/Bff.Yarp.csproj")
     .WithDemoPeople()
     .WithDemoData();
 
+// How long do people wait for a manager? It only listens. WHY it waits for nothing, and nothing waits for it: it's an idea, and may not stay.
+builder.AddDotnetProject("waiting", "../Waiting/Waiting.csproj")
+    .WithReference(natsTransport)
+    .WithUrlForEndpoint("http", url => url.DisplayText = "How long do people wait?");
+
 // Watches the others: what's running, what's being sent, and what failed. WHY nobody waits for it: they don't need it.
 var critterWatchDb = postgres.AddDatabase("critterwatch-db");
 var critterWatch = builder.AddDotnetProject("critterwatch", "../CritterWatchConsole/CritterWatchConsole.csproj")
