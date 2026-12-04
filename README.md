@@ -1,7 +1,7 @@
 # Software Center
 
 A small app for a company's software center: managers add vendors, workers propose software for the catalog, and
-managers approve it. It's a reference for [Wolverine](https://wolverinefx.io) and [Marten](https://martendb.io), and a
+managers approve it. It demonstrates [Wolverine](https://wolverinefx.io) and [Marten](https://martendb.io), and a
 place to try an idea:
 
 **People ask; they don't command.** When someone clicks "Add", the app records what they asked for (we call it an
@@ -89,9 +89,11 @@ the compiler, into `SoftwareSolution/artifacts`.
 
 ## Read about it
 
+- [notes/questions.md](notes/questions.md): questions to ask about this code, with a place to look and something to try.
 - [notes/services.md](notes/services.md): how the services talk, with a diagram for each flow.
 - [notes/guide.md](notes/guide.md): when to use an intent and when not to, and what we're unsure of.
-- [notes/guides](notes/guides): how we do things, one question each. So far: [signing in and out](notes/guides/sign-in.md),
+- [notes/guides](notes/guides): how we do things, one question each. So far: [asking another service or keeping a copy](notes/guides/somebody-elses-data.md),
+  [signing in and out](notes/guides/sign-in.md),
   [how a service knows who's asking](notes/guides/passing-on-who-you-are.md), and
   [stopping other people's scripts](notes/guides/content-security-policy.md).
 - [plans](plans): what we decided before doing it, and why.

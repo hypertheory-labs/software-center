@@ -1,12 +1,13 @@
 # Software Center
 
-A reference app for Wolverine and Marten, and a place to try an idea: people ask, another service decides, and the answer
+A demonstration app for Wolverine and Marten, and a place to try an idea: people ask, another service decides, and the answer
 comes back later. Start with `README.md`.
 
 It's read more than it's run, so plain code beats clever code, and each commit should read as a step.
 
 ## Where things are
 
+- `notes/questions.md`: questions people ask about this code. A place to look, something to try, and no answer. A question is about the problem, never a library.
 - `notes/services.md`: how the services talk, with the NATS subjects. A new flow gets a Mermaid diagram here.
 - `notes/guide.md`: when to use an intent and when an ordinary request is better, and what's unsure.
 - `notes/requirements.md`: where it *might* go. Don't build ahead into it.
@@ -27,6 +28,8 @@ the format, and `plans/2026-12-03-hopsack.md` says how we work here. Read both b
 - `phoropter affected <file>` lists what was decided about a file. If `phoropter url` finds no server, start `phoropter`.
 - `notes/guides/` says how we do things, in the present tense. When code a guide quotes changes, change the guide in the
   same commit. Its code blocks are exact quotes, each under a link to its file.
+  New ones start with the discussion (what you might choose, when, and what you'd pay; what we did; what would change our minds) and end with how to check it's
+  still true: `somebody-elses-data.md`. The others haven't been changed over yet, until Jeff has seen how that one reads.
 
 ## Rules the design depends on
 
