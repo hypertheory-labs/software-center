@@ -84,22 +84,29 @@ public class AddingAVendor(BffHost app)
 
     // A double-click. One is a 201. The others find it already there, or (if it's still being
     // saved) are told so; sending one of those again gets the 200.
+    // WHY more than one double-click: the first copy can be saved before the others look, and then nobody gets the 409.
     [Fact]
     public async Task Copies_sent_at_the_same_instant_ask_once()
     {
-        var statuses = await Task.WhenAll(Enumerable.Range(0, 8).Select(async _ =>
+        for (var tries = 1; ; tries++)
         {
-            var request = new HttpRequestMessage(HttpMethod.Post, "/api/intents/add-vendor") { Content = JsonContent.Create(Ask) };
-            request.Headers.Add("Idempotency-Key", _id.ToString());
-            request.Headers.Add(HeaderSignIn.Header, Mary);
-            return (int)(await app.Host.Server.CreateClient().SendAsync(request, TestContext.Current.CancellationToken)).StatusCode;
-        }));
+            var id = Guid.NewGuid();
+            var statuses = await Task.WhenAll(Enumerable.Range(0, 8).Select(async _ =>
+            {
+                var request = new HttpRequestMessage(HttpMethod.Post, "/api/intents/add-vendor") { Content = JsonContent.Create(Ask) };
+                request.Headers.Add("Idempotency-Key", id.ToString());
+                request.Headers.Add(HeaderSignIn.Header, Mary);
+                return (int)(await app.Host.Server.CreateClient().SendAsync(request, TestContext.Current.CancellationToken)).StatusCode;
+            }));
 
-        Assert.Single(statuses, 201);
-        Assert.All(statuses, s => Assert.Contains(s, new[] { 200, 201, 409 }));
-        Assert.Contains(409, statuses); // or this didn't test what it's for
-        await Post(Mary, 200);
-        Assert.Single(await app.CommandsFor(_id, 1));
+            Assert.Single(statuses, 201);
+            Assert.All(statuses, s => Assert.Contains(s, new[] { 200, 201, 409 }));
+            await Post(Mary, 200, key: id.ToString());
+            Assert.Single(await app.CommandsFor(id, 1));
+
+            if (statuses.Contains(409)) return;
+            Assert.True(tries < 25, "Nobody got a 409, so this didn't test what it's for.");
+        }
     }
 
     [Fact]
