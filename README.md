@@ -76,6 +76,7 @@ dotnet test --project Bff.Yarp.Tests --filter-class '*.Unanswered'
 | `Bff.Yarp.Tests` | The BFF. The tests play the other services. | xUnit, Alba |
 | `Catalog.Tests` and `VendorManagement.Tests` | Each service by itself, as specifications. | [Bobcat](https://wolverinefx.io/guide/testing-with-bobcat.html) |
 | `People.Tests` | Who can do what. Only NATS and HTTP, the way everyone else sees it. | xUnit, Alba |
+| `Waiting.Tests` | A small thing that only listens, and how it behaves when it can't. | xUnit, Alba |
 | `Walkthrough.Tests` | The whole app in a browser. Eleven lessons, one idea each, and tests of who you are, what the page may do, the demo data, and CritterWatch. | Aspire, Playwright |
 
 The lessons are the best way to see what this is about. To watch one:
@@ -104,7 +105,8 @@ the compiler, into `SoftwareSolution/artifacts`.
 - [notes/questions.md](notes/questions.md): questions to ask about this code, with a place to look and something to try.
 - [notes/services.md](notes/services.md): how the services talk, with a diagram for each flow.
 - [notes/guide.md](notes/guide.md): when to use an intent and when not to, and what we're unsure of.
-- [notes/guides](notes/guides): our current thinking, one question each. So far: [asking another service or keeping a copy](notes/guides/somebody-elses-data.md),
+- [notes/guides](notes/guides): our current thinking, one question each. So far: [isn't this too much for such a little app?](notes/guides/too-much.md),
+  [asking another service or keeping a copy](notes/guides/somebody-elses-data.md),
   [what's yours and what's a stand-in](notes/guides/what-it-runs-on.md), [what a test is for](notes/guides/what-a-test-is-for.md),
   [signing in and out](notes/guides/sign-in.md),
   [how a service knows who's asking](notes/guides/passing-on-who-you-are.md), and

@@ -343,6 +343,9 @@ sequenceDiagram
 `cmd` asks for something, `evt` says what happened, and `closing` is the two services talking about one removal. They're
 set up in each service's `Program.cs`, and [`Check.cs`](guides/Check.cs) fails the build if this page says something else.
 
+It can't see `Waiting`, which listens to what the catalog tells everyone without using Wolverine, and which none of the others know about. That's
+[on purpose](guides/too-much.md), and it's the one to remember if a subject ever changes its name.
+
 ## What runs
 
 NATS streams are shared, like the databases, so no service makes them. `nats-streams` does, from the files in
@@ -375,3 +378,5 @@ flowchart LR
 
 `critterwatch` isn't in the picture. The four services tell it what they're doing, and it asks them things, over HTTP, and nobody
 waits for it. If it's down, the services carry on, and what they'd have told it is lost. It has a database of its own too.
+
+Nor is `waiting`. It only needs `nats`, and it starts without it.

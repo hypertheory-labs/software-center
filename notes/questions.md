@@ -63,7 +63,7 @@ Look before you compare: the comments in the code often give our reasons away. P
 
 **Try:** sometimes, yes. Which requests in this app didn't need all this? We think there's at least one.
 
-**Compare:** [Where the line is](guide.md#where-the-line-is)
+**Compare:** [Where the line is](guide.md#where-the-line-is), and for the whole app, [isn't this too much?](guides/too-much.md)
 
 ## The page
 

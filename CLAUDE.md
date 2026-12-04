@@ -51,6 +51,8 @@ the format, and `plans/2026-12-03-hopsack.md` says how we work here. Read both b
 
 - `aspire start` from `SoftwareSolution/` runs everything, and `aspire resource bff demo-data` fills it (`AppHost/DemoData.cs`). `aspire otel traces --has-error true` is the quickest way to
   find trouble. If the app is running, build with `--artifacts-path` somewhere else.
+- `Waiting` only listens, uses nothing of ours, and may be thrown away (`notes/guides/too-much.md`). Keep it that way. `Check.cs` can't see it, so remember it when a
+  subject changes.
 - CritterWatch (`CritterWatchConsole`, at `http://localhost:8001`) is there to look at, and nothing may depend on it. It talks HTTP,
   because it won't start over NATS (#35). On the BFF that has a port of its own (`CritterWatchPort.cs`): its routes
   take messages from anyone.
