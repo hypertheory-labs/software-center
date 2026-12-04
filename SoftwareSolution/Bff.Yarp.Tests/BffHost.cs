@@ -82,20 +82,15 @@ public class BffHost : IAsyncLifetime
         await PeopleSays("earl", 2, Role.Member);
     }
 
+    /// <summary>Puts a message on NATS, the way another of our services would.</summary>
+    public Task Put(string subject, object message) => NatsMessages.Put(NatsUrl, subject, message);
+
     /// <summary>Puts on NATS what People does when somebody's role changes, and waits until their next request would know.</summary>
     /// <param name="orElse">What they are afterwards, if it's not what People said, because that was old news.</param>
     public async Task PeopleSays(string sub, int version, Role role, Role? orElse = null)
     {
-        await using var nats = new NatsConnection(new NatsOpts { Url = NatsUrl });
         var id = UserId.FromSub(sub);
-        (await new NatsJSContext(nats).PublishAsync($"people.evt.{id}.role",
-            JsonSerializer.SerializeToUtf8Bytes(new PersonSummary(id, version, role)),
-            headers: new NatsHeaders
-            {
-                ["id"] = Guid.NewGuid().ToString(),
-                ["message-type"] = typeof(PersonSummary).FullName,
-                ["content-type"] = "application/json",
-            })).EnsureSuccess();
+        await Put($"people.evt.{id}.role", new PersonSummary(id, version, role));
 
         for (var attempt = 0; await RoleOf(sub) != (orElse ?? role).ToString(); attempt++)
         {

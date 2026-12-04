@@ -37,22 +37,23 @@ public class PeopleHost : IAsyncLifetime
         .WithWaitStrategy(Wait.ForUnixContainer().UntilMessageIsLogged("Server is ready"))
         .Build();
 
+    private string NatsUrl => $"nats://{_nats.Hostname}:{_nats.GetMappedPublicPort(4222)}";
+
     private NatsConnection _connection = null!;
     private NatsJSContext JetStream => new(_connection);
 
     public async ValueTask InitializeAsync()
     {
         await Task.WhenAll(_postgres.StartAsync(), _nats.StartAsync());
-        var url = $"nats://{_nats.Hostname}:{_nats.GetMappedPublicPort(4222)}";
-        await NatsStreams.Create(url);
-        _connection = new NatsConnection(new NatsOpts { Url = url });
+        await NatsStreams.Create(NatsUrl);
+        _connection = new NatsConnection(new NatsOpts { Url = NatsUrl });
 
         Host = await AlbaHost.For<Program>(web => web.ConfigureServices(services =>
                 // What we'd have asked the identity provider for. Every check of a token is the service's own.
                 services.Configure<JwtBearerOptions>(JwtBearerDefaults.AuthenticationScheme,
                     options => options.Configuration = Tokens.Provider)))
             .WithConfiguration("ConnectionStrings:people-db", _postgres.GetConnectionString())
-            .WithConfiguration("ConnectionStrings:nats", url)
+            .WithConfiguration("ConnectionStrings:nats", NatsUrl)
             .WithConfiguration("FirstAdmin", "admin")
             .StartAsync();
 
@@ -61,14 +62,8 @@ public class PeopleHost : IAsyncLifetime
     }
 
     /// <summary>Puts on NATS what the BFF does when somebody signs in.</summary>
-    public async Task TurnsUp(string sub) =>
-        (await JetStream.PublishAsync("people-arrivals.turned-up", JsonSerializer.SerializeToUtf8Bytes(new PersonTurnedUp(sub, sub)),
-            headers: new NatsHeaders
-            {
-                ["id"] = Guid.NewGuid().ToString(),
-                ["message-type"] = typeof(PersonTurnedUp).FullName,
-                ["content-type"] = "application/json",
-            })).EnsureSuccess();
+    public Task TurnsUp(string sub) =>
+        NatsMessages.Put(NatsUrl, "people-arrivals.turned-up", new PersonTurnedUp(sub, sub));
 
     /// <summary>What everyone's been told about somebody, oldest first, once there are this many.</summary>
     public async Task<IReadOnlyList<PersonSummary>> Told(string sub, int count)

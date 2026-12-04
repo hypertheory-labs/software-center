@@ -9,6 +9,7 @@
 
     <ItemGroup>
         <Compile Include="..\nats-data\NatsStreams.cs" Link="NatsStreams.cs"/>
+        <Compile Include="..\nats-data\NatsMessages.cs" Link="NatsMessages.cs"/>
         <Compile Include="..\StandIns.cs" Link="StandIns.cs"/>
         <Compile Include="..\nats-data\NatsEndpoints.cs" Link="NatsEndpoints.cs"/>
         <Compile Include="..\VendorManagement.Tests\Tokens.cs" Link="Tokens.cs"/>

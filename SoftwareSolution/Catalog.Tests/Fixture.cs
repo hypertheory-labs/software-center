@@ -25,6 +25,9 @@ public class CatalogHost : IAsyncLifetime
 
     private string NatsUrl => $"nats://{_natsContainer.Hostname}:{_natsContainer.GetMappedPublicPort(4222)}";
 
+    /// <summary>Puts a message on NATS, the way another of our services would.</summary>
+    public Task Put(string subject, object message) => NatsMessages.Put(NatsUrl, subject, message);
+
     /// <summary>What's in a JetStream stream under a subject, oldest first, once there are this many.</summary>
     /// <remarks>
     /// WHY read NATS, and not Bobcat's ThenMessageSent: for a message whose subject is computed
