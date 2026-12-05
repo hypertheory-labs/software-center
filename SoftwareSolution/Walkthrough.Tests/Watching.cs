@@ -11,7 +11,9 @@ public class Watching(RunningApp app)
     {
         using var console = app.Http("critterwatch", "http");
         var giveUp = DateTimeOffset.UtcNow.AddMinutes(1);
-        string[] everyone = ["Bff.Yarp", "VendorManagement", "Catalog", "People"];
+        // WHY the id, and not the name: "People" is also in every message type of PeopleMessages, which other services
+        // report. Waiting for the name stopped as soon as one of them was heard, before People was.
+        string[] everyone = ["\"id\":\"Bff.Yarp\"", "\"id\":\"VendorManagement\"", "\"id\":\"Catalog\"", "\"id\":\"People\""];
         var heard = "";
         while (!everyone.All(heard.Contains) && DateTimeOffset.UtcNow < giveUp)
         {
@@ -19,7 +21,7 @@ public class Watching(RunningApp app)
             heard = await console.GetStringAsync("/api/critterwatch/services", TestContext.Current.CancellationToken);
         }
 
-        Assert.All(everyone, service => Assert.Contains($"\"id\":\"{service}\"", heard));
+        Assert.All(everyone, service => Assert.Contains(service, heard));
     }
 
     [Theory]
