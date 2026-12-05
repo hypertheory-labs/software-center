@@ -77,7 +77,7 @@ dotnet test --project Bff.Yarp.Tests --filter-class '*.Unanswered'
 | `Catalog.Tests` and `VendorManagement.Tests` | Each service by itself, as specifications. | [Bobcat](https://wolverinefx.io/guide/testing-with-bobcat.html) |
 | `People.Tests` | Who can do what. Only NATS and HTTP, the way everyone else sees it. | xUnit, Alba |
 | `Waiting.Tests` | A small thing that only listens, and how it behaves when it can't. | xUnit, Alba |
-| `Walkthrough.Tests` | The whole app in a browser. Eleven lessons, one idea each, and tests of who you are, what the page may do, the demo data, and CritterWatch. | Aspire, Playwright |
+| `Walkthrough.Tests` | The whole app in a browser. Ten lessons, one idea each, and tests of who you are, what the page may do, the demo data, and CritterWatch. | Aspire, Playwright |
 
 The lessons are the best way to see what this is about. To watch one:
 
