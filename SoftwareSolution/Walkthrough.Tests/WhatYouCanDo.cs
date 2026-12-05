@@ -46,12 +46,13 @@ public class WhatYouCanDo(RunningApp app) : IDisposable
         var admin = await app.TheAdmin();
         await admin.GoesTo("People");
         await admin.Finds(sam);
+        // Mary is made a manager a few seconds after the app starts. Without People, she'd never become one.
+        var mary = await app.Mary();
 
         await app.Stop("people");
         try
         {
             await app.SomebodyNew(_pat); // gets in, and the message that says so waits
-            var mary = await app.Mary();
             await mary.AsksForAVendor($"Acme {_pat}", $"https://{_pat}.example.com");
             await mary.IsTold($"Acme {_pat}", "Yes");
 
