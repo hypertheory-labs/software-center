@@ -328,20 +328,25 @@ sequenceDiagram
 
 | Subject | Stream | From | To |
 | --- | --- | --- | --- |
-| `vendors.cmd.create` / `.remove` | `VENDORS` | BFF | VendorManagement |
+| `vendors.cmd.create` / `.remove` | `VENDOR-COMMANDS` | BFF | VendorManagement |
 | `vendors.evt.{vendorId}.created` / `.removed` | `VENDORS` | VendorManagement | BFF |
 | `vendors.evt.{vendorId}.payable` | `VENDORS` | VendorManagement | BFF, Catalog |
 | `vendor-requests.evt.{requestId}.accepted` / `.rejected` | `VENDOR-REQUESTS` | VendorManagement | BFF |
-| `catalog.cmd.propose` / `.review` / `.retire` | `CATALOG` | BFF | Catalog |
-| `catalog.cmd.close` / `.reopen` | `CATALOG` | VendorManagement | Catalog |
+| `catalog.cmd.propose` / `.review` / `.retire` | `CATALOG-COMMANDS` | BFF | Catalog |
+| `catalog.cmd.close` / `.reopen` | `CATALOG-COMMANDS` | VendorManagement | Catalog |
 | `catalog.closing.{removalId}.closed` / `.has-items` | `CATALOG` | Catalog | VendorManagement |
 | `catalog.evt.{itemId}.proposed` / `.approved` / `.turneddown` / `.retired` | `CATALOG` | Catalog | BFF |
 | `catalog-requests.evt.{requestId}.accepted` / `.rejected` | `CATALOG-REQUESTS` | Catalog | BFF |
 | `people-arrivals.turned-up` | `PEOPLE-ARRIVALS` | BFF | People |
 | `people.evt.{personId}.role` | `PEOPLE` | People | BFF, VendorManagement |
 
-`cmd` asks for something, `evt` says what happened, and `closing` is the two services talking about one removal. They're
-set up in each service's `Program.cs`, and [`Check.cs`](guides/Check.cs) fails the build if this page says something else.
+`cmd` asks for something, `evt` says what happened, and `closing` is the two services talking about one removal.
+
+A command is for one service, so it's on a stream of its own, a work queue. NATS won't let anybody else read it, and it
+forgets it as soon as that service has it. That's when it's saved, not when it's answered: killed with 3,000 in its inbox,
+Catalog answered every one about a minute after it came back, and NATS had none of them by then. Everything else is kept for good.
+
+The subjects are set up in each service's `Program.cs`, and [`Check.cs`](guides/Check.cs) fails the build if this page says something else.
 
 It can't see `Waiting`, which listens to what the catalog tells everyone without using Wolverine, and which none of the others know about. That's
 [on purpose](guides/too-much.md), and it's the one to remember if a subject ever changes its name.

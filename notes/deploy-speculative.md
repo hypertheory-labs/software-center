@@ -55,6 +55,8 @@ Not chosen, and why:
 - **Making the NATS streams as part of a deploy.** That's an admin's job, like making a database. The files in `nats-data/streams` would still say
   what they are, and they have to be there before the services start. Published as it is,
   `nats-streams` would be a Deployment, and Kubernetes would start it again each time it finished.
+  Changing a stream is an admin's job too. When the commands moved out of `CATALOG` and `VENDORS`, our NATS kept nothing
+  between runs. One that did would have to let the old commands run out first, and `nats-streams` only adds streams.
 
 ## What has to change first
 
