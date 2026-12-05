@@ -85,7 +85,7 @@ var bff = builder.AddDotnetProject("bff", "../Bff.Yarp/Bff.Yarp.csproj")
     .WithDemoData();
 
 // What software there is, for the help desk, which is another team's (contracts/help-desk.md). It only listens and tells.
-builder.AddDotnetProject("help-desk-bridge", "../HelpDeskBridge/HelpDeskBridge.csproj")
+var bridge = builder.AddDotnetProject("help-desk-bridge", "../HelpDeskBridge/HelpDeskBridge.csproj")
     .WithJasperFxCommands(opts => opts.IncludeMutatingCommands = true)
     .WithReference(bridgeDb)
     .WithReference(natsTransport)
@@ -114,6 +114,7 @@ bff.WithHttpEndpoint(name: "critterwatch")
 Watch(vendors, "http");
 Watch(catalog, "http");
 Watch(people, "http");
+Watch(bridge, "http");
 Watch(bff, "critterwatch");
 
 builder.Build().Run();
