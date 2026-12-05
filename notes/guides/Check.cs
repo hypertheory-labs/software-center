@@ -82,7 +82,9 @@ int CheckSubjects(string page)
             void Same(string column, string said, List<(string Service, string Subject, string Stream)> code)
             {
                 var really = string.Join(", ", code.Where(c => c.Stream == row.Groups[2].Value && Matches(c.Subject, subject)).Select(c => c.Service).Distinct().Order());
-                if (said.Trim() != really) Wrong(page, text, row.Index, $"{subject} on {row.Groups[2].Value}: \"{column}\" says {said.Trim()}, and the code says {(really == "" ? "nobody" : really)}");
+                // A name in small letters, like "the help desk", is somebody outside, and no Program.cs of ours can say.
+                var ours = string.Join(", ", said.Split(',').Select(n => n.Trim()).Where(n => !char.IsLower(n[0])));
+                if (ours != really) Wrong(page, text, row.Index, $"{subject} on {row.Groups[2].Value}: \"{column}\" says {(ours == "" ? "nobody of ours" : ours)}, and the code says {(really == "" ? "nobody" : really)}");
             }
         }
     }
