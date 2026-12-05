@@ -14,22 +14,36 @@ that's the part that looks like it would work in other apps.
 
 ## Where the line is
 
-Use an intent if any of these is true, and an ordinary request if none are:
+**Start with an intent, and have a reason not to.** This is newer than the rest of this page, and it's the claim we're
+trying to disprove. We used to start with an ordinary request, and look for a reason to use an intent. Then making
+somebody a manager became one, and nothing got worse: it doesn't feel any slower, the admin can see later what they asked
+for, and if People is down they can still ask.
+
+What an intent is for, and it's usually at least one of these:
 
 1. Someone else decides, and they might be away: a person, or another service.
 2. The answer could outlive the page.
 3. The person needs to see later what they asked for, and what came of it.
 
+Reasons not to, so far:
+
+- **Nobody asked.** It follows from something else.
+- **Nobody will ever want to know you asked.** Reading anything, or signing in and out.
+
+What would disprove it: a change where an intent costs more than it gives. Perhaps the person shouldn't have to wait at
+all, or it's a record that nobody should keep about anybody.
+
 | | Intent? | Why |
 | --- | --- | --- |
 | Propose an item | Yes | A person decides, maybe days later |
 | Remove a vendor | Yes | Two services have to agree |
-| Add a vendor | Yes, gently | Another service decides, usually at once. A good first example |
+| Add a vendor | Yes | Another service decides, usually at once. A good first example |
+| Review an item | Yes | Decided at once, but another manager may have been first |
+| Retire an item | Yes | One service, at once. That used to be a reason not to |
+| Make somebody a manager | Yes | Decided at once, and the admin can see later what they asked for. It says which version of them you were looking at, so an old one can't undo a newer one |
+| Change a vendor's contact | Yes, probably | Not built. It could be an ordinary request, but we'd want to know who changed it |
 | Open an account with Accounts Payable | No | Nobody asked for it. It follows from adding a vendor |
-| Review an item | Borderline | Decided at once, but another manager may have been first |
-| Retire an item | Probably not | One service, at once, nobody to wait for. It is one today |
-| Change a vendor's contact | No | Same. Not built |
-| Make somebody a manager | Yes | Decided at once, but the admin needs to see later what they asked for. It says which version of them you were looking at, so an old one can't undo a newer one |
+| Look at anything | No | Nobody will want to know you asked |
 
 ## Where intents live
 
@@ -68,6 +82,8 @@ both change. If nobody does, that's the missing service.
 
 ## What we're not sure about
 
+- **Whether to start with an intent.** One change's worth of evidence so far (making somebody a manager). The help desk
+  will be the next.
 - **One list of everything you've asked for, across apps.** See above. We like it, and haven't built it.
 - **What's reusable.** An earlier experiment (not in this repository) tried libraries, probably too soon. Wait until the repetition shows
   what really varies. So far: three answer handlers in `Bff.Yarp/Intents` that are nearly the same.
