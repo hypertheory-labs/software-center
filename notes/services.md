@@ -332,6 +332,8 @@ sequenceDiagram
 
 ## Every subject
 
+Between the Software Center and the help desk, which is another team's, the subjects are promises: [`contracts/help-desk.md`](../contracts/help-desk.md).
+
 | Subject | Stream | From | To |
 | --- | --- | --- | --- |
 | `vendors.cmd.create` / `.remove` | `VENDOR-COMMANDS` | BFF | VendorManagement |
