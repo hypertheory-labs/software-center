@@ -30,3 +30,4 @@ the format, and `plans/2026-12-03-hopsack.md` says how we work here. Read both b
   Inside").
 - **Nobody else's service joins your transaction.**
 - **Changing the contract is a plan of its own**, and both apps change to fit it.
+- **So is changing what's in `.loom/published/`.** Others have adopted it, so it's a contract too.
