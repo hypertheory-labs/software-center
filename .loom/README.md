@@ -4,5 +4,4 @@
   maybe later, and the person needs to know what came of it. Twelve rules, each with its reason, and questions to check
   a design against. Read it if you're building an app that has to say honestly what came of what people asked for.
 
-Copy it into your own repository rather than linking to it, and keep where it came from: `loomctl external add` does
-both.
+Copy it into your own repository rather than linking to it, and keep where it came from: the URL, and the ETag it had.
