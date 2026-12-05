@@ -1,3 +1,5 @@
+using JasperFx.Aspire;
+
 // The help desk, by itself. All it knows about the Software Center is contracts/help-desk.md.
 var builder = DistributedApplication.CreateBuilder(args);
 
@@ -21,5 +23,13 @@ var sql = builder.AddSqlServer("sql")
     .WithImageTag(StandIns.SqlServer);
 
 var issuesDb = sql.AddDatabase("issues-db");
+
+builder.AddDotnetProject("issues", "../Issues/Issues.csproj")
+    .WithJasperFxCommands(opts => opts.IncludeMutatingCommands = true)
+    .WithReference(issuesDb)
+    .WithReference(nats)
+    .WithHttpHealthCheck("/health")
+    .WaitForCompletion(streams)
+    .WaitFor(issuesDb);
 
 builder.Build().Run();

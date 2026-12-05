@@ -13,6 +13,7 @@
     <PackageReference Include="Aspire.Hosting.Dotnet" Version="17.0.0" />
     <PackageReference Include="Aspire.Hosting.Nats" Version="17.0.0" />
     <PackageReference Include="Aspire.Hosting.SqlServer" Version="17.0.0" />
+    <PackageReference Include="JasperFx.Aspire" Version="3.19.1" />
   </ItemGroup>
 
   <ItemGroup>
