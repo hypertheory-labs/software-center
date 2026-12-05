@@ -45,6 +45,11 @@ builder.UseWolverine(opts =>
     opts.ListenToNatsSubject("people-arrivals.>")
         .UseJetStream("PEOPLE-ARRIVALS", "people-api")
         .DeliverFrom(ConsumerConfigDeliverPolicy.All);
+    opts.ListenToNatsSubject("people.cmd.>").UseJetStream("PEOPLE-COMMANDS", "people-api");
+    opts.PublishMessagesToNatsSubject<RoleChangeAccepted>(a => $"people-requests.evt.{a.RequestId}.accepted")
+        .UseJetStream("PEOPLE-REQUESTS");
+    opts.PublishMessagesToNatsSubject<RoleChangeRejected>(r => $"people-requests.evt.{r.RequestId}.rejected")
+        .UseJetStream("PEOPLE-REQUESTS");
     opts.PublishMessagesToNatsSubject<PersonSummary>(p => $"people.evt.{p.Id}.role").UseJetStream("PEOPLE");
 
     // Saved together, then sent; and a message is saved before NATS is told we have it (see VendorManagement).
@@ -53,7 +58,11 @@ builder.UseWolverine(opts =>
     opts.Policies.UseDurableInboxOnAllListeners();
 });
 
-builder.Services.AddMarten(opts => opts.Projections.Snapshot<Person>(SnapshotLifecycle.Inline))
+builder.Services.AddMarten(opts =>
+    {
+        opts.Projections.Snapshot<Person>(SnapshotLifecycle.Inline);
+        opts.Schema.For<RoleAnswer>(); // what we said to each request (ChangingRoles.cs)
+    })
     .UseNpgsqlDataSource()
     .UseLightweightSessions()
     .IntegrateWithWolverine();

@@ -28,3 +28,29 @@ public record PersonTurnedUp(string Sub, string Name);
 /// WHY no name: this stays on a stream for good, and nobody who listens needs one.
 /// </remarks>
 public record PersonSummary(Guid Id, int Version, Role Role);
+
+/// <summary>The admin asks for somebody to be something else.</summary>
+/// <param name="Version">Which version of them the admin was looking at. An old request can't undo a newer one.</param>
+/// <param name="ChangedBy">Who's asking. People looks them up, and doesn't take anyone's word that they're the admin.</param>
+/// <remarks>WHY no name: the BFF has one for its own page, and nothing here needs it.</remarks>
+public record ChangeRole(Guid RequestId, Guid PersonId, Role Role, int Version, Guid ChangedBy);
+
+// The answer: exactly one of these, and the same one however often it's asked.
+public record RoleChangeAccepted(Guid RequestId, Guid PersonId);
+
+public record RoleChangeRejected(Guid RequestId, RoleRejection Reason);
+
+public enum RoleRejection
+{
+    /// <summary>Only the admin can change what somebody is.</summary>
+    NotTheAdmin,
+
+    /// <summary>There's one admin, and it can't be changed this way.</summary>
+    OneAdmin,
+
+    /// <summary>They've changed since the admin looked.</summary>
+    ChangedSinceYouLooked,
+
+    /// <summary>Nobody by that id has turned up.</summary>
+    NoSuchPerson,
+}

@@ -1,7 +1,7 @@
 {
   "name": "PEOPLE",
   "description": "What People tells everyone: what somebody can do. No names, because it's kept for good.",
-  "subjects": ["people.>"],
+  "subjects": ["people.evt.>"],
   "retention": "limits",
   "storage": "file",
   "discard": "old",

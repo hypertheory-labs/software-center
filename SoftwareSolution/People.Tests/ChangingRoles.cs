@@ -1,9 +1,5 @@
-using System.Net;
-using System.Net.Http.Headers;
-using System.Net.Http.Json;
 using PeopleMessages;
 using ServiceDefaults;
-using VendorManagement.Tests;
 
 namespace People.Tests;
 
@@ -15,9 +11,10 @@ public class ChangingRoles(PeopleHost app) : AskingPeople(app)
         var pat = Somebody();
         await HasTurnedUp(pat);
 
-        var made = await Make(pat, Role.Manager, version: 1);
+        Assert.Null(await Make(pat, Role.Manager, version: 1));
 
-        Assert.Equal((Role.Manager, 2), (made!.Role, made.Version));
+        var now = await Find(pat);
+        Assert.Equal((Role.Manager, 2), (now!.Role, now.Version));
         Assert.Equal([new PersonSummary(UserId.FromSub(pat), 2, Role.Manager)], await App.Told(pat, 1));
     }
 
@@ -28,7 +25,7 @@ public class ChangingRoles(PeopleHost app) : AskingPeople(app)
         await HasTurnedUp(pat);
         await Make(pat, Role.Manager, version: 1);
 
-        await Make(pat, Role.Newcomer, version: 2);
+        Assert.Null(await Make(pat, Role.Newcomer, version: 2));
 
         Assert.Equal(new PersonSummary(UserId.FromSub(pat), 3, Role.Newcomer), (await App.Told(pat, 2))[^1]);
     }
@@ -38,12 +35,45 @@ public class ChangingRoles(PeopleHost app) : AskingPeople(app)
     {
         var pat = Somebody();
         await HasTurnedUp(pat);
+        var request = Guid.CreateVersion7();
 
-        var first = await Make(pat, Role.Member, version: 1);
-        var second = await Make(pat, Role.Member, version: 1);
+        await Make(pat, Role.Member, version: 1, requestId: request);
+        await App.Asks(new ChangeRole(request, UserId.FromSub(pat), Role.Member, 1, UserId.FromSub("admin")));
 
-        Assert.Equal(first, second);
+        Assert.Equal([null, null], await App.Answers(request, count: 2));
         Assert.Single(await App.Told(pat, 1));
+    }
+
+    // The BFF asks again if it hasn't heard. By then somebody may have changed them back, and it happened all the same.
+    [Fact]
+    public async Task Asked_again_later_a_yes_is_still_a_yes()
+    {
+        var pat = Somebody();
+        await HasTurnedUp(pat);
+        var request = Guid.CreateVersion7();
+        await Make(pat, Role.Manager, version: 1, requestId: request);
+        await Make(pat, Role.Member, version: 2);
+
+        await App.Asks(new ChangeRole(request, UserId.FromSub(pat), Role.Manager, 1, UserId.FromSub("admin")));
+
+        Assert.Equal([null, null], await App.Answers(request, count: 2));
+        Assert.Equal(Role.Member, (await Find(pat))!.Role);
+    }
+
+    // And the other way round: it was too late, and since then somebody else has made them that.
+    [Fact]
+    public async Task Asked_again_later_a_no_is_still_a_no()
+    {
+        var pat = Somebody();
+        await HasTurnedUp(pat);
+        await Make(pat, Role.Member, version: 1);
+        var request = Guid.CreateVersion7();
+        await Make(pat, Role.Manager, version: 1, requestId: request);
+        await Make(pat, Role.Manager, version: 2);
+
+        await App.Asks(new ChangeRole(request, UserId.FromSub(pat), Role.Manager, 1, UserId.FromSub("admin")));
+
+        Assert.Equal([RoleRejection.ChangedSinceYouLooked, RoleRejection.ChangedSinceYouLooked], await App.Answers(request, count: 2));
     }
 
     [Fact]
@@ -54,7 +84,7 @@ public class ChangingRoles(PeopleHost app) : AskingPeople(app)
         await Make(pat, Role.Manager, version: 1);
         await Make(pat, Role.Newcomer, version: 2);
 
-        await Make(pat, Role.Manager, version: 1, expect: 409);
+        Assert.Equal(RoleRejection.ChangedSinceYouLooked, await Make(pat, Role.Manager, version: 1));
 
         Assert.Equal(Role.Newcomer, (await Find(pat))!.Role);
     }
@@ -63,32 +93,32 @@ public class ChangingRoles(PeopleHost app) : AskingPeople(app)
     [Fact]
     public async Task Two_at_the_same_moment_and_one_counts()
     {
-        var http = App.Host.Server.CreateClient();
-        http.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", Tokens.For("admin"));
         for (var round = 0; round < 20; round++)
         {
             var pat = Somebody();
             await HasTurnedUp(pat);
 
-            var answers = await Task.WhenAll(new[] { "Member", "Manager", "Member", "Manager" }.Select(role => http.PutAsJsonAsync(
-                $"/api/people/{UserId.FromSub(pat)}/role", new { role, version = 1 }, TestContext.Current.CancellationToken)));
+            var answers = await Task.WhenAll(new[] { Role.Member, Role.Manager, Role.Member, Role.Manager }
+                .Select(role => Make(pat, role, version: 1)));
 
-            Assert.All(answers, a => Assert.Contains(a.StatusCode, new[] { HttpStatusCode.OK, HttpStatusCode.Conflict }));
-            Assert.Equal(2, (await Find(pat))!.Version);
+            // The ones that asked for what won say yes: it's already so.
+            var won = (await Find(pat))!;
+            Assert.Equal(2, won.Version);
+            Assert.All(answers, a => Assert.True(a is null or RoleRejection.ChangedSinceYouLooked));
         }
     }
 
+    // There's no token on a message. People trusts the BFF to say who's asking, and looks them up itself.
     [Fact]
-    public async Task Nobody_else_can_whatever_their_token_says()
+    public async Task Only_the_admin_can_whoever_the_command_says_asked()
     {
         var (pat, sue) = (Somebody(), Somebody());
         await HasTurnedUp(pat);
         await HasTurnedUp(sue);
         await Make(sue, Role.Manager, version: 1);
 
-        await Make(pat, Role.Manager, version: 1, expect: 403, token: Tokens.For(sue, ["Admin"]));
-        await Make(pat, Role.Manager, version: 1, expect: 403, token: Tokens.For(Somebody(), ["Admin"]));
-        await Make(pat, Role.Manager, version: 1, expect: 401, token: "");
+        Assert.Equal(RoleRejection.NotTheAdmin, await Make(pat, Role.Manager, version: 1, by: sue));
+        Assert.Equal(RoleRejection.NotTheAdmin, await Make(pat, Role.Manager, version: 1, by: Somebody()));
     }
 
     [Fact]
@@ -97,10 +127,28 @@ public class ChangingRoles(PeopleHost app) : AskingPeople(app)
         var pat = Somebody();
         await HasTurnedUp(pat);
 
-        await Make(pat, Role.Admin, version: 1, expect: 400);
-        await Make("admin", Role.Newcomer, version: 2, expect: 400);
+        Assert.Equal(RoleRejection.OneAdmin, await Make(pat, Role.Admin, version: 1));
+        Assert.Equal(RoleRejection.OneAdmin, await Make("admin", Role.Newcomer, version: 2));
     }
 
     [Fact]
-    public async Task Somebody_who_never_turned_up_cant_be_anything() => await Make(Somebody(), Role.Member, version: 1, expect: 404);
+    public async Task Somebody_who_never_turned_up_cant_be_anything() =>
+        Assert.Equal(RoleRejection.NoSuchPerson, await Make(Somebody(), Role.Member, version: 1));
+
+    [Fact]
+    public async Task A_command_is_for_People_alone_and_is_forgotten_once_its_handled()
+    {
+        var pat = Somebody();
+        await HasTurnedUp(pat);
+        await Make(pat, Role.Member, version: 1);
+
+        for (var attempt = 0; await NatsStreams.Kept(App.NatsUrl, "PEOPLE-COMMANDS") > 0; attempt++)
+        {
+            Assert.True(attempt < 50, "NATS still has a command.");
+            await Task.Delay(100, TestContext.Current.CancellationToken);
+        }
+
+        var refused = await NatsStreams.ListenAsSomebodyElse(App.NatsUrl, "PEOPLE-COMMANDS", "people.cmd.change-role");
+        Assert.Equal(10100, refused?.Error.ErrCode); // "filtered consumer not unique on workqueue stream"
+    }
 }

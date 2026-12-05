@@ -7,7 +7,7 @@ using VendorManagement.Tests;
 
 namespace People.Tests;
 
-/// <summary>What the tests of this service have in common: the admin's two requests.</summary>
+/// <summary>What the tests of this service have in common: the admin's list, and the admin asking for a change.</summary>
 public abstract class AskingPeople(PeopleHost app)
 {
     private static readonly JsonSerializerOptions Json = new(JsonSerializerOptions.Web) { Converters = { new JsonStringEnumConverter() } };
@@ -41,14 +41,11 @@ public abstract class AskingPeople(PeopleHost app)
         return await Find(sub) ?? throw new Exception($"{sub} never turned up.");
     }
 
-    protected async Task<PersonView?> Make(string sub, Role role, int version, int expect = 200, string? token = null)
+    /// <summary>The admin asks for somebody to be something else, and People answers: null for a yes, or why not.</summary>
+    protected async Task<RoleRejection?> Make(string sub, Role role, int version, string by = "admin", Guid? requestId = null)
     {
-        var result = await app.Host.Scenario(s =>
-        {
-            s.Put.Json(new { role = role.ToString(), version }).ToUrl($"/api/people/{UserId.FromSub(sub)}/role");
-            if (token != "") s.WithRequestHeader("Authorization", $"Bearer {token ?? Tokens.For("admin")}");
-            s.StatusCodeShouldBe(expect);
-        });
-        return expect == 200 ? JsonSerializer.Deserialize<PersonView>(await result.ReadAsTextAsync(), Json) : null;
+        var change = new ChangeRole(requestId ?? Guid.CreateVersion7(), UserId.FromSub(sub), role, version, UserId.FromSub(by));
+        await app.Asks(change);
+        return (await app.Answers(change.RequestId))[0];
     }
 }

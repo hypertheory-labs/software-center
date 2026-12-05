@@ -37,7 +37,7 @@ public class PeopleHost : IAsyncLifetime
         .WithWaitStrategy(Wait.ForUnixContainer().UntilMessageIsLogged("Server is ready"))
         .Build();
 
-    private string NatsUrl => $"nats://{_nats.Hostname}:{_nats.GetMappedPublicPort(4222)}";
+    public string NatsUrl => $"nats://{_nats.Hostname}:{_nats.GetMappedPublicPort(4222)}";
 
     private NatsConnection _connection = null!;
     private NatsJSContext JetStream => new(_connection);
@@ -64,6 +64,25 @@ public class PeopleHost : IAsyncLifetime
     /// <summary>Puts on NATS what the BFF does when somebody signs in.</summary>
     public Task TurnsUp(string sub) =>
         NatsMessages.Put(NatsUrl, "people-arrivals.turned-up", new PersonTurnedUp(sub, sub));
+
+    /// <summary>Puts on NATS what the BFF does when the admin changes somebody's role.</summary>
+    public Task Asks(ChangeRole change) => NatsMessages.Put(NatsUrl, "people.cmd.change-role", change);
+
+    /// <summary>People's answer to a request: null for a yes, or why not. Every answer it's sent, if it's sent more than one.</summary>
+    public async Task<IReadOnlyList<RoleRejection?>> Answers(Guid requestId, int count = 1)
+    {
+        for (var attempt = 0; ; attempt++)
+        {
+            var answers = (await NatsStreams.Read(NatsUrl, "PEOPLE-REQUESTS", $"people-requests.evt.{requestId}.>"))
+                .Select(m => m.Subject.EndsWith(".accepted")
+                    ? null
+                    : JsonSerializer.Deserialize<RoleChangeRejected>(m.Data.Span, JsonSerializerOptions.Web)!.Reason as RoleRejection?)
+                .ToList();
+            if (answers.Count >= count) return answers;
+            if (attempt == 100) throw new TimeoutException($"People never answered {requestId}.");
+            await Task.Delay(50);
+        }
+    }
 
     /// <summary>What everyone's been told about somebody, oldest first, once there are this many.</summary>
     public async Task<IReadOnlyList<PersonSummary>> Told(string sub, int count)
