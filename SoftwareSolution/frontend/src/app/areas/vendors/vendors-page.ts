@@ -7,6 +7,7 @@ import { vendorsStore } from './vendors-store';
 import { AddVendor } from './widgets/add-vendor';
 import { RemoveVendor } from './widgets/remove-vendor';
 
+import { aboutVendors } from '../intents/intent';
 @Component({
   selector: 'app-vendors-page',
   imports: [AddVendor, MyIntents, RemoveVendor],
@@ -39,7 +40,7 @@ import { RemoveVendor } from './widgets/remove-vendor';
         @if (auth.isSoftwareCenterManager()) {
           <section class="flex flex-col gap-8">
             <app-add-vendor />
-            <app-my-intents />
+            <app-my-intents [kinds]="aboutVendors" />
           </section>
         }
       </div>
@@ -47,6 +48,7 @@ import { RemoveVendor } from './widgets/remove-vendor';
   `,
 })
 export class VendorsPage {
+  protected readonly aboutVendors = aboutVendors;
   protected readonly auth = inject(authStore);
   protected readonly vendors = inject(vendorsStore);
 

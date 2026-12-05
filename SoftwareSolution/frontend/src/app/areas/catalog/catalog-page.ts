@@ -10,6 +10,7 @@ import { ProposeItem } from './widgets/propose-item';
 import { RetireItem } from './widgets/retire-item';
 import { ReviewItem } from './widgets/review-item';
 
+import { aboutTheCatalog } from '../intents/intent';
 @Component({
   selector: 'app-catalog-page',
   imports: [MyIntents, ProposeItem, RetireItem, ReviewItem],
@@ -69,7 +70,7 @@ import { ReviewItem } from './widgets/review-item';
         @if (auth.isSoftwareCenterEmployee()) {
           <section class="flex flex-col gap-8">
             <app-propose-item />
-            <app-my-intents />
+            <app-my-intents [kinds]="aboutTheCatalog" />
           </section>
         }
       </div>
@@ -77,6 +78,7 @@ import { ReviewItem } from './widgets/review-item';
   `,
 })
 export class CatalogPage {
+  protected readonly aboutTheCatalog = aboutTheCatalog;
   protected readonly auth = inject(authStore);
   protected readonly catalog = inject(catalogStore);
   readonly #vendors = inject(vendorsStore);

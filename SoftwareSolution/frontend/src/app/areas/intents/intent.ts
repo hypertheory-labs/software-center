@@ -34,6 +34,10 @@ export function settle(mine: MyIntent | undefined, theirs: Intent): MyIntent {
   return mine && isDecided(mine) ? mine : theirs;
 }
 
+/** Which kinds each page is about. Every kind is on your own page. */
+export const aboutVendors = ['add-vendor', 'remove-vendor'];
+export const aboutTheCatalog = ['propose-item', 'review-item', 'retire-item'];
+
 /** What they asked for, in words: "Put Rider 2026.2 in the catalog". */
 export function describe(intent: MyIntent): string {
   switch (intent.kind) {
