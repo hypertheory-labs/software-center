@@ -39,7 +39,8 @@ builder.UseWolverine(opts =>
         opts.AddCritterWatchMonitoring(new Uri(console), new Uri(critterWatch["AskMe"]!));
     }
 
-    opts.ListenToNatsSubject("catalog.cmd.>").UseJetStream("CATALOG", "catalog-api");
+    // Nobody else may read these, and NATS forgets each one once it's handled (a work queue).
+    opts.ListenToNatsSubject("catalog.cmd.>").UseJetStream("CATALOG-COMMANDS", "catalog-api");
 
     // Which vendors can be paid, from the first one ever (PayableVendors.cs). Nothing else about them.
     opts.ListenToNatsSubject("vendors.evt.*.payable")

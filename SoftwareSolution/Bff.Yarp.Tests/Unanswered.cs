@@ -49,11 +49,11 @@ public class Unanswered(BffHost app)
     }
 
     [Theory]
-    [InlineData("add-vendor", "VENDORS", "vendors.cmd.create")]
-    [InlineData("remove-vendor", "VENDORS", "vendors.cmd.remove")]
-    [InlineData("propose-item", "CATALOG", "catalog.cmd.propose")]
-    [InlineData("review-item", "CATALOG", "catalog.cmd.review")]
-    [InlineData("retire-item", "CATALOG", "catalog.cmd.retire")]
+    [InlineData("add-vendor", "VENDOR-COMMANDS", "vendors.cmd.create")]
+    [InlineData("remove-vendor", "VENDOR-COMMANDS", "vendors.cmd.remove")]
+    [InlineData("propose-item", "CATALOG-COMMANDS", "catalog.cmd.propose")]
+    [InlineData("review-item", "CATALOG-COMMANDS", "catalog.cmd.review")]
+    [InlineData("retire-item", "CATALOG-COMMANDS", "catalog.cmd.retire")]
     public async Task We_ask_again_for_exactly_the_same_thing(string kind, string stream, string subject)
     {
         await Receive(new VendorSummary(_vendor, 1, "JetBrains", $"https://v{Domain}", $"v{Domain}"));
@@ -139,6 +139,6 @@ public class Unanswered(BffHost app)
         await Receive(First, Second);
 
         Assert.Equal(late, (await TheIntent()).Late);
-        Assert.Equal(late ? 2 : 1, (await app.CommandsFor(_id, late ? 2 : 1, "CATALOG", "catalog.cmd.propose")).Count);
+        Assert.Equal(late ? 2 : 1, (await app.CommandsFor(_id, late ? 2 : 1, "CATALOG-COMMANDS", "catalog.cmd.propose")).Count);
     }
 }

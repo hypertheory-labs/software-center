@@ -59,7 +59,7 @@ public class CatalogItems(BffHost app)
         await Post(Earl, "propose-item", Proposal, 200);
 
         Assert.Equal("pending", intent.Status);
-        var command = Assert.Single(await app.CommandsFor(_id, 1, "CATALOG", "catalog.cmd.propose"));
+        var command = Assert.Single(await app.CommandsFor(_id, 1, "CATALOG-COMMANDS", "catalog.cmd.propose"));
         Assert.Equal((_vendor, "Rider"), (command.GetProperty("vendorId").GetGuid(), command.GetProperty("name").GetString()));
     }
 
@@ -79,7 +79,7 @@ public class CatalogItems(BffHost app)
         await Post(Mary, "review-item", new ReviewItemAsk(_id, false, " "), 400);
         await Post(Mary, "review-item", new ReviewItemAsk(_id, false, "We have three."), 201);
 
-        var command = Assert.Single(await app.CommandsFor(_id, 1, "CATALOG", "catalog.cmd.review"));
+        var command = Assert.Single(await app.CommandsFor(_id, 1, "CATALOG-COMMANDS", "catalog.cmd.review"));
         Assert.Equal((false, "We have three."), (command.GetProperty("approve").GetBoolean(), command.GetProperty("reason").GetString()));
     }
 
@@ -141,7 +141,7 @@ public class CatalogItems(BffHost app)
         await Post(Earl, "retire-item", new RetireItemAsk(_id), 403);
         var retire = Guid.NewGuid();
         await Post(Mary, "retire-item", new RetireItemAsk(_id), 201, retire);
-        Assert.Single(await app.CommandsFor(retire, 1, "CATALOG", "catalog.cmd.retire"));
+        Assert.Single(await app.CommandsFor(retire, 1, "CATALOG-COMMANDS", "catalog.cmd.retire"));
 
         await Receive(new CatalogRequestAccepted(retire, _id));
         await Receive(Summary(3, ItemStatus.Retired));

@@ -36,7 +36,7 @@ public class VendorManagementHost : IAsyncLifetime
 
     public static string AccountFor(Guid vendorId) => $"AP-{vendorId:N}";
 
-    private string NatsUrl => $"nats://{_natsContainer.Hostname}:{_natsContainer.GetMappedPublicPort(4222)}";
+    public string NatsUrl => $"nats://{_natsContainer.Hostname}:{_natsContainer.GetMappedPublicPort(4222)}";
 
     /// <summary>What's in a JetStream stream under a subject, oldest first, once there are this many.</summary>
     /// <remarks>
@@ -47,15 +47,10 @@ public class VendorManagementHost : IAsyncLifetime
     /// </remarks>
     public async Task<IReadOnlyList<(string Subject, JsonElement Body)>> Published(string stream, string subject, int count)
     {
-        await using var nats = new NatsConnection(new NatsOpts { Url = NatsUrl });
-        var jetStream = new NatsJSContext(nats);
         for (var attempt = 0; ; attempt++)
         {
-            var found = new List<(string, JsonElement)>();
-            var consumer = await jetStream.CreateOrderedConsumerAsync(stream,
-                new NatsJSOrderedConsumerOpts { FilterSubjects = [subject] });
-            await foreach (var message in consumer.FetchNoWaitAsync<byte[]>(new NatsJSFetchOpts { MaxMsgs = 100 }))
-                found.Add((message.Subject, JsonDocument.Parse(message.Data!).RootElement));
+            var found = (await NatsStreams.Read(NatsUrl, stream, subject))
+                .Select(m => (m.Subject, JsonDocument.Parse(m.Data).RootElement)).ToList();
             if (found.Count >= count || attempt == 50) return found;
             await Task.Delay(100);
         }

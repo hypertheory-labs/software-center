@@ -29,6 +29,25 @@ public class ThroughNats(VendorManagementHost app)
         await Hears("VENDOR-REQUESTS", $"vendor-requests.evt.{later}.accepted");
     }
 
+    // VENDOR-COMMANDS is a work queue: NATS gives each command to VendorManagement alone, and forgets it once it's handled.
+    [Fact]
+    public async Task A_command_is_for_VendorManagement_alone_and_is_forgotten_once_its_handled()
+    {
+        var vendor = Guid.CreateVersion7();
+        await app.Put("vendors.cmd.create",
+            new CreateVendor(vendor, "Acme", $"https://{vendor:N}.example.com", new PointOfContact("Pat", "pat@example.com", "1"), _mary));
+        await Hears("VENDOR-REQUESTS", $"vendor-requests.evt.{vendor}.accepted");
+
+        for (var attempt = 0; await NatsStreams.Kept(app.NatsUrl, "VENDOR-COMMANDS") > 0; attempt++)
+        {
+            Assert.True(attempt < 50, "NATS still has a command.");
+            await Task.Delay(100, TestContext.Current.CancellationToken);
+        }
+
+        var refused = await NatsStreams.ListenAsSomebodyElse(app.NatsUrl, "VENDOR-COMMANDS", "vendors.cmd.create");
+        Assert.Equal(10100, refused?.Error.ErrCode); // "filtered consumer not unique on workqueue stream"
+    }
+
     // Until it's asked Catalog. We're Catalog, and can't answer before that.
     private async Task<Guid> AskToRemoveIt()
     {
@@ -36,7 +55,7 @@ public class ThroughNats(VendorManagementHost app)
         await app.Put("vendors.cmd.remove", new RemoveVendor(removal, _vendor, _mary));
         for (var attempt = 0; attempt < 50; attempt++)
         {
-            if ((await app.Published("CATALOG", "catalog.cmd.close", 0)).Any(m => m.Body.GetProperty("removalId").GetGuid() == removal)) return removal;
+            if ((await app.Published("CATALOG-COMMANDS", "catalog.cmd.close", 0)).Any(m => m.Body.GetProperty("removalId").GetGuid() == removal)) return removal;
             await Task.Delay(100, TestContext.Current.CancellationToken);
         }
 

@@ -55,9 +55,9 @@ builder.UseWolverine(opts =>
         opts.AddCritterWatchMonitoring(new Uri(console), new Uri(critterWatch["AskMe"]!));
     }
 
-    // Only the commands: vendors.evt.> is what this service says, not what it's asked.
+    // What it's asked to do. Nobody else may read these, and NATS forgets each one once it's handled (a work queue).
     opts.ListenToNatsSubject("vendors.cmd.>")
-        .UseJetStream("VENDORS", "vendor-api");
+        .UseJetStream("VENDOR-COMMANDS", "vendor-api");
 
     // What everyone can do (Roles.cs). From the first one ever, so we know about people from before we were here.
     opts.ListenToNatsSubject("people.evt.>")
@@ -67,8 +67,8 @@ builder.UseWolverine(opts =>
     // What Catalog says about a vendor we're removing (RemovingVendors.cs).
     opts.ListenToNatsSubject("catalog.closing.>")
         .UseJetStream("CATALOG", "vendor-removals");
-    opts.PublishMessage<CloseVendor>().ToNatsSubject("catalog.cmd.close").UseJetStream("CATALOG");
-    opts.PublishMessage<ReopenVendor>().ToNatsSubject("catalog.cmd.reopen").UseJetStream("CATALOG");
+    opts.PublishMessage<CloseVendor>().ToNatsSubject("catalog.cmd.close").UseJetStream("CATALOG-COMMANDS");
+    opts.PublishMessage<ReopenVendor>().ToNatsSubject("catalog.cmd.reopen").UseJetStream("CATALOG-COMMANDS");
     // What we've told ourselves to do later is kept in the database, so a restart doesn't forget it.
     opts.LocalQueueFor<RemovalTookTooLong>().UseDurableInbox();
     opts.LocalQueueFor<OpenPayablesAccount>().UseDurableInbox();

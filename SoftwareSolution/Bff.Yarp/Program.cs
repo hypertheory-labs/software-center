@@ -56,11 +56,11 @@ builder.Host.UseWolverine(opts =>
         opts.AddCritterWatchMonitoring(new Uri(console), new Uri(critterWatch["AskMe"]!));
     }
 
-    opts.PublishMessage<CreateVendor>().ToNatsSubject("vendors.cmd.create").UseJetStream("VENDORS");
-    opts.PublishMessage<RemoveVendor>().ToNatsSubject("vendors.cmd.remove").UseJetStream("VENDORS");
-    opts.PublishMessage<ProposeItem>().ToNatsSubject("catalog.cmd.propose").UseJetStream("CATALOG");
-    opts.PublishMessage<ReviewItem>().ToNatsSubject("catalog.cmd.review").UseJetStream("CATALOG");
-    opts.PublishMessage<RetireItem>().ToNatsSubject("catalog.cmd.retire").UseJetStream("CATALOG");
+    opts.PublishMessage<CreateVendor>().ToNatsSubject("vendors.cmd.create").UseJetStream("VENDOR-COMMANDS");
+    opts.PublishMessage<RemoveVendor>().ToNatsSubject("vendors.cmd.remove").UseJetStream("VENDOR-COMMANDS");
+    opts.PublishMessage<ProposeItem>().ToNatsSubject("catalog.cmd.propose").UseJetStream("CATALOG-COMMANDS");
+    opts.PublishMessage<ReviewItem>().ToNatsSubject("catalog.cmd.review").UseJetStream("CATALOG-COMMANDS");
+    opts.PublishMessage<RetireItem>().ToNatsSubject("catalog.cmd.retire").UseJetStream("CATALOG-COMMANDS");
     opts.PublishMessage<PersonTurnedUp>().ToNatsSubject("people-arrivals.turned-up").UseJetStream("PEOPLE-ARRIVALS");
 
     // Answers to what we asked for (Intents/).

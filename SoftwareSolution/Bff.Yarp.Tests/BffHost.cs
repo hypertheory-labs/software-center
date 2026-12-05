@@ -113,21 +113,13 @@ public class BffHost : IAsyncLifetime
 
     /// <summary>The commands sent for a request, once there are this many.</summary>
     public async Task<IReadOnlyList<JsonElement>> CommandsFor(
-        Guid requestId, int count, string stream = "VENDORS", string subject = "vendors.cmd.create")
+        Guid requestId, int count, string stream = "VENDOR-COMMANDS", string subject = "vendors.cmd.create")
     {
-        await using var nats = new NatsConnection(new NatsOpts { Url = NatsUrl });
-        var jetStream = new NatsJSContext(nats);
         for (var attempt = 0; ; attempt++)
         {
-            var found = new List<JsonElement>();
-            var consumer = await jetStream.CreateOrderedConsumerAsync(stream,
-                new NatsJSOrderedConsumerOpts { FilterSubjects = [subject] });
-            await foreach (var message in consumer.FetchNoWaitAsync<byte[]>(new NatsJSFetchOpts { MaxMsgs = 1000 }))
-            {
-                var body = JsonDocument.Parse(message.Data!).RootElement;
-                if (body.GetProperty("requestId").GetGuid() == requestId) found.Add(body);
-            }
-
+            var found = (await NatsStreams.Read(NatsUrl, stream, subject))
+                .Select(m => JsonDocument.Parse(m.Data).RootElement)
+                .Where(body => body.GetProperty("requestId").GetGuid() == requestId).ToList();
             if (found.Count >= count || attempt == 50) return found;
             await Task.Delay(100);
         }

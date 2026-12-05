@@ -23,7 +23,7 @@ public class CatalogHost : IAsyncLifetime
         .WithWaitStrategy(Wait.ForUnixContainer().UntilMessageIsLogged("Server is ready"))
         .Build();
 
-    private string NatsUrl => $"nats://{_natsContainer.Hostname}:{_natsContainer.GetMappedPublicPort(4222)}";
+    public string NatsUrl => $"nats://{_natsContainer.Hostname}:{_natsContainer.GetMappedPublicPort(4222)}";
 
     /// <summary>Puts a message on NATS, the way another of our services would.</summary>
     public Task Put(string subject, object message) => NatsMessages.Put(NatsUrl, subject, message);

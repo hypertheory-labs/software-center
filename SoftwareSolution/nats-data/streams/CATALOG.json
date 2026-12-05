@@ -1,7 +1,7 @@
 {
   "name": "CATALOG",
-  "description": "What Catalog is asked to do (cmd), what it tells everyone (evt), and its side of removing a vendor (closing).",
-  "subjects": ["catalog.>"],
+  "description": "What Catalog tells everyone (evt), and its side of removing a vendor (closing). Kept for good.",
+  "subjects": ["catalog.evt.>", "catalog.closing.>"],
   "retention": "limits",
   "storage": "file",
   "discard": "old",

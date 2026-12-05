@@ -1,0 +1,13 @@
+{
+  "name": "VENDOR-COMMANDS",
+  "description": "What VendorManagement is asked to do. Only VendorManagement may read them, and each is forgotten once it's handled.",
+  "subjects": ["vendors.cmd.>"],
+  "retention": "workqueue",
+  "storage": "file",
+  "discard": "old",
+  "num_replicas": 1,
+  "max_consumers": -1,
+  "max_msgs": -1,
+  "max_bytes": -1,
+  "max_age": 0
+}

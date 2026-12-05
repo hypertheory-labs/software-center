@@ -1,0 +1,13 @@
+{
+  "name": "CATALOG-COMMANDS",
+  "description": "What Catalog is asked to do. Only Catalog may read them, and each is forgotten once it's handled.",
+  "subjects": ["catalog.cmd.>"],
+  "retention": "workqueue",
+  "storage": "file",
+  "discard": "old",
+  "num_replicas": 1,
+  "max_consumers": -1,
+  "max_msgs": -1,
+  "max_bytes": -1,
+  "max_age": 0
+}

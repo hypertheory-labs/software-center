@@ -32,6 +32,22 @@ public class ThroughNats(CatalogHost app)
         await UntilYes(() => Propose(Proposal()));
     }
 
+    // CATALOG-COMMANDS is a work queue: NATS gives each command to Catalog alone, and forgets it once it's handled.
+    [Fact]
+    public async Task A_command_is_for_Catalog_alone_and_is_forgotten_once_its_handled()
+    {
+        Assert.True(await Propose(Proposal()));
+
+        for (var attempt = 0; await NatsStreams.Kept(app.NatsUrl, "CATALOG-COMMANDS") > 0; attempt++)
+        {
+            Assert.True(attempt < 50, "NATS still has a command.");
+            await Task.Delay(100, TestContext.Current.CancellationToken);
+        }
+
+        var refused = await NatsStreams.ListenAsSomebodyElse(app.NatsUrl, "CATALOG-COMMANDS", "catalog.cmd.propose");
+        Assert.Equal(10100, refused?.Error.ErrCode); // "filtered consumer not unique on workqueue stream"
+    }
+
     private ProposeItem Proposal() => new(Guid.CreateVersion7(), _vendor, "Rider", "2026.2", "An IDE", _mary);
 
     // A proposal waits for a manager. So the yes, for now, is that everyone's told about it.

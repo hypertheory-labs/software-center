@@ -201,7 +201,7 @@ public class RemovingVendors : WolverineSpec
     {
         for (var attempt = 0; ; attempt++)
         {
-            var ours = (await app.Published("CATALOG", $"catalog.cmd.{command}", 0))
+            var ours = (await app.Published("CATALOG-COMMANDS", $"catalog.cmd.{command}", 0))
                 .Where(p => p.Body.GetProperty("vendorId").GetGuid() == _vendor).ToList();
             if (ours.Count < messages.Length && attempt < 50)
             {
