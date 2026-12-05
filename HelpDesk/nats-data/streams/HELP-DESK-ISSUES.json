@@ -1,0 +1,14 @@
+{
+  "name": "HELP-DESK-ISSUES",
+  "description": "What issues people have reported (contracts/help-desk.md). Ours. Every one, for good.",
+  "subjects": ["help-desk.issues.>"],
+  "retention": "limits",
+  "storage": "file",
+  "discard": "old",
+  "num_replicas": 1,
+  "max_consumers": -1,
+  "max_msgs": -1,
+  "max_msgs_per_subject": -1,
+  "max_bytes": -1,
+  "max_age": 0
+}

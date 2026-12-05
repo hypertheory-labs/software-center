@@ -1,0 +1,14 @@
+{
+  "name": "SOFTWARE-CENTER-TITLES",
+  "description": "What software there is, from the Software Center (contracts/help-desk.md). Theirs: we make it only when we run alone. The latest for each title.",
+  "subjects": ["software-center.titles.>"],
+  "retention": "limits",
+  "storage": "file",
+  "discard": "old",
+  "num_replicas": 1,
+  "max_consumers": -1,
+  "max_msgs": -1,
+  "max_msgs_per_subject": 1,
+  "max_bytes": -1,
+  "max_age": 0
+}
