@@ -253,4 +253,30 @@ public class Lessons(RunningApp app) : IDisposable
         await mary.GoesTo("Catalog");
         await mary.SeesWaitingForAManager(Item);
     }
+
+    /// <summary>
+    /// Everything you've asked for is on your own page, and what's still waiting is at the top. The other pages only
+    /// list what's about them. Making somebody a manager isn't there yet: it isn't an intent (plans/2026-12-05-challis.md).
+    /// </summary>
+    [Fact]
+    public async Task Everything_you_asked_for_is_on_your_own_page()
+    {
+        var mary = await app.Mary();
+        await mary.AsksForAVendor(Vendor, Address);
+        await mary.IsTold(Vendor, "Yes");
+        await mary.SeesItCanBePaid(Vendor);
+
+        await mary.ProposesAnItem(Vendor, Item);
+        await mary.IsTold(Item, "Waiting for a manager");
+        await mary.IsntToldHere(Vendor);
+
+        // Newer, and decided.
+        await mary.AsksForAVendor($"{Vendor} too", $"https://{_tag}-too.example.com");
+        await mary.IsTold($"{Vendor} too", "Yes");
+
+        await mary.GoesToTheirOwnPage();
+        await mary.SeesOnTheirPage(Item, "Waiting for a manager");
+        await mary.SeesOnTheirPage($"{Vendor} too", "Yes");
+        Assert.True(await mary.SeesAboveOnTheirPage(Item, $"{Vendor} too")); // still waiting, so it's at the top
+    }
 }

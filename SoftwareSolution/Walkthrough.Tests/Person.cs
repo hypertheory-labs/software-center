@@ -122,6 +122,26 @@ public class Person(IPage page)
         foreach (var word in words) await Expect(request).ToContainTextAsync(word, new() { Timeout = 60_000 });
     }
 
+    /// <summary>Nothing about it on this page: it's about another one.</summary>
+    public Task IsntToldHere(string about) =>
+        Expect(page.Locator("app-my-intents li", new() { HasText = about })).ToHaveCountAsync(0);
+
+    public async Task GoesToTheirOwnPage()
+    {
+        await page.GetByRole(AriaRole.Navigation).Locator("a[href='/me']").ClickAsync();
+        await page.WaitForURLAsync("**/me");
+    }
+
+    public Task SeesOnTheirPage(string about, string word) =>
+        Expect(page.Locator("app-my-page li", new() { HasText = about })).ToContainTextAsync(word);
+
+    /// <summary>Whether one is above the other on their page. Look for both first: this doesn't wait.</summary>
+    public async Task<bool> SeesAboveOnTheirPage(string higher, string lower)
+    {
+        var all = await page.Locator("app-my-page li").AllInnerTextsAsync();
+        return all.ToList().FindIndex(t => t.Contains(higher)) < all.ToList().FindIndex(t => t.Contains(lower));
+    }
+
     public async Task<string> HearsAbout(string about, string orElse, string either)
     {
         var request = page.Locator("app-my-intents li", new() { HasText = about }).First;
