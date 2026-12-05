@@ -1,5 +1,8 @@
 using System.Text.Json.Serialization;
+using JasperFx;
 using Polecat;
+using Wolverine.ErrorHandling;
+using Wolverine.Runtime.Handlers;
 
 namespace Issues;
 
@@ -14,16 +17,18 @@ public record Title(
     [property: JsonPropertyName("title")] string Name,
     string Release,
     string Vendor,
-    bool Supported);
+    bool Supported) : IRevisioned
+{
+    // IRevisioned needs a setter. Nothing of ours sets it: it's the Software Center's version, and Polecat's revision.
+    public int Version { get; set; } = Version;
+}
 
 public static class TitleHandler
 {
+    // The database says it already has this version or a newer one. That's not a failure: there's nothing to do.
+    public static void Configure(HandlerChain chain) => chain.OnException<ConcurrencyException>().Discard();
+
     /// <summary>Keeps the newest. The same version again is the same message, so only a newer one replaces it.</summary>
     /// <remarks>A retired title is just a newer version, with Supported false. Nothing is ever deleted.</remarks>
-    public static async Task Handle(Title title, IDocumentSession session)
-    {
-        var kept = await session.LoadAsync<Title>(title.Id);
-        if (kept is not null && kept.Version >= title.Version) return;
-        session.Store(title);
-    }
+    public static void Handle(Title title, IDocumentSession session) => session.UpdateRevision(title, title.Version);
 }

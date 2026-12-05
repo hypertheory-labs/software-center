@@ -1,5 +1,6 @@
 <Solution>
   <Project Path="AppHost/AppHost.csproj" />
+  <Project Path="Issues.Tests/Issues.Tests.csproj" />
   <Project Path="Issues/Issues.csproj" />
   <Project Path="ServiceDefaults/ServiceDefaults.csproj" />
 </Solution>
