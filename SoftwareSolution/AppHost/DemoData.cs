@@ -50,10 +50,11 @@ public static class DemoData
         using var sue = await Someone.SignsIn(bff, "sue", cancellation);
         using var earl = await Someone.SignsIn(bff, "earl", cancellation);
         using var admin = await Someone.SignsIn(bff, "admin", cancellation);
+        await admin.Is("Admin"); // or the BFF says no before People is asked
 
-        await admin.Makes("mary", "Manager");
-        await admin.Makes("sue", "Manager");
-        await admin.Makes("earl", "Member");
+        await admin.Makes(31, "mary", "Manager");
+        await admin.Makes(32, "sue", "Manager");
+        await admin.Makes(33, "earl", "Member");
         await mary.Is("Manager");
         await sue.Is("Manager");
         await earl.Is("Member");
@@ -138,7 +139,7 @@ public static class DemoData
         }
 
         /// <summary>For the admin. If somebody has already said what they are, it's left alone.</summary>
-        public async Task Makes(string name, string role)
+        public async Task Makes(int number, string name, string role)
         {
             Person? person = null;
             await Until(async () =>
@@ -150,8 +151,10 @@ public static class DemoData
                 return person is not null;
             }, $"{name} to turn up (is people running?)");
 
-            if (person is { Version: 1 })
-                (await http.PutAsJsonAsync($"/api/people/{person.Id}/role", new { role, person.Version }, cancellation)).EnsureSuccessStatusCode();
+            if (person is not { Version: 1 }) return;
+            await Asks(number, "change-role", new { personId = person.Id, role, version = person.Version, name });
+            if (await Answer(number, $"{name} to be a {role}") is { Status: not "accepted" } no)
+                throw new InvalidOperationException($"{name}: {no.Reason}");
         }
 
         public Task Is(string role) => Until(
