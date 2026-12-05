@@ -272,10 +272,13 @@ sequenceDiagram
     A->>E: GET /api/people
     E->>H: the same request (the admin's token)
     H-->>A: everyone, and each one's version
-    A->>E: PUT /api/people/{pat}/role (Manager, version 1)
-    E->>H: the same request (the admin's token)
+    A->>E: POST /api/intents/change-role (Pat, Manager, version 1)
+    Note over E: the admin? (our copy says so)
+    E-->>A: here's what you asked for (pending)
+    E->>H: people.cmd.change-role (PEOPLE-COMMANDS)
     Note over H: is it really the admin? Is Pat still at version 1?
-    H-->>A: Pat, version 2
+    H->>E: people-requests.evt.{id}.accepted
+    E-->>A: done
     H->>E: people.evt.{pat}.role (Manager, version 2)
     H->>V: the same
     Note over E,V: each keeps its own copy
@@ -287,7 +290,10 @@ sequenceDiagram
 - **If you aren't in the copy, you're a newcomer.** So an empty copy is safe, and only being *late* can do harm.
 - **This copy can say yes for too long,** because a role can be taken away. What you asked for while the BFF thought you could, stands.
 - **Catalog has no copy.** "May she ask?" is the BFF's question, and "does it happen?" is Catalog's, which is about the item.
-- **It's a request and not an intent.** One service decides, at once. If People is down, nobody's role can change, and everything else carries on.
+- **It's an intent, though one service decides at once.** The admin needs to see later what they asked for
+  (`plans/2026-12-05-muslin.md`). If People is down, the admin can still ask, and it waits. Everything else carries on.
+- **People remembers what it answered**, yes or no, by the request's id. A role can be changed back, so working it out
+  again could give a different answer.
 - **The version is in the request too.** An old "make Pat a manager" that turns up late can't undo a newer answer.
 - **Names don't stay on a stream.** An arrival has one, and NATS forgets it as soon as People has it. What's announced has only our id.
 

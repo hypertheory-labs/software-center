@@ -29,7 +29,7 @@ Use an intent if any of these is true, and an ordinary request if none are:
 | Review an item | Borderline | Decided at once, but another manager may have been first |
 | Retire an item | Probably not | One service, at once, nobody to wait for. It is one today |
 | Change a vendor's contact | No | Same. Not built |
-| Make somebody a manager | No | Same. It says which version of them you were looking at, so an old one can't undo a newer one |
+| Make somebody a manager | Yes | Decided at once, but the admin needs to see later what they asked for. It says which version of them you were looking at, so an old one can't undo a newer one |
 
 ## Where intents live
 

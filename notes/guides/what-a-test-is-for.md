@@ -24,12 +24,12 @@ The first four.
 | --- | --- | --- | --- |
 | `Catalog.Tests` | Nothing, but see below | Nothing | 28 tests, 9 seconds |
 | `VendorManagement.Tests` | The identity provider's keys | Nothing. We play Accounts Payable | 36 tests, 30 seconds |
-| `People.Tests` | The identity provider's keys | Nothing. The tests only use NATS and HTTP | 14 tests, 9 seconds |
-| `Bff.Yarp.Tests` | The sign-in cookie: a header says who you are | Nothing. We play the other services | 83 tests, 12 seconds |
+| `People.Tests` | The identity provider's keys | Nothing. The tests only use NATS and HTTP | 17 tests, 13 seconds |
+| `Bff.Yarp.Tests` | The sign-in cookie: a header says who you are | Nothing. We play the other services | 85 tests, 13 seconds |
 | `Waiting.Tests` | Nothing. Four of them are only arithmetic | Nothing | 9 tests, 15 seconds |
 | `Walkthrough.Tests` | Nothing | A stylesheet and a logo, from the internet | 21 tests, 3 and a half minutes |
 
-By our own rule, the first five could stop a release, and the last one nearly. There are 170 quick ones and 21 slow ones, which wasn't a plan. We ask something in the browser when it's only true with everything running.
+By our own rule, the first five could stop a release, and the last one nearly. There are 175 quick ones and 21 slow ones, which wasn't a plan. We ask something in the browser when it's only true with everything running.
 
 If you'd like names: we call them **system tests**, except for the arithmetic, which is a unit test by anybody's rules. Reaching somebody else's running copy would make one a **system integration test**. We have none of those, so nothing here can tell us if we're wrong about Accounts Payable.
 
@@ -75,7 +75,7 @@ The BFF keeps who you are in a cookie, and you get one by signing in. Its tests 
                     options.SchemeMap[CookieAuthenticationDefaults.AuthenticationScheme].HandlerType = typeof(HeaderSignIn));
 ```
 
-So a test can be anybody, with a token that ran out an hour ago, in a line or two. What we pay is that none of those 83 tests could notice if signing in were broken. The browser tests sign in for real, every time, and that's why we can afford it.
+So a test can be anybody, with a token that ran out an hour ago, in a line or two. What we pay is that none of those 85 tests could notice if signing in were broken. The browser tests sign in for real, every time, and that's why we can afford it.
 
 ## Where ours are weak
 
