@@ -9,6 +9,10 @@
     <Project Path="Catalog/Catalog.csproj" />
     <Project Path="CatalogMessages/CatalogMessages.csproj" />
   </Folder>
+  <Folder Name="/HelpDeskBridge/">
+    <Project Path="HelpDeskBridge.Tests/HelpDeskBridge.Tests.csproj" />
+    <Project Path="HelpDeskBridge/HelpDeskBridge.csproj" />
+  </Folder>
   <Folder Name="/Shared/">
     <Project Path="CritterWatchConsole/CritterWatchConsole.csproj" />
     <Project Path="ServiceDefaults/ServiceDefaults.csproj" />

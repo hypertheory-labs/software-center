@@ -8,7 +8,7 @@ What each promises the other. Neither may count on anything else, and changing t
 | `software-center.titles.{id}` | `SOFTWARE-CENTER-TITLES` | Software Center | Help desk | The latest for each title |
 | `help-desk.issues.{id}` | `HELP-DESK-ISSUES` | Help desk | Software Center | All of them, for good |
 
-Neither is built yet.
+The Software Center sends the first, from `HelpDeskBridge`. Nobody sends the second yet.
 
 ## What software there is
 

@@ -297,6 +297,32 @@ sequenceDiagram
 - **The version is in the request too.** An old "make Pat a manager" that turns up late can't undo a newer answer.
 - **Names don't stay on a stream.** An arrival has one, and NATS forgets it as soon as People has it. What's announced has only our id.
 
+## Telling the help desk what software there is
+
+The help desk is another team's app, and what we promised it is in [`contracts/help-desk.md`](../contracts/help-desk.md):
+one message for each title, on a stream that keeps only the latest. `HelpDeskBridge` keeps that promise. It listens to
+what the catalog and the vendors tell everyone, puts the vendor's name in, and nothing else of ours knows it's there.
+
+```mermaid
+sequenceDiagram
+    participant C as Catalog
+    participant V as VendorManagement
+    participant H as HelpDeskBridge
+    participant D as the help desk
+    V->>H: vendors.evt.{vendorId}.created
+    Note over H: keeps the vendor's name
+    C->>H: catalog.evt.{itemId}.approved
+    H->>D: software-center.titles.{itemId}, supported
+    C->>H: catalog.evt.{itemId}.retired
+    H->>D: software-center.titles.{itemId}, no longer supported
+```
+
+- **Either can come first.** The catalog and the vendors are different streams. An item heard before its vendor waits,
+  and is told when the name arrives.
+- **Proposed and turned-down items are never told.** Only what's approved, and then what's retired.
+- **It reads both streams from the start**, so an empty database fills itself again, and tells the help desk everything
+  again. The help desk keeps the newest version of each, so that's safe.
+
 ## When something crashes
 
 "Saved first, then sent" has to be true at both ends, or a crash in the middle loses a message.
@@ -337,18 +363,20 @@ Between the Software Center and the help desk, which is another team's, the subj
 | Subject | Stream | From | To |
 | --- | --- | --- | --- |
 | `vendors.cmd.create` / `.remove` | `VENDOR-COMMANDS` | BFF | VendorManagement |
-| `vendors.evt.{vendorId}.created` / `.removed` | `VENDORS` | VendorManagement | BFF |
+| `vendors.evt.{vendorId}.created` | `VENDORS` | VendorManagement | BFF, HelpDeskBridge |
+| `vendors.evt.{vendorId}.removed` | `VENDORS` | VendorManagement | BFF |
 | `vendors.evt.{vendorId}.payable` | `VENDORS` | VendorManagement | BFF, Catalog |
 | `vendor-requests.evt.{requestId}.accepted` / `.rejected` | `VENDOR-REQUESTS` | VendorManagement | BFF |
 | `catalog.cmd.propose` / `.review` / `.retire` | `CATALOG-COMMANDS` | BFF | Catalog |
 | `catalog.cmd.close` / `.reopen` | `CATALOG-COMMANDS` | VendorManagement | Catalog |
 | `catalog.closing.{removalId}.closed` / `.has-items` | `CATALOG` | Catalog | VendorManagement |
-| `catalog.evt.{itemId}.proposed` / `.approved` / `.turneddown` / `.retired` | `CATALOG` | Catalog | BFF |
+| `catalog.evt.{itemId}.proposed` / `.approved` / `.turneddown` / `.retired` | `CATALOG` | Catalog | BFF, HelpDeskBridge |
 | `catalog-requests.evt.{requestId}.accepted` / `.rejected` | `CATALOG-REQUESTS` | Catalog | BFF |
 | `people-arrivals.turned-up` | `PEOPLE-ARRIVALS` | BFF | People |
 | `people.cmd.change-role` | `PEOPLE-COMMANDS` | BFF | People |
 | `people.evt.{personId}.role` | `PEOPLE` | People | BFF, VendorManagement |
 | `people-requests.evt.{requestId}.accepted` / `.rejected` | `PEOPLE-REQUESTS` | People | BFF |
+| `software-center.titles.{itemId}` | `SOFTWARE-CENTER-TITLES` | HelpDeskBridge | the help desk |
 
 `cmd` asks for something, `evt` says what happened, and `closing` is the two services talking about one removal.
 
@@ -389,6 +417,9 @@ flowchart LR
     software --> postgres
     catalogdb --> postgres
     peopledb --> postgres
+    bridge["help-desk-bridge"] --> nats
+    bridge --> bridgedb["help-desk-bridge-db"]
+    bridgedb --> postgres
 ```
 
 `critterwatch` isn't in the picture. The four services tell it what they're doing, and it asks them things, over HTTP, and nobody
