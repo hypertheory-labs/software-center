@@ -7,7 +7,8 @@ var nats = builder.AddNats("nats")
     .WithImageTag(StandIns.Nats)
     .WithBindMount("../nats-data/nats.conf", "/etc/nats/nats.conf", true)
     .WithArgs("-c", "/etc/nats/nats.conf")
-    .WithJetStream();
+    .WithJetStream()
+    .WithSoftwareCenterStandIn(); // the buttons, in SoftwareCenter.cs
 
 // Makes the streams, and stops. Making one that's already there, the same, does nothing.
 // WHY SOFTWARE-CENTER-TITLES is here, when it's theirs: alone, nobody else will make it.
