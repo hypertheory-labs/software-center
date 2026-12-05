@@ -338,7 +338,9 @@ sequenceDiagram
 | `catalog.evt.{itemId}.proposed` / `.approved` / `.turneddown` / `.retired` | `CATALOG` | Catalog | BFF |
 | `catalog-requests.evt.{requestId}.accepted` / `.rejected` | `CATALOG-REQUESTS` | Catalog | BFF |
 | `people-arrivals.turned-up` | `PEOPLE-ARRIVALS` | BFF | People |
+| `people.cmd.change-role` | `PEOPLE-COMMANDS` | BFF | People |
 | `people.evt.{personId}.role` | `PEOPLE` | People | BFF, VendorManagement |
+| `people-requests.evt.{requestId}.accepted` / `.rejected` | `PEOPLE-REQUESTS` | People | BFF |
 
 `cmd` asks for something, `evt` says what happened, and `closing` is the two services talking about one removal.
 

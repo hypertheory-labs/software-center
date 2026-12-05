@@ -1,4 +1,5 @@
 using System.Security.Claims;
+using System.Text.Json;
 using Alba;
 using Bff.Yarp.Intents;
 using Microsoft.AspNetCore.Authentication;
@@ -7,6 +8,7 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
 using PeopleMessages;
+using ServiceDefaults;
 
 namespace Bff.Yarp.Tests;
 
@@ -60,6 +62,37 @@ public class Roles(BffHost app)
         await app.PeopleSays(_pat, 2, Role.Admin);
         await TriesToReview(_pat, 403);
     }
+
+    // The early no is ours. The yes is People's: it looks the admin up for itself.
+    [Fact]
+    public async Task Only_the_admin_asks_for_somebody_to_be_something_else_and_People_is_asked()
+    {
+        var ask = new ChangeRoleAsk(Guid.NewGuid(), "Manager", 2, "Earl");
+        await ChangesRole("mary", ask, 403);
+        await app.PeopleSays(_pat, 2, Role.Admin);
+
+        var id = Guid.NewGuid();
+        await ChangesRole(_pat, ask, 201, id);
+        await ChangesRole(_pat, ask, 200, id); // asking twice is asking once
+
+        var command = Assert.Single(await app.CommandsFor(id, 1, "PEOPLE-COMMANDS", "people.cmd.change-role"));
+        Assert.Equal(new ChangeRole(id, ask.PersonId, Role.Manager, 2, UserId.FromSub(_pat)), command.Deserialize<ChangeRole>(JsonSerializerOptions.Web));
+    }
+
+    [Fact]
+    public async Task Nobody_can_be_made_something_that_doesnt_exist()
+    {
+        await app.PeopleSays(_pat, 2, Role.Admin);
+        await ChangesRole(_pat, new ChangeRoleAsk(Guid.NewGuid(), "Wizard", 2), 400);
+    }
+
+    private Task ChangesRole(string who, ChangeRoleAsk ask, int expect, Guid? id = null) => app.Host.Scenario(s =>
+    {
+        s.Post.Json(ask).ToUrl("/api/intents/change-role");
+        s.WithRequestHeader("Idempotency-Key", (id ?? Guid.NewGuid()).ToString());
+        s.WithRequestHeader(HeaderSignIn.Header, who);
+        s.StatusCodeShouldBe(expect);
+    });
 
     [Fact]
     public async Task People_hears_that_you_signed_in()

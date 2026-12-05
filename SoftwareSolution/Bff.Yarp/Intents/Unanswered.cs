@@ -70,6 +70,7 @@ public static class StillWaitingHandler
         ProposeItemEndpoint.Kind => ProposeItemEndpoint.Command(intent.Id, Ask<ProposeItemAsk>(intent), intent.UserId),
         ReviewItemEndpoint.Kind => ReviewItemEndpoint.Command(intent.Id, Ask<ReviewItemAsk>(intent), intent.UserId),
         RetireItemEndpoint.Kind => RetireItemEndpoint.Command(intent.Id, Ask<RetireItemAsk>(intent), intent.UserId),
+        ChangeRoleEndpoint.Kind => ChangeRoleEndpoint.Command(intent.Id, Ask<ChangeRoleAsk>(intent), intent.UserId),
         _ => throw new InvalidOperationException($"We don't know how to ask for {intent.Kind} again."),
     };
 

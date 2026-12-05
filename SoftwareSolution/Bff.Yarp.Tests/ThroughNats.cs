@@ -3,6 +3,7 @@ using Bff.Yarp.Catalog;
 using Bff.Yarp.Intents;
 using Bff.Yarp.Vendors;
 using CatalogMessages;
+using PeopleMessages;
 using VendorMessages;
 
 namespace Bff.Yarp.Tests;
@@ -71,6 +72,14 @@ public class ThroughNats(BffHost app)
         await app.Put($"catalog-requests.evt.{no}.rejected", new CatalogRequestRejected(no, CatalogRejection.AlreadyApproved));
         await Until(async () => await Status(yes) == "accepted");
         await Until(async () => await Status(no) == "declined");
+
+        var admin = $"admin-{Guid.NewGuid():N}";
+        await app.PeopleSays(admin, 2, Role.Admin);
+        (yes, no) = (await AskToMakeEarlAMember(admin), await AskToMakeEarlAMember(admin));
+        await app.Put($"people-requests.evt.{yes}.accepted", new RoleChangeAccepted(yes, Guid.NewGuid()));
+        await app.Put($"people-requests.evt.{no}.rejected", new RoleChangeRejected(no, RoleRejection.ChangedSinceYouLooked));
+        await Until(async () => await Status(yes, admin) == "accepted");
+        await Until(async () => await Status(no, admin) == "declined");
     }
 
     private CatalogItemSummary Item(int version, ItemStatus status) => new(_item, version, _vendor, "Rider", "2026.2", "An IDE", status);
@@ -78,14 +87,16 @@ public class ThroughNats(BffHost app)
     private Task<Guid> AskToRemoveTheVendor() => Ask("remove-vendor", new RemoveVendorAsk(_vendor));
     private Task<Guid> AskToApproveTheItem() => Ask("review-item", new ReviewItemAsk(_item, true, null));
 
-    private async Task<Guid> Ask(string kind, object ask)
+    private Task<Guid> AskToMakeEarlAMember(string admin) => Ask("change-role", new ChangeRoleAsk(Guid.NewGuid(), "Member", 2, "Earl"), admin);
+
+    private async Task<Guid> Ask(string kind, object ask, string who = Mary)
     {
         var id = Guid.NewGuid();
         await app.Host.Scenario(s =>
         {
             s.Post.Json(ask).ToUrl($"/api/intents/{kind}");
             s.WithRequestHeader("Idempotency-Key", id.ToString());
-            s.WithRequestHeader(HeaderSignIn.Header, Mary);
+            s.WithRequestHeader(HeaderSignIn.Header, who);
             s.StatusCodeShouldBe(201);
         });
         return id;
@@ -93,12 +104,12 @@ public class ThroughNats(BffHost app)
 
     private async Task<ListedVendor?> Listed() => (await Get<VendorListView>("/api/vendors")).Vendors.SingleOrDefault(v => v.Id == _vendor);
     private async Task<bool> IsIn(string url) => (await Get<List<CatalogItemView>>(url)).Any(i => i.Id == _item);
-    private async Task<string> Status(Guid intent) => (await Get<IntentView>($"/api/intents/{intent}")).Status;
+    private async Task<string> Status(Guid intent, string who = Mary) => (await Get<IntentView>($"/api/intents/{intent}", who)).Status;
 
-    private async Task<T> Get<T>(string url) => (await app.Host.Scenario(s =>
+    private async Task<T> Get<T>(string url, string who = Mary) => (await app.Host.Scenario(s =>
     {
         s.Get.Url(url);
-        s.WithRequestHeader(HeaderSignIn.Header, Mary);
+        s.WithRequestHeader(HeaderSignIn.Header, who);
     })).ReadAsJson<T>()!;
 
     private static async Task Until(Func<Task<bool>> so)

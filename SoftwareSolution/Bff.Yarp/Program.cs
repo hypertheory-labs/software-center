@@ -61,6 +61,7 @@ builder.Host.UseWolverine(opts =>
     opts.PublishMessage<ProposeItem>().ToNatsSubject("catalog.cmd.propose").UseJetStream("CATALOG-COMMANDS");
     opts.PublishMessage<ReviewItem>().ToNatsSubject("catalog.cmd.review").UseJetStream("CATALOG-COMMANDS");
     opts.PublishMessage<RetireItem>().ToNatsSubject("catalog.cmd.retire").UseJetStream("CATALOG-COMMANDS");
+    opts.PublishMessage<ChangeRole>().ToNatsSubject("people.cmd.change-role").UseJetStream("PEOPLE-COMMANDS");
     opts.PublishMessage<PersonTurnedUp>().ToNatsSubject("people-arrivals.turned-up").UseJetStream("PEOPLE-ARRIVALS");
 
     // Answers to what we asked for (Intents/).
@@ -69,6 +70,9 @@ builder.Host.UseWolverine(opts =>
         .ProcessInline();
     opts.ListenToNatsSubject("catalog-requests.evt.>")
         .UseJetStream("CATALOG-REQUESTS", "bff-api")
+        .ProcessInline();
+    opts.ListenToNatsSubject("people-requests.evt.>")
+        .UseJetStream("PEOPLE-REQUESTS", "bff-api")
         .ProcessInline();
 
     // Vendors that are new or gone, whoever asked (Vendors/). From the first one ever, so a BFF with
