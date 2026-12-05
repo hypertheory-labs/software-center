@@ -24,7 +24,7 @@ import { peopleStore } from './people-store';
       </div>
       @if (auth.isAdmin()) {
         <p class="text-sm opacity-70">Everyone who has signed in, the newest first.</p>
-        <ul class="list">
+        <ul class="list" data-list="people">
           @for (person of store.people(); track person.id) {
             <li class="list-row items-center">
               <div class="list-col-grow">

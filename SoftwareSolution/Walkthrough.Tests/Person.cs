@@ -103,10 +103,20 @@ public class Person(IPage page)
 
     public async Task Makes(string name, string role)
     {
+        await AsksToMake(name, role);
+        await Is(name, role);
+    }
+
+    /// <summary>Only the click. What comes of it may take a while.</summary>
+    public async Task AsksToMake(string name, string role)
+    {
         await Finds(name);
         await Listed(name).GetByRole(AriaRole.Button, new() { Name = role }).ClickAsync();
-        await Expect(Listed(name).GetByRole(AriaRole.Button, new() { Name = role, Pressed = true })).ToBeVisibleAsync();
     }
+
+    /// <summary>On the admin's list. A minute, in case People was down.</summary>
+    public Task Is(string name, string role) => Expect(Listed(name).GetByRole(AriaRole.Button, new() { Name = role, Pressed = true }))
+        .ToBeVisibleAsync(new() { Timeout = 60_000 });
 
     public Task CanAskForAVendor() => Expect(Button("Ask")).ToBeVisibleAsync();
     public Task CantAskForAVendor() => Expect(Button("Ask")).ToHaveCountAsync(0);
@@ -152,6 +162,6 @@ public class Person(IPage page)
     private ILocator Field(string label) => page.GetByLabel(label, new() { Exact = true });
     private ILocator Button(string name) => page.GetByRole(AriaRole.Button, new() { Name = name, Exact = true });
     private ILocator Row(string vendor) => page.Locator("app-vendors-page section").First.Locator("li", new() { HasText = vendor });
-    private ILocator Listed(string person) => page.Locator("app-people-page li", new() { HasText = person });
+    private ILocator Listed(string person) => page.Locator("[data-list=people] li", new() { HasText = person });
     private ILocator Waiting(string item) => page.Locator("[data-list=proposed] li", new() { HasText = item });
 }

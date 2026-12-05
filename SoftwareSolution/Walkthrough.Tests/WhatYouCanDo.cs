@@ -24,14 +24,29 @@ public class WhatYouCanDo(RunningApp app) : IDisposable
         await pat.CanAskForAVendor();
         TestContext.Current.TestOutputHelper?.WriteLine($"From the click to the form: {clicked.ElapsedMilliseconds} ms");
 
+        // It's something the admin asked for, so it's on their page (plans/2026-12-05-muslin.md).
+        await admin.IsTold($"Make {_pat} a manager", "Done");
+        await admin.GoesToTheirOwnPage();
+        await admin.SeesOnTheirPage($"Make {_pat} a manager", "Done");
+
+        await admin.GoesTo("People");
         await admin.Makes(_pat, "Newcomer");
         await pat.CantAskForAVendor();
     }
 
-    /// <summary>Everybody has a copy of what they need, so without People nobody's role can change, and that's all.</summary>
+    /// <summary>
+    /// Everybody has a copy of what they need, so without People everyone is what they were, and that's all. The admin can
+    /// still ask for a change: it waits for People.
+    /// </summary>
     [Fact]
-    public async Task Without_People_everyone_is_what_they_were()
+    public async Task Without_People_everyone_is_what_they_were_and_a_change_waits()
     {
+        var sam = $"sam-{_pat}";
+        await app.SomebodyNew(sam);
+        var admin = await app.TheAdmin();
+        await admin.GoesTo("People");
+        await admin.Finds(sam);
+
         await app.Stop("people");
         try
         {
@@ -39,14 +54,17 @@ public class WhatYouCanDo(RunningApp app) : IDisposable
             var mary = await app.Mary();
             await mary.AsksForAVendor($"Acme {_pat}", $"https://{_pat}.example.com");
             await mary.IsTold($"Acme {_pat}", "Yes");
+
+            await admin.AsksToMake(sam, "Member");
+            await admin.IsTold($"Make {sam} a member", "Waiting for an answer");
         }
         finally
         {
             await app.Start("people");
         }
 
-        var admin = await app.TheAdmin();
-        await admin.GoesTo("People");
+        await admin.IsTold($"Make {sam} a member", "Done");
+        await admin.Is(sam, "Member");
         await admin.Finds(_pat);
     }
 }
