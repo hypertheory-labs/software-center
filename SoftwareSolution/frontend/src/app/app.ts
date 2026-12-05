@@ -64,7 +64,7 @@ import { LoginState } from './areas/auth/widgets/login-state';
           </li>
         }
         <li>
-          <a>
+          <a routerLink="me" routerLinkActive="dock-active">
             <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24">
               <!-- Icon from Boxicons by Boxicons - https://github.com/box-icons/boxicons-core/blob/main/LICENSE -->
               <path

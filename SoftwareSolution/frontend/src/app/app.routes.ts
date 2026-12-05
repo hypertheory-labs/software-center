@@ -15,6 +15,11 @@ export const routes: Routes = [
     loadChildren: () => import('./areas/catalog/catalog-routes'),
   },
   {
+    path: 'me',
+    canActivate: [signedInGuard],
+    loadComponent: () => import('./areas/intents/my-page').then((m) => m.MyPage),
+  },
+  {
     path: 'people',
     canActivate: [signedInGuard],
     loadChildren: () => import('./areas/people/people-routes'),
