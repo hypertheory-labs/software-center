@@ -22,14 +22,14 @@ The first four.
 
 | | Replaced inside | Reaches that isn't ours | How long |
 | --- | --- | --- | --- |
-| `Catalog.Tests` | Nothing, but see below | Nothing | 27 tests, 7 seconds |
-| `VendorManagement.Tests` | The identity provider's keys | Nothing. We play Accounts Payable | 35 tests, 30 seconds |
+| `Catalog.Tests` | Nothing, but see below | Nothing | 28 tests, 9 seconds |
+| `VendorManagement.Tests` | The identity provider's keys | Nothing. We play Accounts Payable | 36 tests, 30 seconds |
 | `People.Tests` | The identity provider's keys | Nothing. The tests only use NATS and HTTP | 14 tests, 9 seconds |
 | `Bff.Yarp.Tests` | The sign-in cookie: a header says who you are | Nothing. We play the other services | 83 tests, 12 seconds |
 | `Waiting.Tests` | Nothing. Four of them are only arithmetic | Nothing | 9 tests, 15 seconds |
 | `Walkthrough.Tests` | Nothing | A stylesheet and a logo, from the internet | 20 tests, 3 and a half minutes |
 
-By our own rule, the first five could stop a release, and the last one nearly. There are 168 quick ones and 20 slow ones, which wasn't a plan. We ask something in the browser when it's only true with everything running.
+By our own rule, the first five could stop a release, and the last one nearly. There are 170 quick ones and 20 slow ones, which wasn't a plan. We ask something in the browser when it's only true with everything running.
 
 If you'd like names: we call them **system tests**, except for the arithmetic, which is a unit test by anybody's rules. Reaching somebody else's running copy would make one a **system integration test**. We have none of those, so nothing here can tell us if we're wrong about Accounts Payable.
 
