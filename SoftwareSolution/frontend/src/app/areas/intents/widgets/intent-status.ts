@@ -42,5 +42,5 @@ export class IntentStatus {
   protected readonly events = injectDispatch(intentEvents);
 
   // "Turn down an item: Yes" would read badly.
-  protected readonly doing = ['review-item', 'retire-item', 'remove-vendor'];
+  protected readonly doing = ['review-item', 'retire-item', 'remove-vendor', 'change-role'];
 }

@@ -37,6 +37,7 @@ export function settle(mine: MyIntent | undefined, theirs: Intent): MyIntent {
 /** Which kinds each page is about. Every kind is on your own page. */
 export const aboutVendors = ['add-vendor', 'remove-vendor'];
 export const aboutTheCatalog = ['propose-item', 'review-item', 'retire-item'];
+export const aboutPeople = ['change-role'];
 
 /** What they asked for, in words: "Put Rider 2026.2 in the catalog". */
 export function describe(intent: MyIntent): string {
@@ -57,6 +58,10 @@ export function describe(intent: MyIntent): string {
       return `Retire ${(intent.ask as { name: string }).name}`;
     case 'remove-vendor':
       return `Remove ${(intent.ask as { name: string }).name}`;
+    case 'change-role': {
+      const { name, role } = intent.ask as { name: string; role: string };
+      return `Make ${name} a ${role.toLowerCase()}`;
+    }
     default:
       return intent.kind;
   }

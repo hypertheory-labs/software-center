@@ -1,12 +1,13 @@
-import { HttpErrorResponse } from '@angular/common/http';
 import { inject } from '@angular/core';
 import { mapResponse } from '@ngrx/operators';
 import { signalStore, withState } from '@ngrx/signals';
 import { Events, injectDispatch, on, withEventHandlers, withReducer } from '@ngrx/signals/events';
-import { filter, mergeMap, switchMap, tap } from 'rxjs';
+import { filter, switchMap, tap } from 'rxjs';
 import { authEffectEvents } from '../auth/auth-events';
 import { authStore } from '../auth/auth-store';
 import { appErrorEvents } from '../errors/error-events';
+import { Intent, aboutPeople } from '../intents/intent';
+import { liveEvents } from '../live/live-events';
 import { PeopleApi, Person } from './people-api';
 import { peopleEffectEvents, peopleEvents } from './people-events';
 
@@ -28,10 +29,12 @@ export const peopleStore = signalStore(
           peopleEvents.lookedAgain,
           authEffectEvents.loginSucceeded, // which may be that we're the admin now
           // Yes or no, what we were looking at is old now.
-          peopleEffectEvents.changed,
-          peopleEffectEvents.changeFailed,
+          liveEvents.intentDecided,
         )
         .pipe(
+          filter(
+            ({ type, payload }) => type !== liveEvents.intentDecided.type || isAboutPeople(payload),
+          ),
           filter(() => auth.isAdmin()),
           switchMap(() =>
             api.list().pipe(
@@ -42,17 +45,6 @@ export const peopleStore = signalStore(
             ),
           ),
         ),
-      // mergeMap: changing one person doesn't cancel the change to another.
-      change$: events.on(peopleEvents.roleChosen).pipe(
-        mergeMap(({ payload: { person, role } }) =>
-          api.change(person, role).pipe(
-            mapResponse({
-              next: (changed) => peopleEffectEvents.changed(changed),
-              error: (error) => peopleEffectEvents.changeFailed({ person, error }),
-            }),
-          ),
-        ),
-      ),
       loadFailed$: events.on(peopleEffectEvents.loadFailed).pipe(
         tap(({ payload }) =>
           errors.setError({
@@ -62,19 +54,8 @@ export const peopleStore = signalStore(
           }),
         ),
       ),
-      changeFailed$: events.on(peopleEffectEvents.changeFailed).pipe(
-        tap(({ payload: { person, error } }) =>
-          errors.setError({
-            // It has a reason for a no. If it didn't answer, we don't know whether it worked: the list will say.
-            error: reason(error) ?? `We're not sure that changed ${person.name}.`,
-            feature: 'people',
-            originalError: error,
-          }),
-        ),
-      ),
     }),
   ),
 );
 
-const reason = (error: unknown) =>
-  error instanceof HttpErrorResponse ? (error.error?.detail as string | undefined) : undefined;
+const isAboutPeople = (intent: unknown) => aboutPeople.includes((intent as Intent).kind);
