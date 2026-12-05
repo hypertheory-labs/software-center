@@ -24,6 +24,7 @@ var softwareDb = postgres.AddDatabase("software");
 var catalogDb = postgres.AddDatabase("catalog-db");
 var peopleDb = postgres.AddDatabase("people-db");
 var bffDb = postgres.AddDatabase("bff-db"); // what people asked for; nobody else's business
+var bridgeDb = postgres.AddDatabase("help-desk-bridge-db");
 
 var identity = builder.AddContainer("identity", "ghcr.io/navikt/mock-oauth2-server:7.0.2")
     .WithHttpEndpoint(9069, 8080)
@@ -82,6 +83,15 @@ var bff = builder.AddDotnetProject("bff", "../Bff.Yarp/Bff.Yarp.csproj")
     .WaitFor(bffDb)
     .WithDemoPeople()
     .WithDemoData();
+
+// What software there is, for the help desk, which is another team's (contracts/help-desk.md). It only listens and tells.
+builder.AddDotnetProject("help-desk-bridge", "../HelpDeskBridge/HelpDeskBridge.csproj")
+    .WithJasperFxCommands(opts => opts.IncludeMutatingCommands = true)
+    .WithReference(bridgeDb)
+    .WithReference(natsTransport)
+    .WithHttpHealthCheck("/health")
+    .WaitForCompletion(streams)
+    .WaitFor(bridgeDb);
 
 // How long do people wait for a manager? It only listens. WHY it waits for nothing, and nothing waits for it: it's an idea, and may not stay.
 builder.AddDotnetProject("waiting", "../Waiting/Waiting.csproj")
