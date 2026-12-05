@@ -57,7 +57,19 @@ Look before you compare: the comments in the code often give our reasons away. P
 **Compare:** [Removing a vendor](services.md#removing-a-vendor-when-no-transaction-covers-it). We're not sure we've written it the best way
 ([#8](https://github.com/hypertheory-labs/software-center/issues/8)).
 
-### 6. "Isn't this an awful lot of code to add a row?"
+### 6. "It's a lookup and an `if`. What could go wrong?"
+
+**Look at** [`HelpDeskBridge/Titles.cs`](../SoftwareSolution/HelpDeskBridge/Titles.cs). An approved item and its vendor come on different streams,
+and the help desk needs both, so the title waits for whichever is second.
+
+**Try:** write it the obvious way. When an item comes, look up its vendor. When a vendor comes, look up its items. Run the tests in
+[`HelpDeskBridge.Tests/ThroughNats.cs`](../SoftwareSolution/HelpDeskBridge.Tests/ThroughNats.cs) a few times. Which fail, and is it
+the same ones each time? The tests send the vendor first. Why isn't that enough? Would you have written
+`Heard_at_the_same_moment_and_still_told`?
+
+**Compare:** [Telling the help desk what software there is](services.md#telling-the-help-desk-what-software-there-is), and the comment on `Shelf`
+
+### 7. "Isn't this an awful lot of code to add a row?"
 
 **Look at** [`Bff.Yarp/Intents/AddVendor.cs`](../SoftwareSolution/Bff.Yarp/Intents/AddVendor.cs).
 
@@ -69,7 +81,7 @@ Look before you compare: the comments in the code often give our reasons away. P
 
 These are in [`frontend/src/app/areas`](../SoftwareSolution/frontend/src/app/areas).
 
-### 7. "That's the most complicated way to add one to a number I've ever seen."
+### 8. "That's the most complicated way to add one to a number I've ever seen."
 
 **Look at** everywhere that says `logoutSucceeded`. (It *is* too complicated for a number.)
 
@@ -77,7 +89,7 @@ These are in [`frontend/src/app/areas`](../SoftwareSolution/frontend/src/app/are
 
 **Compare:** we haven't written ours down yet.
 
-### 8. "When is a plain signal enough?"
+### 9. "When is a plain signal enough?"
 
 **Look at** `#model` in [`vendors/widgets/add-vendor.ts`](../SoftwareSolution/frontend/src/app/areas/vendors/widgets/add-vendor.ts). It's a half-filled form, and no store knows about it.
 
@@ -85,7 +97,7 @@ These are in [`frontend/src/app/areas`](../SoftwareSolution/frontend/src/app/are
 
 **Compare:** we haven't written ours down yet, and all six have them.
 
-### 9. "If the server can push, why not push the new list?"
+### 10. "If the server can push, why not push the new list?"
 
 **Look at** [`live/live-events.ts`](../SoftwareSolution/frontend/src/app/areas/live/live-events.ts). An intent is sent whole. The vendor list only sends a number.
 
@@ -93,7 +105,7 @@ These are in [`frontend/src/app/areas`](../SoftwareSolution/frontend/src/app/are
 
 **Compare:** [What we'd tell someone starting](guide.md#what-wed-tell-someone-starting), the one about whether it can change
 
-### 10. "The button's hidden, so they can't do it. Right?"
+### 11. "The button's hidden, so they can't do it. Right?"
 
 **Look at** [`auth/signed-in-guard.ts`](../SoftwareSolution/frontend/src/app/areas/auth/signed-in-guard.ts), then
 [`Bff.Yarp/Extensions/Policies.cs`](../SoftwareSolution/Bff.Yarp/Extensions/Policies.cs).
@@ -102,7 +114,7 @@ These are in [`frontend/src/app/areas`](../SoftwareSolution/frontend/src/app/are
 
 **Compare:** [How do people sign in and out?](guides/sign-in.md)
 
-### 11. "`switchMap`, `mergeMap`, `exhaustMap`... does it matter?"
+### 12. "`switchMap`, `mergeMap`, `exhaustMap`... does it matter?"
 
 **Look at** [`catalog/catalog-store.ts`](../SoftwareSolution/frontend/src/app/areas/catalog/catalog-store.ts),
 [`intents/intents-store.ts`](../SoftwareSolution/frontend/src/app/areas/intents/intents-store.ts) and
@@ -114,7 +126,7 @@ These are in [`frontend/src/app/areas`](../SoftwareSolution/frontend/src/app/are
 
 ## Running it
 
-### 12. "We don't use Aspire. Is this any use to me?"
+### 13. "We don't use Aspire. Is this any use to me?"
 
 **Look at** [`AppHost/AppHost.cs`](../SoftwareSolution/AppHost/AppHost.cs), then [`VendorManagement/Program.cs`](../SoftwareSolution/VendorManagement/Program.cs).
 
@@ -123,7 +135,7 @@ need to be told?
 
 **Compare:** [What's yours, and what's a stand-in](guides/what-it-runs-on.md)
 
-### 13. "Is that a unit test or an integration test?"
+### 14. "Is that a unit test or an integration test?"
 
 **Look at** [`Catalog.Tests/Fixture.cs`](../SoftwareSolution/Catalog.Tests/Fixture.cs), then [`Bff.Yarp.Tests/BffHost.cs`](../SoftwareSolution/Bff.Yarp.Tests/BffHost.cs).
 
