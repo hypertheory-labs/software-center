@@ -35,6 +35,11 @@ Three moves, and each has a document that owns the rule:
 - source: https://git.hypertheory-labs.dev/norn/externals/raw/branch/main/.norn/published/externals.md
 - what of ours depends on it: **nothing recorded** — no `.usages.md`
 
+## `raw.githubusercontent.com/hypertheory-labs/help-desk/issues.md`
+
+- source: https://raw.githubusercontent.com/hypertheory-labs/help-desk/main/.norn/published/issues.md
+- what of ours depends on it: **nothing recorded** — no `.usages.md`
+
 ## This repository publishes
 
 See `.norn/published/`. What is handed over for others to depend on is

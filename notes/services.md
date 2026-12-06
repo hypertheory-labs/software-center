@@ -358,7 +358,7 @@ sequenceDiagram
 
 ## Every subject
 
-Between the Software Center and the help desk, which is another team's, the subjects are promises: ours in [`.norn/published/titles.md`](../.norn/published/titles.md), and theirs in `contracts/help-desk.md` until we adopt it.
+Between the Software Center and the help desk, which is another team's, the subjects are promises: ours in [`.norn/published/titles.md`](../.norn/published/titles.md), and theirs in [`issues.md`](../.norn/externals/raw.githubusercontent.com/hypertheory-labs/help-desk/issues.md), which we adopted.
 
 | Subject | Stream | From | To |
 | --- | --- | --- | --- |
