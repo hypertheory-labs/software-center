@@ -8,7 +8,7 @@ namespace HelpDeskBridge.Tests;
 /// What the help desk is told, from what the catalog and the vendors tell everyone. All of it goes through NATS, because the
 /// bridge only listens and tells.
 /// </summary>
-/// <remarks>The JSON is checked by name, the way contracts/help-desk.md says it, and not with our types.</remarks>
+/// <remarks>The JSON is checked by name, the way .norn/published/titles.md says it, and not with our types.</remarks>
 public class ThroughNats(BridgeHost app)
 {
     private readonly Guid _vendor = Guid.NewGuid();

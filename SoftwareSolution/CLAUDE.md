@@ -27,7 +27,7 @@ Keep them true when the code changes.
 - **The identity provider says who you are, and `People` says what you can do.** Never read a role from a token. A service that's asked
   directly keeps its own copy of the roles, and nobody else needs one.
 - No libraries for intents yet. Wait until the repetition shows what varies.
-- `HelpDeskBridge` is the only one that knows the help desk is there, and it keeps what the contract promises.
+- `HelpDeskBridge` is the only one that knows the help desk is there, and it keeps what `.norn/published/titles.md` promises.
 
 ## Working here
 

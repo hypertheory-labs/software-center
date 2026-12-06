@@ -10,7 +10,7 @@ using Wolverine.Http.Transport;
 using Wolverine.Marten;
 using Wolverine.Nats;
 
-// What the help desk was promised (contracts/help-desk.md), from what the catalog and the vendors tell everyone.
+// What the help desk was promised (.norn/published/titles.md), from what the catalog and the vendors tell everyone.
 // Nobody of ours knows it's here.
 var builder = WebApplication.CreateBuilder(args);
 builder.AddServiceDefaults();

@@ -299,7 +299,7 @@ sequenceDiagram
 
 ## Telling the help desk what software there is
 
-The help desk is another team's app, and what we promised it is in [`contracts/help-desk.md`](../contracts/help-desk.md):
+The help desk is another team's app, and what we promised it is in [`.norn/published/titles.md`](../.norn/published/titles.md):
 one message for each title, on a stream that keeps only the latest. `HelpDeskBridge` keeps that promise. It listens to
 what the catalog and the vendors tell everyone, puts the vendor's name in, and nothing else of ours knows it's there.
 
@@ -358,7 +358,7 @@ sequenceDiagram
 
 ## Every subject
 
-Between the Software Center and the help desk, which is another team's, the subjects are promises: [`contracts/help-desk.md`](../contracts/help-desk.md).
+Between the Software Center and the help desk, which is another team's, the subjects are promises: ours in [`.norn/published/titles.md`](../.norn/published/titles.md), and theirs in `contracts/help-desk.md` until we adopt it.
 
 | Subject | Stream | From | To |
 | --- | --- | --- | --- |

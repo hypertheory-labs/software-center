@@ -1,6 +1,6 @@
 {
   "name": "SOFTWARE-CENTER-TITLES",
-  "description": "What software there is, for the help desk (contracts/help-desk.md). Only the latest for each title is kept.",
+  "description": "What software there is, for the help desk (.norn/published/titles.md). Only the latest for each title is kept.",
   "subjects": ["software-center.titles.>"],
   "retention": "limits",
   "storage": "file",

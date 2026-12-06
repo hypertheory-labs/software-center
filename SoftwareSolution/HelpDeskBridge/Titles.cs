@@ -8,7 +8,7 @@ using Wolverine.Runtime.Handlers;
 
 namespace HelpDeskBridge;
 
-/// <summary>What the help desk is told about one title, in the words of contracts/help-desk.md.</summary>
+/// <summary>What the help desk is told about one title, in the words of .norn/published/titles.md.</summary>
 /// <remarks>Ours, and not shared: the help desk writes its own from the contract.</remarks>
 public record SoftwareTitle(Guid Id, int Version, string Title, string Release, string Vendor, bool Supported);
 

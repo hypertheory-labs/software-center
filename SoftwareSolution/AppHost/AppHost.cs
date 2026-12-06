@@ -84,7 +84,7 @@ var bff = builder.AddDotnetProject("bff", "../Bff.Yarp/Bff.Yarp.csproj")
     .WithDemoPeople()
     .WithDemoData();
 
-// What software there is, for the help desk, which is another team's (contracts/help-desk.md). It only listens and tells.
+// What software there is, for the help desk, which is another team's (.norn/published/titles.md). It only listens and tells.
 var bridge = builder.AddDotnetProject("help-desk-bridge", "../HelpDeskBridge/HelpDeskBridge.csproj")
     .WithJasperFxCommands(opts => opts.IncludeMutatingCommands = true)
     .WithReference(bridgeDb)
