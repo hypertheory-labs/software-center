@@ -1,12 +1,12 @@
 # Starting one of these in a repository
 
-**Make a `.loom/` directory. Everything else follows from two questions.**
+**Make a `.norn/` directory. Everything else follows from two questions.**
 
 ---
 
 ## What can a reader not already know?
 
-**That is what you publish**, in `.loom/published/`, as ordinary documents.
+**That is what you publish**, in `.norn/published/`, as ordinary documents.
 
 **Not what your service does** — its code says that. **Not how Kubernetes or
 Kafka or React work** — that is somebody else's documentation, and a copy of it
@@ -22,7 +22,7 @@ looking.*
 
 ## What do you need that nothing provides?
 
-**That is a gap**, in `.loom/gaps/`.
+**That is a gap**, in `.norn/gaps/`.
 
 **The test: could you say whose job it is?** *If yes, it is a claim against them
 and belongs with them. If no, it is a gap.*
@@ -34,23 +34,23 @@ and belongs with them. If no, it is a gap.*
 
 ## Then, only if you have something to say
 
-**`.loom/externals/`** — a copy of somebody's document you depend on, with what
+**`.norn/externals/`** — a copy of somebody's document you depend on, with what
 you use and what you expected and did not find, beside it. See
-[externals](https://git.hypertheory-labs.dev/loom/externals).
+[externals](https://git.hypertheory-labs.dev/norn/externals).
 
-**`.loom/venues/`** — choices you made about something with no document to hang
+**`.norn/venues/`** — choices you made about something with no document to hang
 them on. *Kafka, React, HTTP.*
 
-**`.loom/event-log.md`** — decisions, if you are keeping them here.
+**`.norn/event-log.md`** — decisions, if you are keeping them here.
 
 > **A file that carries no delta should not exist.** *If you do exactly what
 > somebody else's document says, write nothing — recording the adoption is
 > ceremony.*
 
-## Write a `.loom/README.md`
+## Write a `.norn/README.md`
 
 **Say what is in `published/` and why somebody would want it.** *Link the
-documents. One line for the curious about what `.loom` is.*
+documents. One line for the curious about what `.norn` is.*
 
 **Nobody should need to understand any of this to use it** — *they are documents
 in a folder, and a reader who ignores the vocabulary entirely should still get

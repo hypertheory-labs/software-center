@@ -1,9 +1,0 @@
-# loomctl locks — one record per adopted document.
-# path<TAB>url<TAB>etag[<TAB>visibility]
-# The url is resolved: a short form would follow whatever the default branch
-# is at the time you ask. visibility is what the source could be read as when
-# it was fetched, because that is checked once and the copy is durable.
-git.hypertheory-labs.dev/loom/bedrock/loom-directory.md	https://git.hypertheory-labs.dev/loom/bedrock/raw/branch/main/.loom/published/loom-directory.md	"ee0f49cb900c0812678061971194325d9cba366a"	public
-git.hypertheory-labs.dev/loom/bedrock/publication.md	https://git.hypertheory-labs.dev/loom/bedrock/raw/branch/main/.loom/published/publication.md	"c0d9231aa8eed3041c60b72da5735585457fbc90"	public
-git.hypertheory-labs.dev/loom/bedrock/starting.md	https://git.hypertheory-labs.dev/loom/bedrock/raw/branch/main/.loom/published/starting.md	"b9eefba0f4668a496ccfc6a1377277f0721456d2"	public
-git.hypertheory-labs.dev/loom/externals/externals.md	https://git.hypertheory-labs.dev/loom/externals/raw/branch/main/.loom/published/externals.md	"772c67f460f0ff3b9563aee9b38a64c0f3423dbd"	public

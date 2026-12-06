@@ -5,7 +5,7 @@
 ## Pull what you use
 
 **You fetch a copy of somebody's document and keep it** at
-`.loom/externals/<host>/<path>.md`.
+`.norn/externals/<host>/<path>.md`.
 
 > ~~*The path says where it came from, so nothing has to record an origin.*~~
 > **This was false and it was load-bearing.** *A stored path is short enough to
@@ -58,7 +58,7 @@ what to decide are not.**
 
 ## What a lock holds
 
-**One record per adopted document, in `.loom/externals/.locks`:**
+**One record per adopted document, in `.norn/externals/.locks`:**
 
 - **where it was fetched from** — *resolved, as above*
 - **the publisher's `ETag`** — *verbatim*
@@ -156,11 +156,11 @@ the document moves.**
 
 *Venues are for what is left: things that constrain you without publishing
 anything you could adopt.* **See
-[venues](https://git.hypertheory-labs.dev/loom/bedrock/raw/branch/main/.loom/published/venues.md).**
+[venues](https://git.hypertheory-labs.dev/norn/bedrock/raw/branch/main/.norn/published/venues.md).**
 
 ## Gaps that belong to nobody
 
-**`.loom/gaps/`** — *a need with no owner.* **The test: could you say whose job
+**`.norn/gaps/`** — *a need with no owner.* **The test: could you say whose job
 this is?** *If yes, it is a claim against them and belongs in their `.gaps.md`.*
 
 > **Moving a file from `gaps/` into an external's `.gaps.md` is how a gap gets

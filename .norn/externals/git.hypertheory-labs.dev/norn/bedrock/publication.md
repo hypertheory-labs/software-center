@@ -1,7 +1,7 @@
 # Publication
 
 **What a repository has handed over for others to depend on lives in
-`.loom/published/`.**
+`.norn/published/`.**
 
 > **Publishing is a change of kind, not a change of status.** *An unpublished
 > document is an implementation detail you may rename at will. **A published one
@@ -12,12 +12,12 @@ is a diff that shows up in review.** *A flag in frontmatter is a line nobody
 notices; this is the moment a thing becomes somebody else's problem, and it
 should be unmissable.*
 
-**`ls .loom/published/` is *what have we committed to?*** — and it is the question
+**`ls .norn/published/` is *what have we committed to?*** — and it is the question
 to ask before changing anything.
 
 ## Publishing is not an act you can complete alone
 
-**A file in `.loom/published/` that its intended readers cannot fetch is not
+**A file in `.norn/published/` that its intended readers cannot fetch is not
 published.** *The move is the act, but the act is not finished until somebody who
 is not you can perform the read.*
 
@@ -41,7 +41,7 @@ copy without inheriting the visibility it was published under.*
 
 1. **Decide it is a contract and not a detail.** *This is the whole decision and
    the rest is mechanics.*
-2. **Move the file into `.loom/published/`.** *One commit, so the diff carries it.*
+2. **Move the file into `.norn/published/`.** *One commit, so the diff carries it.*
 3. **Say who the readers are** — *if it is not obvious from where it landed.*
 4. **Fetch it.** *From somewhere that is not your machine and not your account.*
 5. **Record the decision**, if you keep a log.
