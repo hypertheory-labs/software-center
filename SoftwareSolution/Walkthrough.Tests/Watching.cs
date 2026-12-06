@@ -13,7 +13,11 @@ public class Watching(RunningApp app)
         var giveUp = DateTimeOffset.UtcNow.AddMinutes(1);
         // WHY the id, and not the name: "People" is also in every message type of PeopleMessages, which other services
         // report. Waiting for the name stopped as soon as one of them was heard, before People was.
-        string[] everyone = ["\"id\":\"Bff.Yarp\"", "\"id\":\"VendorManagement\"", "\"id\":\"Catalog\"", "\"id\":\"People\""];
+        string[] everyone =
+        [
+            "\"id\":\"Bff.Yarp\"", "\"id\":\"VendorManagement\"", "\"id\":\"Catalog\"", "\"id\":\"People\"",
+            "\"id\":\"HelpDeskBridge\"",
+        ];
         var heard = "";
         while (!everyone.All(heard.Contains) && DateTimeOffset.UtcNow < giveUp)
         {
