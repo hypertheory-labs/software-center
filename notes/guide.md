@@ -3,7 +3,7 @@
 What we think so far, so we don't lose the plot. Speculative: change it when something we build
 disagrees with it. How it works is in `services.md`.
 
-The rules, with their reasons, are in [the intent pattern](../.loom/published/intent.md), which we publish for other
+The rules, with their reasons, are in [the intent pattern](../.norn/published/intent.md), which we publish for other
 apps. This page is about the Software Center: which of its requests are intents, and why.
 
 ## Two ideas, and you can have one without the other
