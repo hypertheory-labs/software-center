@@ -4,8 +4,8 @@ namespace VendorManagement;
 
 /// <summary>A vendor was added.</summary>
 /// <remarks>
-/// WHY one event and not one per field: one thing happened. Later changes (a new contact, a
-/// new URL) get their own events when they can happen.
+/// WHY one event and not one per field: one thing happened. Later changes get their own events
+/// when they can happen: a new contact is ContactChanged.
 /// </remarks>
 public record VendorAdded(
     Guid VendorId, string Name, string Url, WebDomain Domain, PointOfContact Poc, Guid AddedBy, DateTimeOffset AddedAt);
@@ -28,6 +28,10 @@ public record VendorRemovalRefused(
 
 public record VendorRemoved(Guid VendorId, WebDomain Domain, Guid RemovalId, DateTimeOffset RemovedAt);
 
+/// <summary>Whoever added it changed who to talk to there (ChangingContacts.cs).</summary>
+/// <remarks>WHY the whole contact, and not the field that changed: they saved a form, and one thing happened.</remarks>
+public record ContactChanged(Guid VendorId, Guid RequestId, PointOfContact Poc, Guid ChangedBy, DateTimeOffset ChangedAt);
+
 /// <summary>A vendor as it stands now. Built from its events.</summary>
 public partial record Vendor
 {
@@ -37,6 +41,18 @@ public partial record Vendor
     public string Url { get; init; } = "";
     public string Domain { get; init; } = "";
     public PointOfContact? Poc { get; init; }
+
+    /// <summary>How many times the contact has changed. 0 until it has.</summary>
+    /// <remarks>
+    /// WHY not the vendor's Version: that moves for things that have nothing to do with the contact, like Accounts
+    /// Payable opening an account, and whoever is editing the contact would be told it changed when it hadn't.
+    /// </remarks>
+    public int ContactVersion { get; init; }
+
+    /// <summary>The contact changes we said yes to, so we can say yes again.</summary>
+    /// <remarks>WHY only the yeses: every no we give stays true, so asking again gets it anyway (ChangingContacts.cs).</remarks>
+    public IReadOnlyList<Guid> ContactChanges { get; init; } = [];
+
     public Guid AddedBy { get; init; }
 
     /// <summary>Their number for it. Null until they've given us one.</summary>
@@ -75,4 +91,11 @@ public partial record Vendor
     };
 
     public Vendor Apply(VendorRemoved e) => this with { Removing = null, RemovedBy = e.RemovalId };
+
+    public Vendor Apply(ContactChanged e) => this with
+    {
+        Poc = e.Poc,
+        ContactVersion = ContactVersion + 1,
+        ContactChanges = [.. ContactChanges, e.RequestId],
+    };
 }

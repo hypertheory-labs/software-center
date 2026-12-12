@@ -83,7 +83,7 @@ Messages never carry someone's `sub`, because other services keep them. They car
 [`Contacts.cs`](../../SoftwareSolution/VendorManagement/Contacts.cs)
 
 ```csharp
-        return new VendorContact(vendor.Poc, CanChange: vendor.AddedBy == user.Id());
+        return new VendorContact(vendor.Poc, CanChange: vendor.AddedBy == user.Id(), vendor.ContactVersion);
 ```
 
 `Id()` is in [`UserId.cs`](../../SoftwareSolution/ServiceDefaults/UserId.cs), and every service has it.

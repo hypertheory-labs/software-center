@@ -9,7 +9,8 @@ using Wolverine.Http;
 namespace VendorManagement;
 
 /// <param name="CanChange">Whether it's yours to change: only whoever added the vendor can.</param>
-public record VendorContact(PointOfContact Contact, bool CanChange);
+/// <param name="Version">Send this back when you change it: it says what you were looking at.</param>
+public record VendorContact(PointOfContact Contact, bool CanChange, int Version);
 
 /// <summary>Who to talk to at a vendor. The BFF forwards this, with the token of whoever is asking.</summary>
 /// <remarks>
@@ -32,6 +33,6 @@ public static class Contacts
     {
         var vendor = await session.LoadAsync<Vendor>(id, cancellation);
         if (vendor is not { Poc: not null, RemovedBy: null }) return null; // which is a 404
-        return new VendorContact(vendor.Poc, CanChange: vendor.AddedBy == user.Id());
+        return new VendorContact(vendor.Poc, CanChange: vendor.AddedBy == user.Id(), vendor.ContactVersion);
     }
 }

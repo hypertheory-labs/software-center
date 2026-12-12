@@ -85,6 +85,10 @@ builder.UseWolverine(opts =>
     opts.PublishMessagesToNatsSubject<VendorRemoveRejected>(v => $"vendor-requests.evt.{v.RequestId}.rejected")
         .UseJetStream("VENDOR-REQUESTS");
     opts.PublishMessagesToNatsSubject<VendorGone>(v => $"vendors.evt.{v.Id}.removed").UseJetStream("VENDORS");
+    opts.PublishMessagesToNatsSubject<ContactChangeAccepted>(v => $"vendor-requests.evt.{v.RequestId}.accepted")
+        .UseJetStream("VENDOR-REQUESTS");
+    opts.PublishMessagesToNatsSubject<ContactChangeRejected>(v => $"vendor-requests.evt.{v.RequestId}.rejected")
+        .UseJetStream("VENDOR-REQUESTS");
 
     // The vendor and the answer are saved together, then the answer is sent. A crash in
     // between sends it late, not never.

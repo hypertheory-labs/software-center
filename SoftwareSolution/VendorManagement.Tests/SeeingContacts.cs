@@ -47,8 +47,19 @@ public class SeeingContacts : WolverineSpec
     {
         var vendor = await GivenMaryAddedAVendor();
 
-        Assert.Equal(new VendorContact(Pat, CanChange: true), await Ask(vendor, Tokens.For("mary")));
-        Assert.Equal(new VendorContact(Pat, CanChange: false), await Ask(vendor, Tokens.For("sue")));
+        Assert.Equal(new VendorContact(Pat, CanChange: true, Version: 0), await Ask(vendor, Tokens.For("mary")));
+        Assert.Equal(new VendorContact(Pat, CanChange: false, Version: 0), await Ask(vendor, Tokens.For("sue")));
+    }
+
+    // Which is what you send back to change it again (ChangingContacts).
+    [Fact]
+    public async Task Once_its_been_changed_you_see_the_new_one_and_its_version()
+    {
+        var vendor = await GivenMaryAddedAVendor();
+        var changed = Pat with { Phone = "555-9999" };
+        await GivenReceived(new ChangeContact(Guid.CreateVersion7(), vendor, changed, ContactVersion: 0, UserId.FromSub("mary")));
+
+        Assert.Equal(new VendorContact(changed, CanChange: true, Version: 1), await Ask(vendor, Tokens.For("mary")));
     }
 
     [Fact]

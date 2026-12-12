@@ -29,6 +29,22 @@ public class ThroughNats(VendorManagementHost app)
         await Hears("VENDOR-REQUESTS", $"vendor-requests.evt.{later}.accepted");
     }
 
+    [Fact]
+    public async Task Its_contact_is_changed_and_then_a_change_from_before_is_refused()
+    {
+        await app.Put("vendors.cmd.create",
+            new CreateVendor(_vendor, "Acme", $"https://{_vendor:N}.example.com", new PointOfContact("Pat", "pat@example.com", "1"), _mary));
+        await Hears("VENDOR-REQUESTS", $"vendor-requests.evt.{_vendor}.accepted");
+
+        var (first, second) = (Guid.CreateVersion7(), Guid.CreateVersion7());
+        await app.Put("vendors.cmd.change-contact",
+            new ChangeContact(first, _vendor, new PointOfContact("Pat", "pat@new.example.com", "1"), 0, _mary));
+        await Hears("VENDOR-REQUESTS", $"vendor-requests.evt.{first}.accepted");
+        await app.Put("vendors.cmd.change-contact",
+            new ChangeContact(second, _vendor, new PointOfContact("Pat", "pat@example.com", "2"), 0, _mary));
+        await Hears("VENDOR-REQUESTS", $"vendor-requests.evt.{second}.rejected");
+    }
+
     // VENDOR-COMMANDS is a work queue: NATS gives each command to VendorManagement alone, and forgets it once it's handled.
     [Fact]
     public async Task A_command_is_for_VendorManagement_alone_and_is_forgotten_once_its_handled()
