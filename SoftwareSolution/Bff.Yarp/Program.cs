@@ -58,6 +58,7 @@ builder.Host.UseWolverine(opts =>
 
     opts.PublishMessage<CreateVendor>().ToNatsSubject("vendors.cmd.create").UseJetStream("VENDOR-COMMANDS");
     opts.PublishMessage<RemoveVendor>().ToNatsSubject("vendors.cmd.remove").UseJetStream("VENDOR-COMMANDS");
+    opts.PublishMessage<ChangeContact>().ToNatsSubject("vendors.cmd.change-contact").UseJetStream("VENDOR-COMMANDS");
     opts.PublishMessage<ProposeItem>().ToNatsSubject("catalog.cmd.propose").UseJetStream("CATALOG-COMMANDS");
     opts.PublishMessage<ReviewItem>().ToNatsSubject("catalog.cmd.review").UseJetStream("CATALOG-COMMANDS");
     opts.PublishMessage<RetireItem>().ToNatsSubject("catalog.cmd.retire").UseJetStream("CATALOG-COMMANDS");

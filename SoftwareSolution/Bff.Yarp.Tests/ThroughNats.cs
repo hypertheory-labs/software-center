@@ -67,6 +67,12 @@ public class ThroughNats(BffHost app)
         await Until(async () => await Status(yes) == "accepted");
         await Until(async () => await Status(no) == "declined");
 
+        (yes, no) = (await AskToChangeItsContact(), await AskToChangeItsContact());
+        await app.Put($"vendor-requests.evt.{yes}.accepted", new ContactChangeAccepted(yes, _vendor));
+        await app.Put($"vendor-requests.evt.{no}.rejected", new ContactChangeRejected(no, ContactChangeRejection.ChangedSinceYouLooked));
+        await Until(async () => await Status(yes) == "accepted");
+        await Until(async () => await Status(no) == "declined");
+
         (yes, no) = (await AskToApproveTheItem(), await AskToApproveTheItem());
         await app.Put($"catalog-requests.evt.{yes}.accepted", new CatalogRequestAccepted(yes, _item));
         await app.Put($"catalog-requests.evt.{no}.rejected", new CatalogRequestRejected(no, CatalogRejection.AlreadyApproved));
@@ -85,6 +91,8 @@ public class ThroughNats(BffHost app)
     private CatalogItemSummary Item(int version, ItemStatus status) => new(_item, version, _vendor, "Rider", "2026.2", "An IDE", status);
 
     private Task<Guid> AskToRemoveTheVendor() => Ask("remove-vendor", new RemoveVendorAsk(_vendor));
+    private Task<Guid> AskToChangeItsContact() =>
+        Ask("change-contact", new ChangeContactAsk(_vendor, new PointOfContact("Pat", "pat@example.com", "1"), 0));
     private Task<Guid> AskToApproveTheItem() => Ask("review-item", new ReviewItemAsk(_item, true, null));
 
     private Task<Guid> AskToMakeEarlAMember(string admin) => Ask("change-role", new ChangeRoleAsk(Guid.NewGuid(), "Member", 2, "Earl"), admin);
