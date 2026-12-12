@@ -254,6 +254,41 @@ sequenceDiagram
 
 - **If VendorManagement is down, this fails**, and asking for a vendor doesn't. That's the difference an intent makes.
 
+## Changing a vendor's contact
+
+Only whoever added the vendor can. Reading it is an ordinary request (above), and it says which version of the contact you're
+looking at. Changing it is an intent, because it's another service's to decide
+([worsted](../plans/2026-12-12-worsted.md)). The version goes in the ask.
+
+```mermaid
+sequenceDiagram
+    participant B as Browser
+    participant E as BFF
+    participant N as NATS
+    participant V as VendorManagement
+    B->>E: POST /api/intents/change-contact (Idempotency-Key, the contact, the version you saw)
+    Note over E: in the software center? Whose vendor it is, only VendorManagement knows
+    E->>N: vendors.cmd.change-contact (ChangeContact)
+    E-->>B: 201, the intent: pending
+    N->>V: ChangeContact
+    Note over V: answered this one before? The same yes.<br/>Then: is it there, is it yours, is the version still the one you saw?
+    alt yes
+        V->>N: vendor-requests.evt.{id}.accepted (ContactChangeAccepted)
+    else no
+        V->>N: vendor-requests.evt.{id}.rejected (ContactChangeRejected)
+    end
+    N->>E: the answer
+    E-->>B: intent-decided (every tab of whoever asked)
+```
+
+- **The id is checked before the version.** If the answer is lost and the same request comes again, the version it carries is
+  old by then, because the request itself changed it. Checked first, the version would say somebody else had.
+- **The version is the contact's own**, not the vendor's. Accounts Payable opening an account changes the vendor, and nobody
+  editing the contact should be told it changed.
+- **A no doesn't say what the contact is now.** The intent keeps the answer for good, which is no place for a phone number.
+  The page asks for the contact again. (The intent does keep the new contact that was asked for: [#41](https://github.com/hypertheory-labs/software-center/issues/41).)
+- **Nothing is announced.** The contact never goes on `VENDORS`, for the same reason.
+
 ## Who can do what
 
 The identity provider says who you are, and People says what you can do. Nobody is invited: they sign in, and then the admin can see them.
@@ -362,7 +397,7 @@ Between the Software Center and the help desk, which is another team's, the subj
 
 | Subject | Stream | From | To |
 | --- | --- | --- | --- |
-| `vendors.cmd.create` / `.remove` | `VENDOR-COMMANDS` | BFF | VendorManagement |
+| `vendors.cmd.create` / `.remove` / `.change-contact` | `VENDOR-COMMANDS` | BFF | VendorManagement |
 | `vendors.evt.{vendorId}.created` | `VENDORS` | VendorManagement | BFF, HelpDeskBridge |
 | `vendors.evt.{vendorId}.removed` | `VENDORS` | VendorManagement | BFF |
 | `vendors.evt.{vendorId}.payable` | `VENDORS` | VendorManagement | BFF, Catalog |

@@ -44,7 +44,7 @@ all, or it's a record that nobody should keep about anybody.
 | Review an item | Yes | Decided at once, but another manager may have been first |
 | Retire an item | Yes | One service, at once. That used to be a reason not to |
 | Make somebody a manager | Yes | Decided at once, and the admin can see later what they asked for. It says which version of them you were looking at, so an old one can't undo a newer one |
-| Change a vendor's contact | Yes, probably | Not built. It could be an ordinary request, but we'd want to know who changed it |
+| Change a vendor's contact | Yes | One service, at once, but it's another service. It says which version of the contact you were looking at |
 | Open an account with Accounts Payable | No | Nobody asked for it. It follows from adding a vendor |
 | Look at anything | No | Nobody will want to know you asked |
 
