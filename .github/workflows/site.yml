@@ -33,8 +33,13 @@ jobs:
       # No Roslyn indexer: its repository is private. The committed indexes answer for every plan's commits, and the
       # symbols' own pages say "not in the index" at main.
       - run: phoropter build --out site
-      - uses: actions/upload-pages-artifact@v3
+      # Packaged here, not with actions/upload-pages-artifact: that leaves out .github/, and a plan anchors a file there.
+      - run: tar --dereference --hard-dereference --directory site -cf "$RUNNER_TEMP/artifact.tar" .
+      - uses: actions/upload-artifact@v4
         with:
-          path: site
+          name: github-pages
+          path: ${{ runner.temp }}/artifact.tar
+          retention-days: 1
+          if-no-files-found: error
       - id: deploy
         uses: actions/deploy-pages@v4
