@@ -6,7 +6,7 @@
         <ImplicitUsings>enable</ImplicitUsings>
     </PropertyGroup>
 
-    <!-- Nothing of ours, on purpose (notes/guides/too-much.md). -->
+    <!-- Nothing of ours, on purpose (guides/too-much.md). -->
     <ItemGroup>
         <PackageReference Include="NATS.Net" Version="2.8.2" />
     </ItemGroup>

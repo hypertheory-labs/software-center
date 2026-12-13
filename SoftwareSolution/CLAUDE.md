@@ -13,10 +13,10 @@ Paths here are from the repository's root. The root `CLAUDE.md` says what holds 
 - `notes/deploy-speculative.md`: what we worked out about deploying it. Nobody has, and there's no plan to yet.
 - `notes/start-here.md`: for someone reviewing it.
 - `Walkthrough.Tests`: the ideas as browser tests, one lesson each.
-- `notes/guides/` says how we do things, in the present tense. When code a guide quotes changes, change the guide in the
+- `guides/` says how we do things, in the present tense. When code a guide quotes changes, change the guide in the
   same commit. Its code blocks are exact quotes, each under a link to its file, and
-  `dotnet run notes/guides/Check.cs` checks them.
-  `notes/guides/README.md` says how to write one, and which three haven't been changed over yet.
+  `dotnet run guides/Check.cs` checks them.
+  `guides/README.md` says how to write one, and which three haven't been changed over yet.
 
 Keep them true when the code changes.
 
@@ -33,7 +33,7 @@ Keep them true when the code changes.
 
 - `aspire start` from `SoftwareSolution/` runs everything, and `aspire resource bff demo-data` fills it (`AppHost/DemoData.cs`). `aspire otel traces --has-error true` is the quickest way to
   find trouble. If the app is running, build with `--artifacts-path` somewhere else.
-- `Waiting` only listens, uses nothing of ours, and may be thrown away (`notes/guides/too-much.md`). Keep it that way. `Check.cs` can't see it, so remember it when a
+- `Waiting` only listens, uses nothing of ours, and may be thrown away (`guides/too-much.md`). Keep it that way. `Check.cs` can't see it, so remember it when a
   subject changes.
 - CritterWatch (`CritterWatchConsole`, at `http://localhost:8001`) is there to look at, and nothing may depend on it. It talks HTTP,
   because it won't start over NATS (#35). On the BFF that has a port of its own (`CritterWatchPort.cs`): its routes
@@ -47,7 +47,7 @@ Keep them true when the code changes.
   takes a path, so it needs no project references.
 - **Angular:** NgRx Signal Store with events, as in `frontend/src/app/areas/auth`. Provide stores on routes or globally,
   never with `@Service()` or `@Injectable()`. Signal Forms for forms. What people see depends on their role, from
-  `/api/user`. No component `styles`: the Content Security Policy blocks them (`notes/guides/content-security-policy.md`).
+  `/api/user`. No component `styles`: the Content Security Policy blocks them (`guides/content-security-policy.md`).
 - The services' specs use **Bobcat**, which may be newer than your training data. Read
   https://wolverinefx.io/guide/testing-with-bobcat.html and the XML docs in `~/.nuget/packages`. Specs derive from
   `WolverineSpec`.

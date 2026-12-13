@@ -10,7 +10,7 @@ problem (see the end).
 
 ## The cookie
 
-[`Auth.cs`](../../SoftwareSolution/Bff.Yarp/Extensions/Auth.cs)
+[`Auth.cs`](../SoftwareSolution/Bff.Yarp/Extensions/Auth.cs)
 
 ```csharp
                     // "__Host-" is a rule browsers keep: only this exact host can set it, and only over https.
@@ -27,13 +27,13 @@ it asks who you are, it's our own page asking.
 
 ## Signing in is a link
 
-[`login-state.ts`](../../SoftwareSolution/frontend/src/app/areas/auth/widgets/login-state.ts)
+[`login-state.ts`](../SoftwareSolution/frontend/src/app/areas/auth/widgets/login-state.ts)
 
 ```html
       <a class="btn btn-primary btn-sm" href="/bff/login">Login</a>
 ```
 
-[`GetLogin.cs`](../../SoftwareSolution/Bff.Yarp/Endpoints/User/Operations/GetLogin.cs)
+[`GetLogin.cs`](../SoftwareSolution/Bff.Yarp/Endpoints/User/Operations/GetLogin.cs)
 
 ```csharp
     public static ChallengeHttpResult Handle(string? returnUrl, HttpContext context) =>
@@ -52,12 +52,12 @@ sign-in would deliver people there.
 
 The page asks `GET /api/user`, which always answers 200 and says whether you're signed in, and your role. The page uses
 it to decide what to *show*. What you're *allowed* to do is decided by the BFF's policies
-([`Policies.cs`](../../SoftwareSolution/Bff.Yarp/Extensions/Policies.cs)), every time you ask.
+([`Policies.cs`](../SoftwareSolution/Bff.Yarp/Extensions/Policies.cs)), every time you ask.
 
 If you aren't signed in, everything else under `/api` answers 401 and not a redirect, because a `fetch` can't do anything
 useful with a login page:
 
-[`Auth.cs`](../../SoftwareSolution/Bff.Yarp/Extensions/Auth.cs)
+[`Auth.cs`](../SoftwareSolution/Bff.Yarp/Extensions/Auth.cs)
 
 ```csharp
                     options.Events.OnRedirectToLogin = context =>
@@ -74,7 +74,7 @@ the BFF tells it, with a message. If it's never heard of you, you're a newcomer,
 
 The BFF keeps a copy of everyone's role, and looks you up on every request:
 
-[`Roles.cs`](../../SoftwareSolution/Bff.Yarp/People/Roles.cs)
+[`Roles.cs`](../SoftwareSolution/Bff.Yarp/People/Roles.cs)
 
 ```csharp
         var known = await session.LoadAsync<PersonRole>(principal.Id());
@@ -92,7 +92,7 @@ as you click, the click may count.
 
 ## Signing out is a form
 
-[`login-state.ts`](../../SoftwareSolution/frontend/src/app/areas/auth/widgets/login-state.ts)
+[`login-state.ts`](../SoftwareSolution/frontend/src/app/areas/auth/widgets/login-state.ts)
 
 ```html
       <form method="post" action="/bff/logout">
@@ -100,7 +100,7 @@ as you click, the click may count.
       </form>
 ```
 
-[`PostLogout.cs`](../../SoftwareSolution/Bff.Yarp/Endpoints/User/Operations/PostLogout.cs)
+[`PostLogout.cs`](../SoftwareSolution/Bff.Yarp/Endpoints/User/Operations/PostLogout.cs)
 
 ```csharp
         if (user.Identity is not { IsAuthenticated: true }) return TypedResults.LocalRedirect("/");
@@ -153,4 +153,4 @@ for one, it needs an antiforgery token, or a check that the browser's `Sec-Fetch
   ([#31](https://github.com/hypertheory-labs/software-center/issues/31)).
 
 Most of this was built before we wrote plans, so the reasons are here. Why the app decides what you can do is in
-[nankeen](../../plans/2026-12-04-nankeen.md), and the plan for guides is [hopsack](../../plans/2026-12-03-hopsack.md).
+[nankeen](../plans/2026-12-04-nankeen.md), and the plan for guides is [hopsack](../plans/2026-12-03-hopsack.md).

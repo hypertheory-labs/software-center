@@ -19,7 +19,7 @@ It starts with the discussion, which fits on about a screen:
 
 Then a line across the page, and how ours works, for anyone who wants it:
 
-7. **The code,** quoted exactly, under a link to its file. `dotnet run notes/guides/Check.cs` checks that it still matches.
+7. **The code,** quoted exactly, under a link to its file. `dotnet run guides/Check.cs` checks that it still matches.
 8. **Where ours is weak,** and what went wrong on the way, if something did. Only things that really happened.
 9. **Is this still true?** The date, and how to check.
 

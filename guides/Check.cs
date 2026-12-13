@@ -1,13 +1,13 @@
 // Is the code in the guides still the code, do the links between our pages go somewhere, are the NATS subjects in
 // notes/services.md the ones the services use, and does every service have a test that it hears what it's told?
-//   dotnet run notes/guides/Check.cs
+//   dotnet run guides/Check.cs
 // It can't tell if what a page says is still true. Somebody has to read it for that.
 using System.Text.RegularExpressions;
 
 var root = Directory.GetCurrentDirectory();
 while (!File.Exists(Path.Combine(root, "CLAUDE.md"))) root = Path.GetDirectoryName(root) ?? throw new Exception("Run this inside the repository.");
 
-string[] pages = [Path.Combine(root, "README.md"), Path.Combine(root, "CLAUDE.md"), .. Directory.GetFiles(Path.Combine(root, "notes"), "*.md", SearchOption.AllDirectories)];
+string[] pages = [Path.Combine(root, "README.md"), Path.Combine(root, "CLAUDE.md"), .. Directory.GetFiles(Path.Combine(root, "notes"), "*.md", SearchOption.AllDirectories), .. Directory.GetFiles(Path.Combine(root, "guides"), "*.md")];
 var wrong = new List<string>();
 var (quotes, links) = (0, 0);
 
@@ -15,7 +15,7 @@ foreach (var page in pages)
 {
     var text = Read(page);
 
-    // A quote is a block of code under a link to its file: [`Program.cs`](../../SoftwareSolution/Catalog/Program.cs)
+    // A quote is a block of code under a link to its file: [`Program.cs`](../SoftwareSolution/Catalog/Program.cs)
     foreach (Match quote in Regex.Matches(text, @"\[`[^`]+`\]\(([^)]+)\)\n\n```\w*\n(.*?)```", RegexOptions.Singleline))
     {
         quotes++;

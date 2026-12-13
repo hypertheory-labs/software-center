@@ -8,7 +8,7 @@ day something gets past that. It's a header that tells the browser what may be i
 
 ## The policy
 
-[`PageHeaders.cs`](../../SoftwareSolution/Bff.Yarp/Extensions/PageHeaders.cs)
+[`PageHeaders.cs`](../SoftwareSolution/Bff.Yarp/Extensions/PageHeaders.cs)
 
 ```csharp
     private readonly string _policy = string.Join("; ",
@@ -76,13 +76,13 @@ to the identity provider, which still had you signed in.
 
 So every browser test fails if the browser refused to do anything:
 
-[`Lessons.cs`](../../SoftwareSolution/Walkthrough.Tests/Lessons.cs)
+[`Lessons.cs`](../SoftwareSolution/Walkthrough.Tests/Lessons.cs)
 
 ```csharp
     public void Dispose() => Assert.Empty(app.TakeWhatWasBlocked());
 ```
 
-[`ThePolicy.cs`](../../SoftwareSolution/Walkthrough.Tests/ThePolicy.cs) does what an attacker would, and checks that it doesn't work.
+[`ThePolicy.cs`](../SoftwareSolution/Walkthrough.Tests/ThePolicy.cs) does what an attacker would, and checks that it doesn't work.
 
 **If your app is already in use,** start with the same policy in a header called `Content-Security-Policy-Report-Only`. The browser says what
 it would have blocked, and blocks nothing.
@@ -92,7 +92,7 @@ it would have blocked, and blocks nothing.
 `ng build` writes the most important styles into the page, and a small script to load the rest. It's a little quicker the first time, and
 this policy blocks both. So it's turned off:
 
-[`angular.json`](../../SoftwareSolution/frontend/angular.json)
+[`angular.json`](../SoftwareSolution/frontend/angular.json)
 
 ```json
                 "inlineCritical": false
@@ -105,4 +105,4 @@ this policy blocks both. So it's turned off:
 - **It doesn't protect you from your own packages.** A bad one is in `main.js`, which is ours.
 
 What we thought beforehand, and what else we could have done, is in the plan,
-[organdie](../../plans/2026-12-03-organdie.md).
+[organdie](../plans/2026-12-03-organdie.md).

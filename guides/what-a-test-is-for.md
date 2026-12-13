@@ -52,7 +52,7 @@ That's the discussion. The rest is how ours works.
 
 Catalog's tests start the real service. They tell it where a throwaway Postgres and a throwaway NATS are, and that's all they tell it:
 
-[`Fixture.cs`](../../SoftwareSolution/Catalog.Tests/Fixture.cs)
+[`Fixture.cs`](../SoftwareSolution/Catalog.Tests/Fixture.cs)
 
 ```csharp
         Host = await AlbaHost.For<Program>()
@@ -66,7 +66,7 @@ Catalog's tests start the real service. They tell it where a throwaway Postgres 
 
 The BFF keeps who you are in a cookie, and you get one by signing in. Its tests replace the part that reads the cookie, and nothing after it:
 
-[`BffHost.cs`](../../SoftwareSolution/Bff.Yarp.Tests/BffHost.cs)
+[`BffHost.cs`](../SoftwareSolution/Bff.Yarp.Tests/BffHost.cs)
 
 ```csharp
                 // Who's signed in comes from a header, in place of the cookie. Everything after
@@ -81,14 +81,14 @@ So a test can be anybody, with a token that ran out an hour ago, in a line or tw
 
 - **Most of them use a side door.** The real messages arrive through NATS. Most tests of `Catalog`, `VendorManagement` and the BFF hand them straight to Wolverine, because they're about what's decided. A few come in by the front ([the first story](#four-stories-about-tests) says why), and they only show that it opens.
 - **We play both sides.** In the BFF's tests we play the vendors service, and in the vendors service's tests we play the BFF. They share the types of the messages, so the compiler catches some of it. It can't catch the two sides disagreeing about what a message *means*.
-- **The browser tests reach something that isn't ours.** The [fake login page](../../SoftwareSolution/MockOauth2/html/login.html) gets its stylesheet from a public site. If that were slow one day, every browser test might be.
+- **The browser tests reach something that isn't ours.** The [fake login page](../SoftwareSolution/MockOauth2/html/login.html) gets its stylesheet from a public site. If that were slow one day, every browser test might be.
 
 ## Four stories about tests
 
 **138 that passed when nobody could hear.** We made `Catalog`, `VendorManagement` and the BFF listen in the wrong places, so that most of the real messages could never reach them. Every one of their own tests passed. So did all of Catalog's when a message lost a field on its way through NATS, because
 handing over an object skips the JSON. Now each has a test or two that tell it everything it's ever told, through NATS, and wait for what comes out:
 
-[`ThroughNats.cs`](../../SoftwareSolution/VendorManagement.Tests/ThroughNats.cs)
+[`ThroughNats.cs`](../SoftwareSolution/VendorManagement.Tests/ThroughNats.cs)
 
 ```csharp
         var later = await AskToRemoveIt();
@@ -99,11 +99,11 @@ handing over an object skips the JSON. Now each has a test or two that tell it e
 They take about a second and a half altogether. We didn't change the others: a door only needs opening once for each message. [`Check.cs`](Check.cs) fails the build if a service listens for something that none of its tests puts on NATS. Before these, it would have listed 21.
 
 **One that failed for a reason no Mac would show you.** We said the browser tests could run in a pipeline, and they did, on the fifth try. Two of them stop a container. On Linux that changes the machine's own network, and Chrome drops every connection when that happens. On a Mac
-it never notices, because containers run in a virtual machine. So the machine is a stand-in too, for the one it'll really run on. [`build.yml`](../../.github/workflows/build.yml) says what we did.
+it never notices, because containers run in a virtual machine. So the machine is a stand-in too, for the one it'll really run on. [`build.yml`](../.github/workflows/build.yml) says what we did.
 
 **One that failed when nothing was wrong.** It sent copies of a request at the same instant, and insisted on seeing two of them collide. Run by itself, it failed 3 times in 12. The code was right, and the test was asking for luck. Trying it again would have turned it green, and we'd
 still have it. Now it makes its own luck: it goes on until two collide, and checks the answer every time
-([`AddingAVendor.cs`](../../SoftwareSolution/Bff.Yarp.Tests/AddingAVendor.cs)).
+([`AddingAVendor.cs`](../SoftwareSolution/Bff.Yarp.Tests/AddingAVendor.cs)).
 
 **149 that passed when something was.** On the fake login page you could press "Mary", change her roles, and see what she couldn't do any more. We changed where the roles come from, and took that away without meaning to. Every test passed, because they only type a name. We even wrote down that
 nobody would notice. The same day, somebody using it asked why the buttons didn't fill in the roles any more, and that's how we found the rest. A test only answers what someone thought to ask.

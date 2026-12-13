@@ -108,12 +108,12 @@ the compiler, into `SoftwareSolution/artifacts`.
 - [notes/questions.md](notes/questions.md): questions to ask about this code, with a place to look and something to try.
 - [notes/services.md](notes/services.md): how the services talk, with a diagram for each flow.
 - [notes/guide.md](notes/guide.md): when to use an intent and when not to, and what we're unsure of.
-- [notes/guides](notes/guides): our current thinking, one question each. So far: [isn't this too much for such a little app?](notes/guides/too-much.md),
-  [asking another service or keeping a copy](notes/guides/somebody-elses-data.md),
-  [what's yours and what's a stand-in](notes/guides/what-it-runs-on.md), [what a test is for](notes/guides/what-a-test-is-for.md),
-  [signing in and out](notes/guides/sign-in.md),
-  [how a service knows who's asking](notes/guides/passing-on-who-you-are.md), and
-  [stopping other people's scripts](notes/guides/content-security-policy.md).
+- [guides](guides): our current thinking, one question each. So far: [isn't this too much for such a little app?](guides/too-much.md),
+  [asking another service or keeping a copy](guides/somebody-elses-data.md),
+  [what's yours and what's a stand-in](guides/what-it-runs-on.md), [what a test is for](guides/what-a-test-is-for.md),
+  [signing in and out](guides/sign-in.md),
+  [how a service knows who's asking](guides/passing-on-who-you-are.md), and
+  [stopping other people's scripts](guides/content-security-policy.md).
 - [plans](plans): what we decided before doing it, and why.
 - [notes/requirements.md](notes/requirements.md): where it might go.
 - [notes/deploy-speculative.md](notes/deploy-speculative.md): what we worked out about deploying it, which nobody has done.

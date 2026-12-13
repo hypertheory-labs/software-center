@@ -6,7 +6,7 @@ Yes, because the hard part isn't starting things. It's knowing which of them are
 | --- | --- | --- |
 | `vendors`, `catalog`, `bff`, `frontend` | **Yours.** You build them, and they go to production | |
 | Postgres | Somebody runs the server. What's *in* the database is yours | Nobody else is using it, it starts empty, and we may do anything we like to it |
-| NATS | Somebody runs the server. The streams are yours, so they're [files in this repository](../../SoftwareSolution/nats-data/streams) | There's one of it, with a login that can do everything |
+| NATS | Somebody runs the server. The streams are yours, so they're [files in this repository](../SoftwareSolution/nats-data/streams) | There's one of it, with a login that can do everything |
 | The identity provider | Not yours at all | Anyone can be Mary, with no password. Any client will do, with any secret, and it gives out refresh tokens whether you ask properly or not |
 | Accounts Payable | Another team's | It says what *we think* they say |
 
@@ -49,7 +49,7 @@ That's the discussion. The rest is how ours works.
 
 `VendorManagement` needs to be told four things: where its database is, where NATS is, where Accounts Payable is, and who issues tokens. The AppHost tells it:
 
-[`AppHost.cs`](../../SoftwareSolution/AppHost/AppHost.cs)
+[`AppHost.cs`](../SoftwareSolution/AppHost/AppHost.cs)
 
 ```csharp
     .WithReference(softwareDb)
@@ -60,7 +60,7 @@ That's the discussion. The rest is how ours works.
 
 Those turn into ordinary settings. So the tests give it the first three themselves, with no AppHost at all, and the same service starts:
 
-[`Fixture.cs`](../../SoftwareSolution/VendorManagement.Tests/Fixture.cs)
+[`Fixture.cs`](../SoftwareSolution/VendorManagement.Tests/Fixture.cs)
 
 ```csharp
             .WithConfiguration("ConnectionStrings:software", _postgresContainer.GetConnectionString())
@@ -79,7 +79,7 @@ The services do have a little Aspire in them: a package that finds the database,
 
 Each service reports its logs, traces and numbers with OpenTelemetry, to wherever it's told:
 
-[`Extensions.cs`](../../SoftwareSolution/ServiceDefaults/Extensions.cs)
+[`Extensions.cs`](../SoftwareSolution/ServiceDefaults/Extensions.cs)
 
 ```csharp
         var useOtlpExporter = !string.IsNullOrWhiteSpace(builder.Configuration["OTEL_EXPORTER_OTLP_ENDPOINT"]);
@@ -90,7 +90,7 @@ Here that's the Aspire dashboard, which is one more stand-in. It's easy to think
 ## Two stories about stand-ins
 
 **Two that disagreed.** For a while the app ran Postgres 18, and the tests ran 17. Nobody chose that. Aspire's package picked one, and we typed the other. It did no harm that we know of, and it might have: the point of testing on a real database is that it's the
-same one. Now the versions are in one file that the app and the tests both use ([`StandIns.cs`](../../SoftwareSolution/StandIns.cs)), and it should say whatever production has. That's what we pay for choosing
+same one. Now the versions are in one file that the app and the tests both use ([`StandIns.cs`](../SoftwareSolution/StandIns.cs)), and it should say whatever production has. That's what we pay for choosing
 two rows of the table: somebody has to make them agree.
 
 **One that was shared.** The AppHost keeps the identity provider between runs. If the browser tests ran while the app was up, they took the app's one away and started another, at another address. From the app, the identity provider had just stopped answering, for no reason

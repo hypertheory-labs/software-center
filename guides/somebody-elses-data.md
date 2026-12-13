@@ -40,7 +40,7 @@ That's the discussion. The rest is how ours works.
 VendorManagement announces a vendor when it's added, and again when it can be paid. Catalog listens for the second, and keeps the one thing it
 needs, which is the id:
 
-[`PayableVendors.cs`](../../SoftwareSolution/Catalog/PayableVendors.cs)
+[`PayableVendors.cs`](../SoftwareSolution/Catalog/PayableVendors.cs)
 
 ```csharp
 public record PayableVendor(Guid Id);
@@ -57,7 +57,7 @@ It has no name or address in it, because those would be more to keep up to date,
 
 A service that's new has to catch up. So the first time Catalog listens, it asks for everything from the start:
 
-[`Program.cs`](../../SoftwareSolution/Catalog/Program.cs)
+[`Program.cs`](../SoftwareSolution/Catalog/Program.cs)
 
 ```csharp
     opts.ListenToNatsSubject("vendors.evt.*.payable")
@@ -67,7 +67,7 @@ A service that's new has to catch up. So the first time Catalog listens, it asks
 
 When a manager approves something, it's one more document to read from Catalog's own database:
 
-[`ReviewItemHandler.cs`](../../SoftwareSolution/Catalog/ReviewItemHandler.cs)
+[`ReviewItemHandler.cs`](../SoftwareSolution/Catalog/ReviewItemHandler.cs)
 
 ```csharp
         // Proposing costs nothing. Approving is when we'd owe somebody money.
@@ -83,7 +83,7 @@ Asking is an ordinary HTTP request, forwarded by the BFF with the person's token
 ## What this doesn't do
 
 - **It doesn't say how old the copy is.** Nothing here needs to know. The BFF's list of vendors does, so that one has a version
-  ([`VendorList.cs`](../../SoftwareSolution/Bff.Yarp/Vendors/VendorList.cs)).
+  ([`VendorList.cs`](../SoftwareSolution/Bff.Yarp/Vendors/VendorList.cs)).
 - **It doesn't notice if the news stops coming.** Vendors would go on being "not yet", and somebody would have to wonder why.
 - **It doesn't rebuild a copy that's lost.** NATS remembers how far Catalog got. If Catalog's database were lost and NATS weren't, somebody would have to tell NATS to start
   again. We haven't tried it.
@@ -93,6 +93,6 @@ Asking is an ordinary HTTP request, forwarded by the BFF with the person's token
 
 Checked on 2026-12-04. To check again:
 
-- **An old copy only says "not yet":** the lesson `A_no_can_turn_into_a_yes`, in [`Lessons.cs`](../../SoftwareSolution/Walkthrough.Tests/Lessons.cs).
+- **An old copy only says "not yet":** the lesson `A_no_can_turn_into_a_yes`, in [`Lessons.cs`](../SoftwareSolution/Walkthrough.Tests/Lessons.cs).
 - **Asking fails when they're down, and approving doesn't:** stop `vendors` in the Aspire dashboard. Approve an item that's waiting, and it works. Then ask for a contact,
   and you get a 504.

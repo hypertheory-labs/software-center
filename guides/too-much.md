@@ -47,7 +47,7 @@ That's the discussion. The rest is about the small thing that only listens.
 
 ## How long do people wait for a manager?
 
-Somebody might wonder. The catalog already tells everyone when an item is proposed, approved or turned down. NATS writes down when each message arrived, and we keep them. So [`Waiting`](../../SoftwareSolution/Waiting) reads them from the beginning, and then keeps up. Start the app, and it's a link in the dashboard:
+Somebody might wonder. The catalog already tells everyone when an item is proposed, approved or turned down. NATS writes down when each message arrived, and we keep them. So [`Waiting`](../SoftwareSolution/Waiting) reads them from the beginning, and then keeps up. Start the app, and it's a link in the dashboard:
 
 ```
 How long do people wait for a manager?
@@ -60,7 +60,7 @@ Still waiting: 1. The longest so far is 4 seconds.
 
 It never opens a message. The item and what happened to it are in the subject, so it needs none of our types, and it has no database. This is all it does with one:
 
-[`Announcements.cs`](../../SoftwareSolution/Waiting/Announcements.cs)
+[`Announcements.cs`](../SoftwareSolution/Waiting/Announcements.cs)
 
 ```csharp
                 // catalog.evt.{item}.{what}
@@ -75,7 +75,7 @@ The first version was 26 lines. We started it while NATS was down, and it said t
 
 Something that only listens can't tell "nothing happened" from "I can't hear", unless you make it. So if it hasn't heard from NATS for a few seconds, it has no answer:
 
-[`Announcements.cs`](../../SoftwareSolution/Waiting/Announcements.cs)
+[`Announcements.cs`](../SoftwareSolution/Waiting/Announcements.cs)
 
 ```csharp
     public Waits? Waits => _latest is { } latest && time.GetUtcNow() - latest.At < TooLong ? latest.Waits : null;
@@ -87,7 +87,7 @@ That, and reading more than a thousand messages, is most of the difference betwe
 
 We have nothing like the second row of the table. One of us did, years ago: an app that analysed images. It was heavy work, in the same process as everything else, and sometimes it blew up. Moving it into one of its own fixed almost everything. Doing work like that in the background, in the same process, gets you a quicker answer and then takes the time back from everybody else.
 
-Ours does do something in the background. When a vendor is added, `VendorManagement` asks Accounts Payable for an account, in the process that answers requests. That's nearly all waiting for somebody else, and [the message is saved first](../services.md), so we left it there.
+Ours does do something in the background. When a vendor is added, `VendorManagement` asks Accounts Payable for an account, in the process that answers requests. That's nearly all waiting for somebody else, and [the message is saved first](../notes/services.md), so we left it there.
 
 ## Where ours is weak
 
@@ -104,4 +104,4 @@ Checked on 2026-12-04. To check again:
 
 - **Nothing else knows about it:** delete `Waiting`, `Waiting.Tests`, and their lines in `AppHost.cs` and `SoftwareSolution.slnx`. Everything else should build.
 - **It says when it can't hear:** stop `nats` in the dashboard, and look at its page a few seconds later.
-- **They agree about one thing:** look for `catalog.closing` in [every subject](../services.md#every-subject). It should still be the only conversation between two services.
+- **They agree about one thing:** look for `catalog.closing` in [every subject](../notes/services.md#every-subject). It should still be the only conversation between two services.

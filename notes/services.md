@@ -55,7 +55,7 @@ sequenceDiagram
 - **The stream is a convenience.** Nothing is replayed. `subscribed` means "you're live now, look
   again", and a browser that never opens the stream can still find everything out by asking:
   `GET /api/intents/{id}` and `GET /api/vendors`. It ends when you sign out, or when the cookie it was opened
-  with expires ([signing in](guides/sign-in.md)).
+  with expires ([signing in](../guides/sign-in.md)).
 - **Everyone's list is a copy, and only VendorManagement decides.** The page has a copy of the BFF's
   copy. The page can hint, the BFF can say an early no, and neither can say yes.
 - **The browser makes the id when someone starts filling in the form, not when they click.** So
@@ -232,7 +232,7 @@ sequenceDiagram
 ## Looking something up in another service
 
 Not everything is a message. A vendor's contact belongs to VendorManagement, which doesn't announce it, so the BFF forwards the
-request, with a token. [How that works](guides/passing-on-who-you-are.md). (What somebody typed when they asked for the vendor is
+request, with a token. [How that works](../guides/passing-on-who-you-are.md). (What somebody typed when they asked for the vendor is
 in their intent, and in the command. That's what they asked for, and not who the contact is now.)
 
 ```mermaid
@@ -419,10 +419,10 @@ A command is for one service, so it's on a stream of its own, a work queue. NATS
 forgets it as soon as that service has it. That's when it's saved, not when it's answered: killed with 3,000 in its inbox,
 Catalog answered every one about a minute after it came back, and NATS had none of them by then. Everything else is kept for good.
 
-The subjects are set up in each service's `Program.cs`, and [`Check.cs`](guides/Check.cs) fails the build if this page says something else.
+The subjects are set up in each service's `Program.cs`, and [`Check.cs`](../guides/Check.cs) fails the build if this page says something else.
 
 It can't see `Waiting`, which listens to what the catalog tells everyone without using Wolverine, and which none of the others know about. That's
-[on purpose](guides/too-much.md), and it's the one to remember if a subject ever changes its name.
+[on purpose](../guides/too-much.md), and it's the one to remember if a subject ever changes its name.
 
 ## What runs
 

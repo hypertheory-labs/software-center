@@ -56,4 +56,4 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v7
-      - run: dotnet run notes/guides/Check.cs
+      - run: dotnet run guides/Check.cs

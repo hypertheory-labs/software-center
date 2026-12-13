@@ -20,7 +20,7 @@ Look before you compare: the comments in the code often give our reasons away. P
 
 **Try:** swap them, in your head. What goes wrong with each?
 
-**Compare:** [Somebody else has the data we need](guides/somebody-elses-data.md)
+**Compare:** [Somebody else has the data we need](../guides/somebody-elses-data.md)
 
 ### 2. "But the copy will be wrong."
 
@@ -29,7 +29,7 @@ Look before you compare: the comments in the code often give our reasons away. P
 
 **Try:** who is hurt when it's old, and how badly? Now think of a list where that answer would be different.
 
-**Compare:** [What would change our minds](guides/somebody-elses-data.md#what-would-change-our-minds)
+**Compare:** [What would change our minds](../guides/somebody-elses-data.md#what-would-change-our-minds)
 
 ### 3. "What if it crashes between saving and telling everyone?"
 
@@ -75,7 +75,7 @@ the same ones each time? The tests send the vendor first. Why isn't that enough?
 
 **Try:** sometimes, yes. Which requests in this app didn't need all this? We think there's at least one.
 
-**Compare:** [Where the line is](guide.md#where-the-line-is), and for the whole app, [isn't this too much?](guides/too-much.md)
+**Compare:** [Where the line is](guide.md#where-the-line-is), and for the whole app, [isn't this too much?](../guides/too-much.md)
 
 ## The page
 
@@ -112,7 +112,7 @@ These are in [`frontend/src/app/areas`](../SoftwareSolution/frontend/src/app/are
 
 **Try:** sign in as Alice, and ask for a vendor without the button.
 
-**Compare:** [How do people sign in and out?](guides/sign-in.md)
+**Compare:** [How do people sign in and out?](../guides/sign-in.md)
 
 ### 12. "`switchMap`, `mergeMap`, `exhaustMap`... does it matter?"
 
@@ -133,7 +133,7 @@ These are in [`frontend/src/app/areas`](../SoftwareSolution/frontend/src/app/are
 **Try:** which of the things it starts are ours, and which stand in for something somebody else runs? Now start `VendorManagement` by itself, without Aspire. What does it
 need to be told?
 
-**Compare:** [What's yours, and what's a stand-in](guides/what-it-runs-on.md)
+**Compare:** [What's yours, and what's a stand-in](../guides/what-it-runs-on.md)
 
 ### 14. "Is that a unit test or an integration test?"
 
@@ -141,7 +141,7 @@ need to be told?
 
 **Try:** forget the names. For each, what did we replace inside our own code? What does it reach that we don't run? Which of them would you let stop a release?
 
-**Compare:** [What a test is for](guides/what-a-test-is-for.md)
+**Compare:** [What a test is for](../guides/what-a-test-is-for.md)
 
 ## One that isn't here
 
