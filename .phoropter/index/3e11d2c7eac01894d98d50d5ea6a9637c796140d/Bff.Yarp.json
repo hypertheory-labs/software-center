@@ -1,0 +1,1428 @@
+{
+ "indexer": "phoropter-index-roslyn",
+ "version": "0.1.0 (Microsoft.CodeAnalysis.CSharp 5.6.0-2.26263.10)",
+ "scheme": "roslyn",
+ "package": "Bff.Yarp",
+ "definitions": {
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Catalog/CatalogChanged#": [
+   "SoftwareSolution/Bff.Yarp/Catalog/CatalogItems.cs",
+   55,
+   55
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Catalog/CatalogChanged#ItemId.": [
+   "SoftwareSolution/Bff.Yarp/Catalog/CatalogItems.cs",
+   55,
+   55
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Catalog/CatalogChanged#Version.": [
+   "SoftwareSolution/Bff.Yarp/Catalog/CatalogItems.cs",
+   55,
+   55
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Catalog/CatalogChanged#`.ctor`().": [
+   "SoftwareSolution/Bff.Yarp/Catalog/CatalogItems.cs",
+   55,
+   55
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Catalog/CatalogEndpoints#": [
+   "SoftwareSolution/Bff.Yarp/Catalog/CatalogItems.cs",
+   61,
+   81
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Catalog/CatalogEndpoints#Approved().": [
+   "SoftwareSolution/Bff.Yarp/Catalog/CatalogItems.cs",
+   64,
+   67
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Catalog/CatalogEndpoints#Proposed().": [
+   "SoftwareSolution/Bff.Yarp/Catalog/CatalogItems.cs",
+   70,
+   73
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Catalog/CatalogEndpoints#With().": [
+   "SoftwareSolution/Bff.Yarp/Catalog/CatalogItems.cs",
+   75,
+   80
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Catalog/CatalogItemSummaryHandler#": [
+   "SoftwareSolution/Bff.Yarp/Catalog/CatalogItems.cs",
+   23,
+   53
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Catalog/CatalogItemSummaryHandler#Configure().": [
+   "SoftwareSolution/Bff.Yarp/Catalog/CatalogItems.cs",
+   26,
+   26
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Catalog/CatalogItemSummaryHandler#Handle().": [
+   "SoftwareSolution/Bff.Yarp/Catalog/CatalogItems.cs",
+   28,
+   52
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Catalog/CatalogItemView#": [
+   "SoftwareSolution/Bff.Yarp/Catalog/CatalogItems.cs",
+   57,
+   57
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Catalog/CatalogItemView#Description.": [
+   "SoftwareSolution/Bff.Yarp/Catalog/CatalogItems.cs",
+   57,
+   57
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Catalog/CatalogItemView#Id.": [
+   "SoftwareSolution/Bff.Yarp/Catalog/CatalogItems.cs",
+   57,
+   57
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Catalog/CatalogItemView#Name.": [
+   "SoftwareSolution/Bff.Yarp/Catalog/CatalogItems.cs",
+   57,
+   57
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Catalog/CatalogItemView#Release.": [
+   "SoftwareSolution/Bff.Yarp/Catalog/CatalogItems.cs",
+   57,
+   57
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Catalog/CatalogItemView#VendorId.": [
+   "SoftwareSolution/Bff.Yarp/Catalog/CatalogItems.cs",
+   57,
+   57
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Catalog/CatalogItemView#`.ctor`().": [
+   "SoftwareSolution/Bff.Yarp/Catalog/CatalogItems.cs",
+   57,
+   57
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Catalog/ListedItem#": [
+   "SoftwareSolution/Bff.Yarp/Catalog/CatalogItems.cs",
+   20,
+   20
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Catalog/ListedItem#Description.": [
+   "SoftwareSolution/Bff.Yarp/Catalog/CatalogItems.cs",
+   20,
+   20
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Catalog/ListedItem#Id.": [
+   "SoftwareSolution/Bff.Yarp/Catalog/CatalogItems.cs",
+   20,
+   20
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Catalog/ListedItem#Name.": [
+   "SoftwareSolution/Bff.Yarp/Catalog/CatalogItems.cs",
+   20,
+   20
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Catalog/ListedItem#Release.": [
+   "SoftwareSolution/Bff.Yarp/Catalog/CatalogItems.cs",
+   20,
+   20
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Catalog/ListedItem#Status.": [
+   "SoftwareSolution/Bff.Yarp/Catalog/CatalogItems.cs",
+   20,
+   20
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Catalog/ListedItem#VendorId.": [
+   "SoftwareSolution/Bff.Yarp/Catalog/CatalogItems.cs",
+   20,
+   20
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Catalog/ListedItem#`.ctor`().": [
+   "SoftwareSolution/Bff.Yarp/Catalog/CatalogItems.cs",
+   20,
+   20
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Endpoints/User/BffUserApiExtensions#": [
+   "SoftwareSolution/Bff.Yarp/Endpoints/User/UserApiExtensions.cs",
+   5,
+   35
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Endpoints/User/BffUserApiExtensions#MapBffUserApi().": [
+   "SoftwareSolution/Bff.Yarp/Endpoints/User/UserApiExtensions.cs",
+   9,
+   33
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Endpoints/User/Operations/GetLogin#": [
+   "SoftwareSolution/Bff.Yarp/Endpoints/User/Operations/GetLogin.cs",
+   8,
+   14
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Endpoints/User/Operations/GetLogin#Handle().": [
+   "SoftwareSolution/Bff.Yarp/Endpoints/User/Operations/GetLogin.cs",
+   10,
+   13
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Endpoints/User/Operations/PostLogout#": [
+   "SoftwareSolution/Bff.Yarp/Endpoints/User/Operations/PostLogout.cs",
+   11,
+   25
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Endpoints/User/Operations/PostLogout#Handle().": [
+   "SoftwareSolution/Bff.Yarp/Endpoints/User/Operations/PostLogout.cs",
+   17,
+   24
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Endpoints/User/Operations/UserGet#": [
+   "SoftwareSolution/Bff.Yarp/Endpoints/User/Operations/UserGet.cs",
+   6,
+   27
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Endpoints/User/Operations/UserGet#Handle().": [
+   "SoftwareSolution/Bff.Yarp/Endpoints/User/Operations/UserGet.cs",
+   8,
+   26
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Endpoints/User/ReadModels/User#": [
+   "SoftwareSolution/Bff.Yarp/Endpoints/User/ReadModels/User.cs",
+   3,
+   8
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Endpoints/User/ReadModels/User#Claims.": [
+   "SoftwareSolution/Bff.Yarp/Endpoints/User/ReadModels/User.cs",
+   7,
+   7
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Endpoints/User/ReadModels/User#IsAuthenticated.": [
+   "SoftwareSolution/Bff.Yarp/Endpoints/User/ReadModels/User.cs",
+   5,
+   5
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Endpoints/User/ReadModels/User#Name.": [
+   "SoftwareSolution/Bff.Yarp/Endpoints/User/ReadModels/User.cs",
+   6,
+   6
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Endpoints/User/ReadModels/UserClaim#": [
+   "SoftwareSolution/Bff.Yarp/Endpoints/User/ReadModels/User.cs",
+   10,
+   14
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Endpoints/User/ReadModels/UserClaim#Type.": [
+   "SoftwareSolution/Bff.Yarp/Endpoints/User/ReadModels/User.cs",
+   12,
+   12
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Endpoints/User/ReadModels/UserClaim#Value.": [
+   "SoftwareSolution/Bff.Yarp/Endpoints/User/ReadModels/User.cs",
+   13,
+   13
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Extensions/AuthExtensions#": [
+   "SoftwareSolution/Bff.Yarp/Extensions/Auth.cs",
+   7,
+   50
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Extensions/AuthExtensions#AddAuthenticationSchemes().": [
+   "SoftwareSolution/Bff.Yarp/Extensions/Auth.cs",
+   11,
+   48
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Extensions/Policies#": [
+   "SoftwareSolution/Bff.Yarp/Extensions/Policies.cs",
+   3,
+   26
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Extensions/Policies#AddPolicies().": [
+   "SoftwareSolution/Bff.Yarp/Extensions/Policies.cs",
+   16,
+   24
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Extensions/Policies#ManagesVendors.": [
+   "SoftwareSolution/Bff.Yarp/Extensions/Policies.cs",
+   6,
+   6
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Extensions/Policies#ProposesItems.": [
+   "SoftwareSolution/Bff.Yarp/Extensions/Policies.cs",
+   9,
+   9
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Extensions/Policies#ReviewsItems.": [
+   "SoftwareSolution/Bff.Yarp/Extensions/Policies.cs",
+   12,
+   12
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Extensions/Transforms/AddBearerTokenToHeadersTransform#": [
+   "SoftwareSolution/Bff.Yarp/Extensions/Transforms/AddBearerTokenToHeadersTransform.cs",
+   7,
+   33
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Extensions/Transforms/AddBearerTokenToHeadersTransform#ApplyAsync().": [
+   "SoftwareSolution/Bff.Yarp/Extensions/Transforms/AddBearerTokenToHeadersTransform.cs",
+   10,
+   32
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Extensions/Transforms/AddBearerTokenToHeadersTransform#`.ctor`().": [
+   "SoftwareSolution/Bff.Yarp/Extensions/Transforms/AddBearerTokenToHeadersTransform.cs",
+   7,
+   7
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Extensions/YarpExtensions#": [
+   "SoftwareSolution/Bff.Yarp/Extensions/Yarp.cs",
+   8,
+   51
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Extensions/YarpExtensions#AddBffYarpReverseProxy().": [
+   "SoftwareSolution/Bff.Yarp/Extensions/Yarp.cs",
+   12,
+   36
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Extensions/YarpExtensions#BuildRedirectUrl().": [
+   "SoftwareSolution/Bff.Yarp/Extensions/Yarp.cs",
+   45,
+   49
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/AddVendor#": [
+   "SoftwareSolution/Bff.Yarp/Intents/AddVendor.cs",
+   25,
+   25
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/AddVendor#ListVersion.": [
+   "SoftwareSolution/Bff.Yarp/Intents/AddVendor.cs",
+   25,
+   25
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/AddVendor#Name.": [
+   "SoftwareSolution/Bff.Yarp/Intents/AddVendor.cs",
+   25,
+   25
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/AddVendor#Poc.": [
+   "SoftwareSolution/Bff.Yarp/Intents/AddVendor.cs",
+   25,
+   25
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/AddVendor#Url.": [
+   "SoftwareSolution/Bff.Yarp/Intents/AddVendor.cs",
+   25,
+   25
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/AddVendor#`.ctor`().": [
+   "SoftwareSolution/Bff.Yarp/Intents/AddVendor.cs",
+   25,
+   25
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/AddVendorAnswerHandler#": [
+   "SoftwareSolution/Bff.Yarp/Intents/AddVendor.cs",
+   95,
+   130
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/AddVendorAnswerHandler#Configure().": [
+   "SoftwareSolution/Bff.Yarp/Intents/AddVendor.cs",
+   98,
+   98
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/AddVendorAnswerHandler#Handle().": [
+   "SoftwareSolution/Bff.Yarp/Intents/AddVendor.cs",
+   100,
+   106
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/AddVendorAnswerHandler#Handle(+1).": [
+   "SoftwareSolution/Bff.Yarp/Intents/AddVendor.cs",
+   108,
+   114
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/AddVendorAnswerHandler#Say().": [
+   "SoftwareSolution/Bff.Yarp/Intents/AddVendor.cs",
+   119,
+   129
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/AddVendorAnswerHandler#Waiting().": [
+   "SoftwareSolution/Bff.Yarp/Intents/AddVendor.cs",
+   117,
+   117
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/AddVendorEndpoint#": [
+   "SoftwareSolution/Bff.Yarp/Intents/AddVendor.cs",
+   34,
+   92
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/AddVendorEndpoint#AlreadyListed().": [
+   "SoftwareSolution/Bff.Yarp/Intents/AddVendor.cs",
+   87,
+   89
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/AddVendorEndpoint#Command().": [
+   "SoftwareSolution/Bff.Yarp/Intents/AddVendor.cs",
+   82,
+   83
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/AddVendorEndpoint#Kind.": [
+   "SoftwareSolution/Bff.Yarp/Intents/AddVendor.cs",
+   36,
+   36
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/AddVendorEndpoint#OnException().": [
+   "SoftwareSolution/Bff.Yarp/Intents/AddVendor.cs",
+   85,
+   85
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/AddVendorEndpoint#Only().": [
+   "SoftwareSolution/Bff.Yarp/Intents/AddVendor.cs",
+   91,
+   91
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/AddVendorEndpoint#Post().": [
+   "SoftwareSolution/Bff.Yarp/Intents/AddVendor.cs",
+   38,
+   80
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/AnswerPatience#": [
+   "SoftwareSolution/Bff.Yarp/Intents/Unanswered.cs",
+   18,
+   27
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/AnswerPatience#Ask().": [
+   "SoftwareSolution/Bff.Yarp/Intents/Unanswered.cs",
+   21,
+   26
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/AnswerPatience#Value.": [
+   "SoftwareSolution/Bff.Yarp/Intents/Unanswered.cs",
+   18,
+   18
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/AnswerPatience#`.ctor`().": [
+   "SoftwareSolution/Bff.Yarp/Intents/Unanswered.cs",
+   18,
+   18
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/Asked#": [
+   "SoftwareSolution/Bff.Yarp/Intents/Asked.cs",
+   11,
+   45
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/Asked#Answer.": [
+   "SoftwareSolution/Bff.Yarp/Intents/Asked.cs",
+   11,
+   11
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/Asked#AtTheSameInstant.": [
+   "SoftwareSolution/Bff.Yarp/Intents/Asked.cs",
+   37,
+   41
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/Asked#Check().": [
+   "SoftwareSolution/Bff.Yarp/Intents/Asked.cs",
+   13,
+   29
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/Asked#Id.": [
+   "SoftwareSolution/Bff.Yarp/Intents/Asked.cs",
+   11,
+   11
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/Asked#Invalid().": [
+   "SoftwareSolution/Bff.Yarp/Intents/Asked.cs",
+   43,
+   44
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/Asked#Json.": [
+   "SoftwareSolution/Bff.Yarp/Intents/Asked.cs",
+   11,
+   11
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/Asked#UserId.": [
+   "SoftwareSolution/Bff.Yarp/Intents/Asked.cs",
+   11,
+   11
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/Asked#`.ctor`().": [
+   "SoftwareSolution/Bff.Yarp/Intents/Asked.cs",
+   11,
+   11
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/CatalogAnswerHandler#": [
+   "SoftwareSolution/Bff.Yarp/Intents/CatalogIntents.cs",
+   124,
+   163
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/CatalogAnswerHandler#Configure().": [
+   "SoftwareSolution/Bff.Yarp/Intents/CatalogIntents.cs",
+   127,
+   127
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/CatalogAnswerHandler#Handle().": [
+   "SoftwareSolution/Bff.Yarp/Intents/CatalogIntents.cs",
+   129,
+   137
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/CatalogAnswerHandler#Handle(+1).": [
+   "SoftwareSolution/Bff.Yarp/Intents/CatalogIntents.cs",
+   139,
+   145
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/CatalogAnswerHandler#Say().": [
+   "SoftwareSolution/Bff.Yarp/Intents/CatalogIntents.cs",
+   150,
+   162
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/CatalogAnswerHandler#Waiting().": [
+   "SoftwareSolution/Bff.Yarp/Intents/CatalogIntents.cs",
+   148,
+   148
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/Intent#": [
+   "SoftwareSolution/Bff.Yarp/Intents/Intent.cs",
+   30,
+   59
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/Intent#Apply().": [
+   "SoftwareSolution/Bff.Yarp/Intents/Intent.cs",
+   50,
+   50
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/Intent#Apply(+1).": [
+   "SoftwareSolution/Bff.Yarp/Intents/Intent.cs",
+   52,
+   52
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/Intent#Apply(+2).": [
+   "SoftwareSolution/Bff.Yarp/Intents/Intent.cs",
+   54,
+   55
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/Intent#Apply(+3).": [
+   "SoftwareSolution/Bff.Yarp/Intents/Intent.cs",
+   57,
+   58
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/Intent#Ask.": [
+   "SoftwareSolution/Bff.Yarp/Intents/Intent.cs",
+   36,
+   36
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/Intent#Create().": [
+   "SoftwareSolution/Bff.Yarp/Intents/Intent.cs",
+   45,
+   48
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/Intent#DecidedAt.": [
+   "SoftwareSolution/Bff.Yarp/Intents/Intent.cs",
+   42,
+   42
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/Intent#Existing.": [
+   "SoftwareSolution/Bff.Yarp/Intents/Intent.cs",
+   40,
+   40
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/Intent#Id.": [
+   "SoftwareSolution/Bff.Yarp/Intents/Intent.cs",
+   32,
+   32
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/Intent#Kind.": [
+   "SoftwareSolution/Bff.Yarp/Intents/Intent.cs",
+   35,
+   35
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/Intent#LateSince.": [
+   "SoftwareSolution/Bff.Yarp/Intents/Intent.cs",
+   43,
+   43
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/Intent#Made.": [
+   "SoftwareSolution/Bff.Yarp/Intents/Intent.cs",
+   39,
+   39
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/Intent#Reason.": [
+   "SoftwareSolution/Bff.Yarp/Intents/Intent.cs",
+   38,
+   38
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/Intent#RequestedAt.": [
+   "SoftwareSolution/Bff.Yarp/Intents/Intent.cs",
+   41,
+   41
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/Intent#Status.": [
+   "SoftwareSolution/Bff.Yarp/Intents/Intent.cs",
+   37,
+   37
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/Intent#UserId.": [
+   "SoftwareSolution/Bff.Yarp/Intents/Intent.cs",
+   34,
+   34
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/Intent#Version.": [
+   "SoftwareSolution/Bff.Yarp/Intents/Intent.cs",
+   33,
+   33
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/IntentAccepted#": [
+   "SoftwareSolution/Bff.Yarp/Intents/Intent.cs",
+   10,
+   10
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/IntentAccepted#DecidedAt.": [
+   "SoftwareSolution/Bff.Yarp/Intents/Intent.cs",
+   10,
+   10
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/IntentAccepted#IntentId.": [
+   "SoftwareSolution/Bff.Yarp/Intents/Intent.cs",
+   10,
+   10
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/IntentAccepted#Made.": [
+   "SoftwareSolution/Bff.Yarp/Intents/Intent.cs",
+   10,
+   10
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/IntentAccepted#`.ctor`().": [
+   "SoftwareSolution/Bff.Yarp/Intents/Intent.cs",
+   10,
+   10
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/IntentDeclined#": [
+   "SoftwareSolution/Bff.Yarp/Intents/Intent.cs",
+   14,
+   14
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/IntentDeclined#DecidedAt.": [
+   "SoftwareSolution/Bff.Yarp/Intents/Intent.cs",
+   14,
+   14
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/IntentDeclined#Existing.": [
+   "SoftwareSolution/Bff.Yarp/Intents/Intent.cs",
+   14,
+   14
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/IntentDeclined#IntentId.": [
+   "SoftwareSolution/Bff.Yarp/Intents/Intent.cs",
+   14,
+   14
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/IntentDeclined#Reason.": [
+   "SoftwareSolution/Bff.Yarp/Intents/Intent.cs",
+   14,
+   14
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/IntentDeclined#`.ctor`().": [
+   "SoftwareSolution/Bff.Yarp/Intents/Intent.cs",
+   14,
+   14
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/IntentEndpoints#": [
+   "SoftwareSolution/Bff.Yarp/Intents/IntentEndpoints.cs",
+   33,
+   58
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/IntentEndpoints#Get().": [
+   "SoftwareSolution/Bff.Yarp/Intents/IntentEndpoints.cs",
+   36,
+   42
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/IntentEndpoints#List().": [
+   "SoftwareSolution/Bff.Yarp/Intents/IntentEndpoints.cs",
+   46,
+   57
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/IntentLate#": [
+   "SoftwareSolution/Bff.Yarp/Intents/Intent.cs",
+   17,
+   17
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/IntentLate#IntentId.": [
+   "SoftwareSolution/Bff.Yarp/Intents/Intent.cs",
+   17,
+   17
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/IntentLate#Since.": [
+   "SoftwareSolution/Bff.Yarp/Intents/Intent.cs",
+   17,
+   17
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/IntentLate#`.ctor`().": [
+   "SoftwareSolution/Bff.Yarp/Intents/Intent.cs",
+   17,
+   17
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/IntentNotLate#": [
+   "SoftwareSolution/Bff.Yarp/Intents/Intent.cs",
+   20,
+   20
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/IntentNotLate#IntentId.": [
+   "SoftwareSolution/Bff.Yarp/Intents/Intent.cs",
+   20,
+   20
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/IntentNotLate#`.ctor`().": [
+   "SoftwareSolution/Bff.Yarp/Intents/Intent.cs",
+   20,
+   20
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/IntentRequested#": [
+   "SoftwareSolution/Bff.Yarp/Intents/Intent.cs",
+   7,
+   7
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/IntentRequested#Ask.": [
+   "SoftwareSolution/Bff.Yarp/Intents/Intent.cs",
+   7,
+   7
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/IntentRequested#IntentId.": [
+   "SoftwareSolution/Bff.Yarp/Intents/Intent.cs",
+   7,
+   7
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/IntentRequested#Kind.": [
+   "SoftwareSolution/Bff.Yarp/Intents/Intent.cs",
+   7,
+   7
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/IntentRequested#RequestedAt.": [
+   "SoftwareSolution/Bff.Yarp/Intents/Intent.cs",
+   7,
+   7
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/IntentRequested#UserId.": [
+   "SoftwareSolution/Bff.Yarp/Intents/Intent.cs",
+   7,
+   7
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/IntentRequested#`.ctor`().": [
+   "SoftwareSolution/Bff.Yarp/Intents/Intent.cs",
+   7,
+   7
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/IntentStatus#": [
+   "SoftwareSolution/Bff.Yarp/Intents/Intent.cs",
+   22,
+   22
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/IntentStatus#Accepted.": [
+   "SoftwareSolution/Bff.Yarp/Intents/Intent.cs",
+   22,
+   22
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/IntentStatus#Declined.": [
+   "SoftwareSolution/Bff.Yarp/Intents/Intent.cs",
+   22,
+   22
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/IntentStatus#Pending.": [
+   "SoftwareSolution/Bff.Yarp/Intents/Intent.cs",
+   22,
+   22
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/IntentView#": [
+   "SoftwareSolution/Bff.Yarp/Intents/IntentEndpoints.cs",
+   13,
+   27
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/IntentView#Ask.": [
+   "SoftwareSolution/Bff.Yarp/Intents/IntentEndpoints.cs",
+   14,
+   14
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/IntentView#Changed().": [
+   "SoftwareSolution/Bff.Yarp/Intents/IntentEndpoints.cs",
+   26,
+   26
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/IntentView#Decided().": [
+   "SoftwareSolution/Bff.Yarp/Intents/IntentEndpoints.cs",
+   22,
+   22
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/IntentView#DecidedAt.": [
+   "SoftwareSolution/Bff.Yarp/Intents/IntentEndpoints.cs",
+   15,
+   15
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/IntentView#Existing.": [
+   "SoftwareSolution/Bff.Yarp/Intents/IntentEndpoints.cs",
+   14,
+   14
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/IntentView#Id.": [
+   "SoftwareSolution/Bff.Yarp/Intents/IntentEndpoints.cs",
+   14,
+   14
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/IntentView#Kind.": [
+   "SoftwareSolution/Bff.Yarp/Intents/IntentEndpoints.cs",
+   14,
+   14
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/IntentView#Late.": [
+   "SoftwareSolution/Bff.Yarp/Intents/IntentEndpoints.cs",
+   15,
+   15
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/IntentView#Made.": [
+   "SoftwareSolution/Bff.Yarp/Intents/IntentEndpoints.cs",
+   14,
+   14
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/IntentView#Of().": [
+   "SoftwareSolution/Bff.Yarp/Intents/IntentEndpoints.cs",
+   17,
+   19
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/IntentView#Reason.": [
+   "SoftwareSolution/Bff.Yarp/Intents/IntentEndpoints.cs",
+   14,
+   14
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/IntentView#RequestedAt.": [
+   "SoftwareSolution/Bff.Yarp/Intents/IntentEndpoints.cs",
+   15,
+   15
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/IntentView#Status.": [
+   "SoftwareSolution/Bff.Yarp/Intents/IntentEndpoints.cs",
+   14,
+   14
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/IntentView#`.ctor`().": [
+   "SoftwareSolution/Bff.Yarp/Intents/IntentEndpoints.cs",
+   13,
+   15
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/ProposeItemAsk#": [
+   "SoftwareSolution/Bff.Yarp/Intents/CatalogIntents.cs",
+   19,
+   19
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/ProposeItemAsk#Description.": [
+   "SoftwareSolution/Bff.Yarp/Intents/CatalogIntents.cs",
+   19,
+   19
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/ProposeItemAsk#Name.": [
+   "SoftwareSolution/Bff.Yarp/Intents/CatalogIntents.cs",
+   19,
+   19
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/ProposeItemAsk#Release.": [
+   "SoftwareSolution/Bff.Yarp/Intents/CatalogIntents.cs",
+   19,
+   19
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/ProposeItemAsk#VendorId.": [
+   "SoftwareSolution/Bff.Yarp/Intents/CatalogIntents.cs",
+   19,
+   19
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/ProposeItemAsk#`.ctor`().": [
+   "SoftwareSolution/Bff.Yarp/Intents/CatalogIntents.cs",
+   19,
+   19
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/ProposeItemEndpoint#": [
+   "SoftwareSolution/Bff.Yarp/Intents/CatalogIntents.cs",
+   30,
+   63
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/ProposeItemEndpoint#Command().": [
+   "SoftwareSolution/Bff.Yarp/Intents/CatalogIntents.cs",
+   56,
+   57
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/ProposeItemEndpoint#Invalid().": [
+   "SoftwareSolution/Bff.Yarp/Intents/CatalogIntents.cs",
+   61,
+   62
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/ProposeItemEndpoint#Kind.": [
+   "SoftwareSolution/Bff.Yarp/Intents/CatalogIntents.cs",
+   32,
+   32
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/ProposeItemEndpoint#OnException().": [
+   "SoftwareSolution/Bff.Yarp/Intents/CatalogIntents.cs",
+   59,
+   59
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/ProposeItemEndpoint#Post().": [
+   "SoftwareSolution/Bff.Yarp/Intents/CatalogIntents.cs",
+   34,
+   54
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/RemoveVendorAnswerHandler#": [
+   "SoftwareSolution/Bff.Yarp/Intents/RemoveVendor.cs",
+   52,
+   88
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/RemoveVendorAnswerHandler#Configure().": [
+   "SoftwareSolution/Bff.Yarp/Intents/RemoveVendor.cs",
+   55,
+   55
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/RemoveVendorAnswerHandler#Handle().": [
+   "SoftwareSolution/Bff.Yarp/Intents/RemoveVendor.cs",
+   57,
+   63
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/RemoveVendorAnswerHandler#Handle(+1).": [
+   "SoftwareSolution/Bff.Yarp/Intents/RemoveVendor.cs",
+   65,
+   71
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/RemoveVendorAnswerHandler#Say().": [
+   "SoftwareSolution/Bff.Yarp/Intents/RemoveVendor.cs",
+   76,
+   87
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/RemoveVendorAnswerHandler#Waiting().": [
+   "SoftwareSolution/Bff.Yarp/Intents/RemoveVendor.cs",
+   74,
+   74
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/RemoveVendorAsk#": [
+   "SoftwareSolution/Bff.Yarp/Intents/RemoveVendor.cs",
+   18,
+   18
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/RemoveVendorAsk#Name.": [
+   "SoftwareSolution/Bff.Yarp/Intents/RemoveVendor.cs",
+   18,
+   18
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/RemoveVendorAsk#VendorId.": [
+   "SoftwareSolution/Bff.Yarp/Intents/RemoveVendor.cs",
+   18,
+   18
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/RemoveVendorAsk#`.ctor`().": [
+   "SoftwareSolution/Bff.Yarp/Intents/RemoveVendor.cs",
+   18,
+   18
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/RemoveVendorEndpoint#": [
+   "SoftwareSolution/Bff.Yarp/Intents/RemoveVendor.cs",
+   25,
+   49
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/RemoveVendorEndpoint#Command().": [
+   "SoftwareSolution/Bff.Yarp/Intents/RemoveVendor.cs",
+   45,
+   46
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/RemoveVendorEndpoint#Kind.": [
+   "SoftwareSolution/Bff.Yarp/Intents/RemoveVendor.cs",
+   27,
+   27
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/RemoveVendorEndpoint#OnException().": [
+   "SoftwareSolution/Bff.Yarp/Intents/RemoveVendor.cs",
+   48,
+   48
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/RemoveVendorEndpoint#Post().": [
+   "SoftwareSolution/Bff.Yarp/Intents/RemoveVendor.cs",
+   29,
+   43
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/RetireItemAsk#": [
+   "SoftwareSolution/Bff.Yarp/Intents/CatalogIntents.cs",
+   95,
+   95
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/RetireItemAsk#ItemId.": [
+   "SoftwareSolution/Bff.Yarp/Intents/CatalogIntents.cs",
+   95,
+   95
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/RetireItemAsk#Name.": [
+   "SoftwareSolution/Bff.Yarp/Intents/CatalogIntents.cs",
+   95,
+   95
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/RetireItemAsk#`.ctor`().": [
+   "SoftwareSolution/Bff.Yarp/Intents/CatalogIntents.cs",
+   95,
+   95
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/RetireItemEndpoint#": [
+   "SoftwareSolution/Bff.Yarp/Intents/CatalogIntents.cs",
+   97,
+   121
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/RetireItemEndpoint#Command().": [
+   "SoftwareSolution/Bff.Yarp/Intents/CatalogIntents.cs",
+   117,
+   118
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/RetireItemEndpoint#Kind.": [
+   "SoftwareSolution/Bff.Yarp/Intents/CatalogIntents.cs",
+   99,
+   99
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/RetireItemEndpoint#OnException().": [
+   "SoftwareSolution/Bff.Yarp/Intents/CatalogIntents.cs",
+   120,
+   120
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/RetireItemEndpoint#Post().": [
+   "SoftwareSolution/Bff.Yarp/Intents/CatalogIntents.cs",
+   101,
+   115
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/ReviewItemAsk#": [
+   "SoftwareSolution/Bff.Yarp/Intents/CatalogIntents.cs",
+   27,
+   27
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/ReviewItemAsk#Approve.": [
+   "SoftwareSolution/Bff.Yarp/Intents/CatalogIntents.cs",
+   27,
+   27
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/ReviewItemAsk#ItemId.": [
+   "SoftwareSolution/Bff.Yarp/Intents/CatalogIntents.cs",
+   27,
+   27
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/ReviewItemAsk#Name.": [
+   "SoftwareSolution/Bff.Yarp/Intents/CatalogIntents.cs",
+   27,
+   27
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/ReviewItemAsk#Reason.": [
+   "SoftwareSolution/Bff.Yarp/Intents/CatalogIntents.cs",
+   27,
+   27
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/ReviewItemAsk#`.ctor`().": [
+   "SoftwareSolution/Bff.Yarp/Intents/CatalogIntents.cs",
+   27,
+   27
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/ReviewItemEndpoint#": [
+   "SoftwareSolution/Bff.Yarp/Intents/CatalogIntents.cs",
+   66,
+   93
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/ReviewItemEndpoint#Command().": [
+   "SoftwareSolution/Bff.Yarp/Intents/CatalogIntents.cs",
+   89,
+   90
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/ReviewItemEndpoint#Kind.": [
+   "SoftwareSolution/Bff.Yarp/Intents/CatalogIntents.cs",
+   68,
+   68
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/ReviewItemEndpoint#OnException().": [
+   "SoftwareSolution/Bff.Yarp/Intents/CatalogIntents.cs",
+   92,
+   92
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/ReviewItemEndpoint#Post().": [
+   "SoftwareSolution/Bff.Yarp/Intents/CatalogIntents.cs",
+   70,
+   87
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/StillWaiting#": [
+   "SoftwareSolution/Bff.Yarp/Intents/Unanswered.cs",
+   14,
+   14
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/StillWaiting#AskedAgain.": [
+   "SoftwareSolution/Bff.Yarp/Intents/Unanswered.cs",
+   14,
+   14
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/StillWaiting#IntentId.": [
+   "SoftwareSolution/Bff.Yarp/Intents/Unanswered.cs",
+   14,
+   14
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/StillWaiting#`.ctor`().": [
+   "SoftwareSolution/Bff.Yarp/Intents/Unanswered.cs",
+   14,
+   14
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/StillWaitingHandler#": [
+   "SoftwareSolution/Bff.Yarp/Intents/Unanswered.cs",
+   35,
+   77
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/StillWaitingHandler#Ask().": [
+   "SoftwareSolution/Bff.Yarp/Intents/Unanswered.cs",
+   76,
+   76
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/StillWaitingHandler#CommandFor().": [
+   "SoftwareSolution/Bff.Yarp/Intents/Unanswered.cs",
+   66,
+   74
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/StillWaitingHandler#Configure().": [
+   "SoftwareSolution/Bff.Yarp/Intents/Unanswered.cs",
+   38,
+   38
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/StillWaitingHandler#Handle().": [
+   "SoftwareSolution/Bff.Yarp/Intents/Unanswered.cs",
+   44,
+   64
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Intents/StillWaitingHandler#LoadAsync().": [
+   "SoftwareSolution/Bff.Yarp/Intents/Unanswered.cs",
+   41,
+   42
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Streaming/BrowserEvent#": [
+   "SoftwareSolution/Bff.Yarp/Streaming/BrowserEvent.cs",
+   12,
+   28
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Streaming/BrowserEvent#Data.": [
+   "SoftwareSolution/Bff.Yarp/Streaming/BrowserEvent.cs",
+   22,
+   22
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Streaming/BrowserEvent#For().": [
+   "SoftwareSolution/Bff.Yarp/Streaming/BrowserEvent.cs",
+   24,
+   24
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Streaming/BrowserEvent#ForEveryone().": [
+   "SoftwareSolution/Bff.Yarp/Streaming/BrowserEvent.cs",
+   27,
+   27
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Streaming/BrowserEvent#To.": [
+   "SoftwareSolution/Bff.Yarp/Streaming/BrowserEvent.cs",
+   17,
+   17
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Streaming/BrowserEvent#Type.": [
+   "SoftwareSolution/Bff.Yarp/Streaming/BrowserEvent.cs",
+   20,
+   20
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Streaming/BrowserEvent#`.ctor`().": [
+   "SoftwareSolution/Bff.Yarp/Streaming/BrowserEvent.cs",
+   14,
+   14
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Streaming/BrowserEventHandler#": [
+   "SoftwareSolution/Bff.Yarp/Streaming/BrowserEvent.cs",
+   30,
+   33
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Streaming/BrowserEventHandler#Handle().": [
+   "SoftwareSolution/Bff.Yarp/Streaming/BrowserEvent.cs",
+   32,
+   32
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Streaming/BrowserStreams#": [
+   "SoftwareSolution/Bff.Yarp/Streaming/BrowserStreams.cs",
+   18,
+   87
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Streaming/BrowserStreams#Capacity.": [
+   "SoftwareSolution/Bff.Yarp/Streaming/BrowserStreams.cs",
+   21,
+   21
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Streaming/BrowserStreams#End().": [
+   "SoftwareSolution/Bff.Yarp/Streaming/BrowserStreams.cs",
+   69,
+   73
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Streaming/BrowserStreams#Heartbeat.": [
+   "SoftwareSolution/Bff.Yarp/Streaming/BrowserStreams.cs",
+   24,
+   24
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Streaming/BrowserStreams#Offer().": [
+   "SoftwareSolution/Bff.Yarp/Streaming/BrowserStreams.cs",
+   83,
+   86
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Streaming/BrowserStreams#Open().": [
+   "SoftwareSolution/Bff.Yarp/Streaming/BrowserStreams.cs",
+   33,
+   55
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Streaming/BrowserStreams#Send().": [
+   "SoftwareSolution/Bff.Yarp/Streaming/BrowserStreams.cs",
+   57,
+   62
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Streaming/BrowserStreams#Until().": [
+   "SoftwareSolution/Bff.Yarp/Streaming/BrowserStreams.cs",
+   75,
+   80
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Streaming/BrowserStreams#_open.": [
+   "SoftwareSolution/Bff.Yarp/Streaming/BrowserStreams.cs",
+   28,
+   28
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Streaming/BrowserStreams#`.ctor`().": [
+   "SoftwareSolution/Bff.Yarp/Streaming/BrowserStreams.cs",
+   18,
+   18
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Streaming/EventsEndpoint#": [
+   "SoftwareSolution/Bff.Yarp/Streaming/EventsEndpoint.cs",
+   7,
+   22
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Streaming/EventsEndpoint#MapBrowserEvents().": [
+   "SoftwareSolution/Bff.Yarp/Streaming/EventsEndpoint.cs",
+   15,
+   18
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Streaming/EventsEndpoint#SignedInUntil().": [
+   "SoftwareSolution/Bff.Yarp/Streaming/EventsEndpoint.cs",
+   20,
+   21
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Vendors/ListedVendor#": [
+   "SoftwareSolution/Bff.Yarp/Vendors/VendorList.cs",
+   23,
+   23
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Vendors/ListedVendor#CanBePaid.": [
+   "SoftwareSolution/Bff.Yarp/Vendors/VendorList.cs",
+   23,
+   23
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Vendors/ListedVendor#Domain.": [
+   "SoftwareSolution/Bff.Yarp/Vendors/VendorList.cs",
+   23,
+   23
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Vendors/ListedVendor#Id.": [
+   "SoftwareSolution/Bff.Yarp/Vendors/VendorList.cs",
+   23,
+   23
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Vendors/ListedVendor#Name.": [
+   "SoftwareSolution/Bff.Yarp/Vendors/VendorList.cs",
+   23,
+   23
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Vendors/ListedVendor#Since.": [
+   "SoftwareSolution/Bff.Yarp/Vendors/VendorList.cs",
+   23,
+   23
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Vendors/ListedVendor#Url.": [
+   "SoftwareSolution/Bff.Yarp/Vendors/VendorList.cs",
+   23,
+   23
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Vendors/ListedVendor#`.ctor`().": [
+   "SoftwareSolution/Bff.Yarp/Vendors/VendorList.cs",
+   23,
+   23
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Vendors/VendorBecamePayable#": [
+   "SoftwareSolution/Bff.Yarp/Vendors/VendorList.cs",
+   17,
+   17
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Vendors/VendorBecamePayable#VendorId.": [
+   "SoftwareSolution/Bff.Yarp/Vendors/VendorList.cs",
+   17,
+   17
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Vendors/VendorBecamePayable#`.ctor`().": [
+   "SoftwareSolution/Bff.Yarp/Vendors/VendorList.cs",
+   17,
+   17
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Vendors/VendorEndpoints#": [
+   "SoftwareSolution/Bff.Yarp/Vendors/VendorEndpoints.cs",
+   11,
+   20
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Vendors/VendorEndpoints#List().": [
+   "SoftwareSolution/Bff.Yarp/Vendors/VendorEndpoints.cs",
+   14,
+   19
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Vendors/VendorList#": [
+   "SoftwareSolution/Bff.Yarp/Vendors/VendorList.cs",
+   32,
+   69
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Vendors/VendorList#Apply().": [
+   "SoftwareSolution/Bff.Yarp/Vendors/VendorList.cs",
+   54,
+   57
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Vendors/VendorList#Apply(+1).": [
+   "SoftwareSolution/Bff.Yarp/Vendors/VendorList.cs",
+   59,
+   62
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Vendors/VendorList#Apply(+2).": [
+   "SoftwareSolution/Bff.Yarp/Vendors/VendorList.cs",
+   64,
+   68
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Vendors/VendorList#At().": [
+   "SoftwareSolution/Bff.Yarp/Vendors/VendorList.cs",
+   49,
+   49
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Vendors/VendorList#Create().": [
+   "SoftwareSolution/Bff.Yarp/Vendors/VendorList.cs",
+   51,
+   51
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Vendors/VendorList#Create(+1).": [
+   "SoftwareSolution/Bff.Yarp/Vendors/VendorList.cs",
+   52,
+   52
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Vendors/VendorList#Empty.": [
+   "SoftwareSolution/Bff.Yarp/Vendors/VendorList.cs",
+   37,
+   37
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Vendors/VendorList#Gone.": [
+   "SoftwareSolution/Bff.Yarp/Vendors/VendorList.cs",
+   47,
+   47
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Vendors/VendorList#Id.": [
+   "SoftwareSolution/Bff.Yarp/Vendors/VendorList.cs",
+   39,
+   39
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Vendors/VendorList#TheOne.": [
+   "SoftwareSolution/Bff.Yarp/Vendors/VendorList.cs",
+   35,
+   35
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Vendors/VendorList#Vendors.": [
+   "SoftwareSolution/Bff.Yarp/Vendors/VendorList.cs",
+   44,
+   44
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Vendors/VendorList#Version.": [
+   "SoftwareSolution/Bff.Yarp/Vendors/VendorList.cs",
+   42,
+   42
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Vendors/VendorListHandler#": [
+   "SoftwareSolution/Bff.Yarp/Vendors/VendorList.cs",
+   72,
+   107
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Vendors/VendorListHandler#Changed().": [
+   "SoftwareSolution/Bff.Yarp/Vendors/VendorList.cs",
+   100,
+   106
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Vendors/VendorListHandler#Configure().": [
+   "SoftwareSolution/Bff.Yarp/Vendors/VendorList.cs",
+   76,
+   79
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Vendors/VendorListHandler#Handle().": [
+   "SoftwareSolution/Bff.Yarp/Vendors/VendorList.cs",
+   81,
+   92
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Vendors/VendorListHandler#Handle(+1).": [
+   "SoftwareSolution/Bff.Yarp/Vendors/VendorList.cs",
+   94,
+   98
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Vendors/VendorListView#": [
+   "SoftwareSolution/Bff.Yarp/Vendors/VendorEndpoints.cs",
+   8,
+   8
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Vendors/VendorListView#Vendors.": [
+   "SoftwareSolution/Bff.Yarp/Vendors/VendorEndpoints.cs",
+   8,
+   8
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Vendors/VendorListView#Version.": [
+   "SoftwareSolution/Bff.Yarp/Vendors/VendorEndpoints.cs",
+   8,
+   8
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Vendors/VendorListView#`.ctor`().": [
+   "SoftwareSolution/Bff.Yarp/Vendors/VendorEndpoints.cs",
+   8,
+   8
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Vendors/VendorListed#": [
+   "SoftwareSolution/Bff.Yarp/Vendors/VendorList.cs",
+   14,
+   14
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Vendors/VendorListed#CanBePaid.": [
+   "SoftwareSolution/Bff.Yarp/Vendors/VendorList.cs",
+   14,
+   14
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Vendors/VendorListed#Domain.": [
+   "SoftwareSolution/Bff.Yarp/Vendors/VendorList.cs",
+   14,
+   14
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Vendors/VendorListed#Name.": [
+   "SoftwareSolution/Bff.Yarp/Vendors/VendorList.cs",
+   14,
+   14
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Vendors/VendorListed#Url.": [
+   "SoftwareSolution/Bff.Yarp/Vendors/VendorList.cs",
+   14,
+   14
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Vendors/VendorListed#VendorId.": [
+   "SoftwareSolution/Bff.Yarp/Vendors/VendorList.cs",
+   14,
+   14
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Vendors/VendorListed#`.ctor`().": [
+   "SoftwareSolution/Bff.Yarp/Vendors/VendorList.cs",
+   14,
+   14
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Vendors/VendorUnlisted#": [
+   "SoftwareSolution/Bff.Yarp/Vendors/VendorList.cs",
+   20,
+   20
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Vendors/VendorUnlisted#VendorId.": [
+   "SoftwareSolution/Bff.Yarp/Vendors/VendorList.cs",
+   20,
+   20
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Vendors/VendorUnlisted#`.ctor`().": [
+   "SoftwareSolution/Bff.Yarp/Vendors/VendorList.cs",
+   20,
+   20
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Vendors/VendorsChanged#": [
+   "SoftwareSolution/Bff.Yarp/Vendors/VendorList.cs",
+   112,
+   112
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Vendors/VendorsChanged#Version.": [
+   "SoftwareSolution/Bff.Yarp/Vendors/VendorList.cs",
+   112,
+   112
+  ],
+  "roslyn nuget Bff.Yarp . Bff/Yarp/Vendors/VendorsChanged#`.ctor`().": [
+   "SoftwareSolution/Bff.Yarp/Vendors/VendorList.cs",
+   112,
+   112
+  ]
+ }
+}

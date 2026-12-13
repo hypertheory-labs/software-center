@@ -1,0 +1,493 @@
+{
+ "indexer": "phoropter-index-roslyn",
+ "version": "0.1.0 (Microsoft.CodeAnalysis.CSharp 5.6.0-2.26263.10)",
+ "scheme": "roslyn",
+ "package": "VendorManagement.Tests",
+ "definitions": {
+  "roslyn nuget VendorManagement.Tests . VendorManagement/Tests/AddingVendors#": [
+   "SoftwareSolution/VendorManagement.Tests/AddingVendors.cs",
+   10,
+   123
+  ],
+  "roslyn nuget VendorManagement.Tests . VendorManagement/Tests/AddingVendors#A_domain_another_vendor_has_is_rejected().": [
+   "SoftwareSolution/VendorManagement.Tests/AddingVendors.cs",
+   45,
+   57
+  ],
+  "roslyn nuget VendorManagement.Tests . VendorManagement/Tests/AddingVendors#A_new_domain_is_accepted().": [
+   "SoftwareSolution/VendorManagement.Tests/AddingVendors.cs",
+   30,
+   43
+  ],
+  "roslyn nuget VendorManagement.Tests . VendorManagement/Tests/AddingVendors#A_url_without_a_web_domain_is_rejected().": [
+   "SoftwareSolution/VendorManagement.Tests/AddingVendors.cs",
+   74,
+   86
+  ],
+  "roslyn nuget VendorManagement.Tests . VendorManagement/Tests/AddingVendors#Ask().": [
+   "SoftwareSolution/VendorManagement.Tests/AddingVendors.cs",
+   27,
+   28
+  ],
+  "roslyn nuget VendorManagement.Tests . VendorManagement/Tests/AddingVendors#Of_two_at_once_for_one_domain_the_second_is_rejected().": [
+   "SoftwareSolution/VendorManagement.Tests/AddingVendors.cs",
+   89,
+   102
+  ],
+  "roslyn nuget VendorManagement.Tests . VendorManagement/Tests/AddingVendors#Poc.": [
+   "SoftwareSolution/VendorManagement.Tests/AddingVendors.cs",
+   22,
+   22
+  ],
+  "roslyn nuget VendorManagement.Tests . VendorManagement/Tests/AddingVendors#The_same_request_again_gets_the_same_answer().": [
+   "SoftwareSolution/VendorManagement.Tests/AddingVendors.cs",
+   60,
+   72
+  ],
+  "roslyn nuget VendorManagement.Tests . VendorManagement/Tests/AddingVendors#ThenEveryoneIsTold().": [
+   "SoftwareSolution/VendorManagement.Tests/AddingVendors.cs",
+   116,
+   122
+  ],
+  "roslyn nuget VendorManagement.Tests . VendorManagement/Tests/AddingVendors#ThenTheAnswerIs().": [
+   "SoftwareSolution/VendorManagement.Tests/AddingVendors.cs",
+   104,
+   113
+  ],
+  "roslyn nuget VendorManagement.Tests . VendorManagement/Tests/AddingVendors#_domain.": [
+   "SoftwareSolution/VendorManagement.Tests/AddingVendors.cs",
+   25,
+   25
+  ],
+  "roslyn nuget VendorManagement.Tests . VendorManagement/Tests/AddingVendors#`.ctor`().": [
+   "SoftwareSolution/VendorManagement.Tests/AddingVendors.cs",
+   15,
+   20
+  ],
+  "roslyn nuget VendorManagement.Tests . VendorManagement/Tests/AddingVendors#app.": [
+   "SoftwareSolution/VendorManagement.Tests/AddingVendors.cs",
+   13,
+   13
+  ],
+  "roslyn nuget VendorManagement.Tests . VendorManagement/Tests/Crashes#": [
+   "SoftwareSolution/VendorManagement.Tests/Crashes.cs",
+   6,
+   11
+  ],
+  "roslyn nuget VendorManagement.Tests . VendorManagement/Tests/Crashes#Lose_no_messages_because_each_is_saved_first().": [
+   "SoftwareSolution/VendorManagement.Tests/Crashes.cs",
+   8,
+   10
+  ],
+  "roslyn nuget VendorManagement.Tests . VendorManagement/Tests/Crashes#`.ctor`().": [
+   "SoftwareSolution/VendorManagement.Tests/Crashes.cs",
+   6,
+   6
+  ],
+  "roslyn nuget VendorManagement.Tests . VendorManagement/Tests/PayingVendors#": [
+   "SoftwareSolution/VendorManagement.Tests/PayingVendors.cs",
+   15,
+   128
+  ],
+  "roslyn nuget VendorManagement.Tests . VendorManagement/Tests/PayingVendors#Add.": [
+   "SoftwareSolution/VendorManagement.Tests/PayingVendors.cs",
+   28,
+   28
+  ],
+  "roslyn nuget VendorManagement.Tests . VendorManagement/Tests/PayingVendors#An_account_is_opened_and_everyone_is_told_it_can_be_paid().": [
+   "SoftwareSolution/VendorManagement.Tests/PayingVendors.cs",
+   31,
+   38
+  ],
+  "roslyn nuget VendorManagement.Tests . VendorManagement/Tests/PayingVendors#GivenPayables().": [
+   "SoftwareSolution/VendorManagement.Tests/PayingVendors.cs",
+   99,
+   107
+  ],
+  "roslyn nuget VendorManagement.Tests . VendorManagement/Tests/PayingVendors#Heard_twice_it_happened_once().": [
+   "SoftwareSolution/VendorManagement.Tests/PayingVendors.cs",
+   67,
+   76
+  ],
+  "roslyn nuget VendorManagement.Tests . VendorManagement/Tests/PayingVendors#ItsOpen.": [
+   "SoftwareSolution/VendorManagement.Tests/PayingVendors.cs",
+   29,
+   29
+  ],
+  "roslyn nuget VendorManagement.Tests . VendorManagement/Tests/PayingVendors#Opened_after_the_vendor_is_removed_nobody_is_told().": [
+   "SoftwareSolution/VendorManagement.Tests/PayingVendors.cs",
+   78,
+   94
+  ],
+  "roslyn nuget VendorManagement.Tests . VendorManagement/Tests/PayingVendors#Path.": [
+   "SoftwareSolution/VendorManagement.Tests/PayingVendors.cs",
+   96,
+   96
+  ],
+  "roslyn nuget VendorManagement.Tests . VendorManagement/Tests/PayingVendors#Refused_the_vendor_stays_and_we_dont_ask_again().": [
+   "SoftwareSolution/VendorManagement.Tests/PayingVendors.cs",
+   54,
+   65
+  ],
+  "roslyn nuget VendorManagement.Tests . VendorManagement/Tests/PayingVendors#ThenItCanBePaid().": [
+   "SoftwareSolution/VendorManagement.Tests/PayingVendors.cs",
+   116,
+   123
+  ],
+  "roslyn nuget VendorManagement.Tests . VendorManagement/Tests/PayingVendors#ThenNobodyIsToldItCanBePaid().": [
+   "SoftwareSolution/VendorManagement.Tests/PayingVendors.cs",
+   125,
+   127
+  ],
+  "roslyn nuget VendorManagement.Tests . VendorManagement/Tests/PayingVendors#ThenTheVendorIsAdded().": [
+   "SoftwareSolution/VendorManagement.Tests/PayingVendors.cs",
+   109,
+   114
+  ],
+  "roslyn nuget VendorManagement.Tests . VendorManagement/Tests/PayingVendors#TimesAsked.": [
+   "SoftwareSolution/VendorManagement.Tests/PayingVendors.cs",
+   97,
+   97
+  ],
+  "roslyn nuget VendorManagement.Tests . VendorManagement/Tests/PayingVendors#Url.": [
+   "SoftwareSolution/VendorManagement.Tests/PayingVendors.cs",
+   27,
+   27
+  ],
+  "roslyn nuget VendorManagement.Tests . VendorManagement/Tests/PayingVendors#With_no_reply_the_vendor_is_added_anyway_and_we_ask_again().": [
+   "SoftwareSolution/VendorManagement.Tests/PayingVendors.cs",
+   41,
+   52
+  ],
+  "roslyn nuget VendorManagement.Tests . VendorManagement/Tests/PayingVendors#_vendor.": [
+   "SoftwareSolution/VendorManagement.Tests/PayingVendors.cs",
+   26,
+   26
+  ],
+  "roslyn nuget VendorManagement.Tests . VendorManagement/Tests/PayingVendors#`.ctor`().": [
+   "SoftwareSolution/VendorManagement.Tests/PayingVendors.cs",
+   20,
+   24
+  ],
+  "roslyn nuget VendorManagement.Tests . VendorManagement/Tests/PayingVendors#app.": [
+   "SoftwareSolution/VendorManagement.Tests/PayingVendors.cs",
+   18,
+   18
+  ],
+  "roslyn nuget VendorManagement.Tests . VendorManagement/Tests/RemovingVendors#": [
+   "SoftwareSolution/VendorManagement.Tests/RemovingVendors.cs",
+   14,
+   216
+  ],
+  "roslyn nuget VendorManagement.Tests . VendorManagement/Tests/RemovingVendors#A_second_removal_is_refused_and_stays_refused().": [
+   "SoftwareSolution/VendorManagement.Tests/RemovingVendors.cs",
+   131,
+   146
+  ],
+  "roslyn nuget VendorManagement.Tests . VendorManagement/Tests/RemovingVendors#A_vendor_that_isnt_there_cant_be_removed().": [
+   "SoftwareSolution/VendorManagement.Tests/RemovingVendors.cs",
+   148,
+   162
+  ],
+  "roslyn nuget VendorManagement.Tests . VendorManagement/Tests/RemovingVendors#Add().": [
+   "SoftwareSolution/VendorManagement.Tests/RemovingVendors.cs",
+   29,
+   29
+  ],
+  "roslyn nuget VendorManagement.Tests . VendorManagement/Tests/RemovingVendors#Catalog_is_asked_first_and_the_answer_waits().": [
+   "SoftwareSolution/VendorManagement.Tests/RemovingVendors.cs",
+   38,
+   48
+  ],
+  "roslyn nuget VendorManagement.Tests . VendorManagement/Tests/RemovingVendors#Closed_in_catalog_its_removed_and_everyone_is_told().": [
+   "SoftwareSolution/VendorManagement.Tests/RemovingVendors.cs",
+   50,
+   63
+  ],
+  "roslyn nuget VendorManagement.Tests . VendorManagement/Tests/RemovingVendors#Closed_too_late_its_not_removed_and_catalog_is_told_to_undo().": [
+   "SoftwareSolution/VendorManagement.Tests/RemovingVendors.cs",
+   96,
+   109
+  ],
+  "roslyn nuget VendorManagement.Tests . VendorManagement/Tests/RemovingVendors#ItHasItems.": [
+   "SoftwareSolution/VendorManagement.Tests/RemovingVendors.cs",
+   32,
+   32
+  ],
+  "roslyn nuget VendorManagement.Tests . VendorManagement/Tests/RemovingVendors#ItsClosed.": [
+   "SoftwareSolution/VendorManagement.Tests/RemovingVendors.cs",
+   31,
+   31
+  ],
+  "roslyn nuget VendorManagement.Tests . VendorManagement/Tests/RemovingVendors#Its_domain_is_free_again_but_earlier_requests_get_their_earlier_answers().": [
+   "SoftwareSolution/VendorManagement.Tests/RemovingVendors.cs",
+   164,
+   180
+  ],
+  "roslyn nuget VendorManagement.Tests . VendorManagement/Tests/RemovingVendors#No().": [
+   "SoftwareSolution/VendorManagement.Tests/RemovingVendors.cs",
+   36,
+   36
+  ],
+  "roslyn nuget VendorManagement.Tests . VendorManagement/Tests/RemovingVendors#Once_its_decided_later_news_changes_nothing().": [
+   "SoftwareSolution/VendorManagement.Tests/RemovingVendors.cs",
+   111,
+   129
+  ],
+  "roslyn nuget VendorManagement.Tests . VendorManagement/Tests/RemovingVendors#Remove().": [
+   "SoftwareSolution/VendorManagement.Tests/RemovingVendors.cs",
+   30,
+   30
+  ],
+  "roslyn nuget VendorManagement.Tests . VendorManagement/Tests/RemovingVendors#Send().": [
+   "SoftwareSolution/VendorManagement.Tests/RemovingVendors.cs",
+   182,
+   186
+  ],
+  "roslyn nuget VendorManagement.Tests . VendorManagement/Tests/RemovingVendors#ThenCatalogIsToldTo().": [
+   "SoftwareSolution/VendorManagement.Tests/RemovingVendors.cs",
+   199,
+   215
+  ],
+  "roslyn nuget VendorManagement.Tests . VendorManagement/Tests/RemovingVendors#ThenTheAnswerIs().": [
+   "SoftwareSolution/VendorManagement.Tests/RemovingVendors.cs",
+   188,
+   197
+  ],
+  "roslyn nuget VendorManagement.Tests . VendorManagement/Tests/RemovingVendors#TooLong.": [
+   "SoftwareSolution/VendorManagement.Tests/RemovingVendors.cs",
+   33,
+   33
+  ],
+  "roslyn nuget VendorManagement.Tests . VendorManagement/Tests/RemovingVendors#With_items_its_refused_and_can_be_asked_again_later().": [
+   "SoftwareSolution/VendorManagement.Tests/RemovingVendors.cs",
+   65,
+   80
+  ],
+  "roslyn nuget VendorManagement.Tests . VendorManagement/Tests/RemovingVendors#With_no_word_from_catalog_we_give_up_and_tell_it_to_undo().": [
+   "SoftwareSolution/VendorManagement.Tests/RemovingVendors.cs",
+   82,
+   93
+  ],
+  "roslyn nuget VendorManagement.Tests . VendorManagement/Tests/RemovingVendors#Yes.": [
+   "SoftwareSolution/VendorManagement.Tests/RemovingVendors.cs",
+   35,
+   35
+  ],
+  "roslyn nuget VendorManagement.Tests . VendorManagement/Tests/RemovingVendors#_domain.": [
+   "SoftwareSolution/VendorManagement.Tests/RemovingVendors.cs",
+   25,
+   25
+  ],
+  "roslyn nuget VendorManagement.Tests . VendorManagement/Tests/RemovingVendors#_removal.": [
+   "SoftwareSolution/VendorManagement.Tests/RemovingVendors.cs",
+   27,
+   27
+  ],
+  "roslyn nuget VendorManagement.Tests . VendorManagement/Tests/RemovingVendors#_vendor.": [
+   "SoftwareSolution/VendorManagement.Tests/RemovingVendors.cs",
+   26,
+   26
+  ],
+  "roslyn nuget VendorManagement.Tests . VendorManagement/Tests/RemovingVendors#`.ctor`().": [
+   "SoftwareSolution/VendorManagement.Tests/RemovingVendors.cs",
+   19,
+   23
+  ],
+  "roslyn nuget VendorManagement.Tests . VendorManagement/Tests/RemovingVendors#app.": [
+   "SoftwareSolution/VendorManagement.Tests/RemovingVendors.cs",
+   17,
+   17
+  ],
+  "roslyn nuget VendorManagement.Tests . VendorManagement/Tests/SeeingContacts#": [
+   "SoftwareSolution/VendorManagement.Tests/SeeingContacts.cs",
+   13,
+   107
+  ],
+  "roslyn nuget VendorManagement.Tests . VendorManagement/Tests/SeeingContacts#A_token_thats_wrong_in_any_way_is_no_token().": [
+   "SoftwareSolution/VendorManagement.Tests/SeeingContacts.cs",
+   100,
+   106
+  ],
+  "roslyn nuget VendorManagement.Tests . VendorManagement/Tests/SeeingContacts#And_once_youve_left_it_you_cant_any_more().": [
+   "SoftwareSolution/VendorManagement.Tests/SeeingContacts.cs",
+   65,
+   74
+  ],
+  "roslyn nuget VendorManagement.Tests . VendorManagement/Tests/SeeingContacts#Ask().": [
+   "SoftwareSolution/VendorManagement.Tests/SeeingContacts.cs",
+   34,
+   43
+  ],
+  "roslyn nuget VendorManagement.Tests . VendorManagement/Tests/SeeingContacts#BadTokens.": [
+   "SoftwareSolution/VendorManagement.Tests/SeeingContacts.cs",
+   91,
+   98
+  ],
+  "roslyn nuget VendorManagement.Tests . VendorManagement/Tests/SeeingContacts#GivenMaryAddedAVendor().": [
+   "SoftwareSolution/VendorManagement.Tests/SeeingContacts.cs",
+   26,
+   32
+  ],
+  "roslyn nuget VendorManagement.Tests . VendorManagement/Tests/SeeingContacts#Or_for_one_thats_been_removed().": [
+   "SoftwareSolution/VendorManagement.Tests/SeeingContacts.cs",
+   80,
+   89
+  ],
+  "roslyn nuget VendorManagement.Tests . VendorManagement/Tests/SeeingContacts#Outside_the_software_center_you_cant_see_it_whatever_your_token_says().": [
+   "SoftwareSolution/VendorManagement.Tests/SeeingContacts.cs",
+   54,
+   63
+  ],
+  "roslyn nuget VendorManagement.Tests . VendorManagement/Tests/SeeingContacts#Pat.": [
+   "SoftwareSolution/VendorManagement.Tests/SeeingContacts.cs",
+   16,
+   16
+  ],
+  "roslyn nuget VendorManagement.Tests . VendorManagement/Tests/SeeingContacts#There_isnt_one_for_a_vendor_we_dont_have().": [
+   "SoftwareSolution/VendorManagement.Tests/SeeingContacts.cs",
+   76,
+   78
+  ],
+  "roslyn nuget VendorManagement.Tests . VendorManagement/Tests/SeeingContacts#Whoever_added_the_vendor_can_change_it_and_others_can_only_look().": [
+   "SoftwareSolution/VendorManagement.Tests/SeeingContacts.cs",
+   45,
+   52
+  ],
+  "roslyn nuget VendorManagement.Tests . VendorManagement/Tests/SeeingContacts#`.ctor`().": [
+   "SoftwareSolution/VendorManagement.Tests/SeeingContacts.cs",
+   20,
+   24
+  ],
+  "roslyn nuget VendorManagement.Tests . VendorManagement/Tests/SeeingContacts#app.": [
+   "SoftwareSolution/VendorManagement.Tests/SeeingContacts.cs",
+   18,
+   18
+  ],
+  "roslyn nuget VendorManagement.Tests . VendorManagement/Tests/ThroughNats#": [
+   "SoftwareSolution/VendorManagement.Tests/ThroughNats.cs",
+   11,
+   66
+  ],
+  "roslyn nuget VendorManagement.Tests . VendorManagement/Tests/ThroughNats#A_command_is_for_VendorManagement_alone_and_is_forgotten_once_its_handled().": [
+   "SoftwareSolution/VendorManagement.Tests/ThroughNats.cs",
+   33,
+   49
+  ],
+  "roslyn nuget VendorManagement.Tests . VendorManagement/Tests/ThroughNats#A_vendor_comes_and_after_one_no_it_goes().": [
+   "SoftwareSolution/VendorManagement.Tests/ThroughNats.cs",
+   16,
+   30
+  ],
+  "roslyn nuget VendorManagement.Tests . VendorManagement/Tests/ThroughNats#AskToRemoveIt().": [
+   "SoftwareSolution/VendorManagement.Tests/ThroughNats.cs",
+   52,
+   63
+  ],
+  "roslyn nuget VendorManagement.Tests . VendorManagement/Tests/ThroughNats#Hears().": [
+   "SoftwareSolution/VendorManagement.Tests/ThroughNats.cs",
+   65,
+   65
+  ],
+  "roslyn nuget VendorManagement.Tests . VendorManagement/Tests/ThroughNats#_mary.": [
+   "SoftwareSolution/VendorManagement.Tests/ThroughNats.cs",
+   14,
+   14
+  ],
+  "roslyn nuget VendorManagement.Tests . VendorManagement/Tests/ThroughNats#_vendor.": [
+   "SoftwareSolution/VendorManagement.Tests/ThroughNats.cs",
+   13,
+   13
+  ],
+  "roslyn nuget VendorManagement.Tests . VendorManagement/Tests/ThroughNats#`.ctor`().": [
+   "SoftwareSolution/VendorManagement.Tests/ThroughNats.cs",
+   11,
+   11
+  ],
+  "roslyn nuget VendorManagement.Tests . VendorManagement/Tests/Tokens#": [
+   "SoftwareSolution/VendorManagement.Tests/Tokens.cs",
+   9,
+   32
+  ],
+  "roslyn nuget VendorManagement.Tests . VendorManagement/Tests/Tokens#For().": [
+   "SoftwareSolution/VendorManagement.Tests/Tokens.cs",
+   17,
+   31
+  ],
+  "roslyn nuget VendorManagement.Tests . VendorManagement/Tests/Tokens#Issuer.": [
+   "SoftwareSolution/VendorManagement.Tests/Tokens.cs",
+   11,
+   11
+  ],
+  "roslyn nuget VendorManagement.Tests . VendorManagement/Tests/Tokens#Key.": [
+   "SoftwareSolution/VendorManagement.Tests/Tokens.cs",
+   12,
+   12
+  ],
+  "roslyn nuget VendorManagement.Tests . VendorManagement/Tests/Tokens#Provider.": [
+   "SoftwareSolution/VendorManagement.Tests/Tokens.cs",
+   14,
+   14
+  ],
+  "roslyn nuget VendorManagement.Tests . VendorManagement/Tests/VendorManagementHost#": [
+   "SoftwareSolution/VendorManagement.Tests/Fixture.cs",
+   22,
+   115
+  ],
+  "roslyn nuget VendorManagement.Tests . VendorManagement/Tests/VendorManagementHost#AccountFor().": [
+   "SoftwareSolution/VendorManagement.Tests/Fixture.cs",
+   37,
+   37
+  ],
+  "roslyn nuget VendorManagement.Tests . VendorManagement/Tests/VendorManagementHost#DisposeAsync().": [
+   "SoftwareSolution/VendorManagement.Tests/Fixture.cs",
+   103,
+   114
+  ],
+  "roslyn nuget VendorManagement.Tests . VendorManagement/Tests/VendorManagementHost#Host.": [
+   "SoftwareSolution/VendorManagement.Tests/Fixture.cs",
+   24,
+   24
+  ],
+  "roslyn nuget VendorManagement.Tests . VendorManagement/Tests/VendorManagementHost#InitializeAsync().": [
+   "SoftwareSolution/VendorManagement.Tests/Fixture.cs",
+   59,
+   84
+  ],
+  "roslyn nuget VendorManagement.Tests . VendorManagement/Tests/VendorManagementHost#NatsUrl.": [
+   "SoftwareSolution/VendorManagement.Tests/Fixture.cs",
+   39,
+   39
+  ],
+  "roslyn nuget VendorManagement.Tests . VendorManagement/Tests/VendorManagementHost#Payables.": [
+   "SoftwareSolution/VendorManagement.Tests/Fixture.cs",
+   35,
+   35
+  ],
+  "roslyn nuget VendorManagement.Tests . VendorManagement/Tests/VendorManagementHost#PeopleSays().": [
+   "SoftwareSolution/VendorManagement.Tests/Fixture.cs",
+   90,
+   101
+  ],
+  "roslyn nuget VendorManagement.Tests . VendorManagement/Tests/VendorManagementHost#Published().": [
+   "SoftwareSolution/VendorManagement.Tests/Fixture.cs",
+   48,
+   57
+  ],
+  "roslyn nuget VendorManagement.Tests . VendorManagement/Tests/VendorManagementHost#Put().": [
+   "SoftwareSolution/VendorManagement.Tests/Fixture.cs",
+   87,
+   87
+  ],
+  "roslyn nuget VendorManagement.Tests . VendorManagement/Tests/VendorManagementHost#_natsContainer.": [
+   "SoftwareSolution/VendorManagement.Tests/Fixture.cs",
+   28,
+   32
+  ],
+  "roslyn nuget VendorManagement.Tests . VendorManagement/Tests/VendorManagementHost#_postgresContainer.": [
+   "SoftwareSolution/VendorManagement.Tests/Fixture.cs",
+   26,
+   26
+  ]
+ }
+}

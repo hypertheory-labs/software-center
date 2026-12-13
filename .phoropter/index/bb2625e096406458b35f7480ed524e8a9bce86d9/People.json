@@ -1,0 +1,268 @@
+{
+ "indexer": "phoropter-index-roslyn",
+ "version": "0.1.0 (Microsoft.CodeAnalysis.CSharp 5.6.0-2.26263.10)",
+ "scheme": "roslyn",
+ "package": "People",
+ "definitions": {
+  "roslyn nuget People . People/BecameFirstAdmin#": [
+   "SoftwareSolution/People/Person.cs",
+   9,
+   9
+  ],
+  "roslyn nuget People . People/BecameFirstAdmin#At.": [
+   "SoftwareSolution/People/Person.cs",
+   9,
+   9
+  ],
+  "roslyn nuget People . People/BecameFirstAdmin#PersonId.": [
+   "SoftwareSolution/People/Person.cs",
+   9,
+   9
+  ],
+  "roslyn nuget People . People/BecameFirstAdmin#`.ctor`().": [
+   "SoftwareSolution/People/Person.cs",
+   9,
+   9
+  ],
+  "roslyn nuget People . People/ChangeRoleHandler#": [
+   "SoftwareSolution/People/ChangingRoles.cs",
+   37,
+   78
+  ],
+  "roslyn nuget People . People/ChangeRoleHandler#Configure().": [
+   "SoftwareSolution/People/ChangingRoles.cs",
+   40,
+   40
+  ],
+  "roslyn nuget People . People/ChangeRoleHandler#Decide().": [
+   "SoftwareSolution/People/ChangingRoles.cs",
+   53,
+   77
+  ],
+  "roslyn nuget People . People/ChangeRoleHandler#Handle().": [
+   "SoftwareSolution/People/ChangingRoles.cs",
+   42,
+   51
+  ],
+  "roslyn nuget People . People/FirstAdmin#": [
+   "SoftwareSolution/People/TurningUp.cs",
+   12,
+   12
+  ],
+  "roslyn nuget People . People/FirstAdmin#Sub.": [
+   "SoftwareSolution/People/TurningUp.cs",
+   12,
+   12
+  ],
+  "roslyn nuget People . People/FirstAdmin#`.ctor`().": [
+   "SoftwareSolution/People/TurningUp.cs",
+   12,
+   12
+  ],
+  "roslyn nuget People . People/PeopleEndpoints#": [
+   "SoftwareSolution/People/ChangingRoles.cs",
+   82,
+   94
+  ],
+  "roslyn nuget People . People/PeopleEndpoints#BeforeAsync().": [
+   "SoftwareSolution/People/ChangingRoles.cs",
+   85,
+   88
+  ],
+  "roslyn nuget People . People/PeopleEndpoints#List().": [
+   "SoftwareSolution/People/ChangingRoles.cs",
+   91,
+   93
+  ],
+  "roslyn nuget People . People/Person#": [
+   "SoftwareSolution/People/Person.cs",
+   16,
+   29
+  ],
+  "roslyn nuget People . People/Person#Apply().": [
+   "SoftwareSolution/People/Person.cs",
+   26,
+   26
+  ],
+  "roslyn nuget People . People/Person#Apply(+1).": [
+   "SoftwareSolution/People/Person.cs",
+   28,
+   28
+  ],
+  "roslyn nuget People . People/Person#ArrivedAt.": [
+   "SoftwareSolution/People/Person.cs",
+   22,
+   22
+  ],
+  "roslyn nuget People . People/Person#Create().": [
+   "SoftwareSolution/People/Person.cs",
+   24,
+   24
+  ],
+  "roslyn nuget People . People/Person#Id.": [
+   "SoftwareSolution/People/Person.cs",
+   18,
+   18
+  ],
+  "roslyn nuget People . People/Person#Name.": [
+   "SoftwareSolution/People/Person.cs",
+   20,
+   20
+  ],
+  "roslyn nuget People . People/Person#Role.": [
+   "SoftwareSolution/People/Person.cs",
+   21,
+   21
+  ],
+  "roslyn nuget People . People/Person#Version.": [
+   "SoftwareSolution/People/Person.cs",
+   19,
+   19
+  ],
+  "roslyn nuget People . People/PersonArrived#": [
+   "SoftwareSolution/People/Person.cs",
+   6,
+   6
+  ],
+  "roslyn nuget People . People/PersonArrived#ArrivedAt.": [
+   "SoftwareSolution/People/Person.cs",
+   6,
+   6
+  ],
+  "roslyn nuget People . People/PersonArrived#Name.": [
+   "SoftwareSolution/People/Person.cs",
+   6,
+   6
+  ],
+  "roslyn nuget People . People/PersonArrived#PersonId.": [
+   "SoftwareSolution/People/Person.cs",
+   6,
+   6
+  ],
+  "roslyn nuget People . People/PersonArrived#Sub.": [
+   "SoftwareSolution/People/Person.cs",
+   6,
+   6
+  ],
+  "roslyn nuget People . People/PersonArrived#`.ctor`().": [
+   "SoftwareSolution/People/Person.cs",
+   6,
+   6
+  ],
+  "roslyn nuget People . People/PersonTurnedUpHandler#": [
+   "SoftwareSolution/People/TurningUp.cs",
+   15,
+   38
+  ],
+  "roslyn nuget People . People/PersonTurnedUpHandler#Configure().": [
+   "SoftwareSolution/People/TurningUp.cs",
+   18,
+   21
+  ],
+  "roslyn nuget People . People/PersonTurnedUpHandler#Handle().": [
+   "SoftwareSolution/People/TurningUp.cs",
+   23,
+   37
+  ],
+  "roslyn nuget People . People/PersonView#": [
+   "SoftwareSolution/People/ChangingRoles.cs",
+   16,
+   19
+  ],
+  "roslyn nuget People . People/PersonView#ArrivedAt.": [
+   "SoftwareSolution/People/ChangingRoles.cs",
+   16,
+   16
+  ],
+  "roslyn nuget People . People/PersonView#Id.": [
+   "SoftwareSolution/People/ChangingRoles.cs",
+   16,
+   16
+  ],
+  "roslyn nuget People . People/PersonView#Name.": [
+   "SoftwareSolution/People/ChangingRoles.cs",
+   16,
+   16
+  ],
+  "roslyn nuget People . People/PersonView#Of().": [
+   "SoftwareSolution/People/ChangingRoles.cs",
+   18,
+   18
+  ],
+  "roslyn nuget People . People/PersonView#Role.": [
+   "SoftwareSolution/People/ChangingRoles.cs",
+   16,
+   16
+  ],
+  "roslyn nuget People . People/PersonView#Version.": [
+   "SoftwareSolution/People/ChangingRoles.cs",
+   16,
+   16
+  ],
+  "roslyn nuget People . People/PersonView#`.ctor`().": [
+   "SoftwareSolution/People/ChangingRoles.cs",
+   16,
+   16
+  ],
+  "roslyn nuget People . People/RoleAnswer#": [
+   "SoftwareSolution/People/ChangingRoles.cs",
+   30,
+   33
+  ],
+  "roslyn nuget People . People/RoleAnswer#Id.": [
+   "SoftwareSolution/People/ChangingRoles.cs",
+   30,
+   30
+  ],
+  "roslyn nuget People . People/RoleAnswer#Message().": [
+   "SoftwareSolution/People/ChangingRoles.cs",
+   32,
+   32
+  ],
+  "roslyn nuget People . People/RoleAnswer#PersonId.": [
+   "SoftwareSolution/People/ChangingRoles.cs",
+   30,
+   30
+  ],
+  "roslyn nuget People . People/RoleAnswer#Reason.": [
+   "SoftwareSolution/People/ChangingRoles.cs",
+   30,
+   30
+  ],
+  "roslyn nuget People . People/RoleAnswer#`.ctor`().": [
+   "SoftwareSolution/People/ChangingRoles.cs",
+   30,
+   30
+  ],
+  "roslyn nuget People . People/RoleChanged#": [
+   "SoftwareSolution/People/Person.cs",
+   12,
+   12
+  ],
+  "roslyn nuget People . People/RoleChanged#ChangedAt.": [
+   "SoftwareSolution/People/Person.cs",
+   12,
+   12
+  ],
+  "roslyn nuget People . People/RoleChanged#ChangedBy.": [
+   "SoftwareSolution/People/Person.cs",
+   12,
+   12
+  ],
+  "roslyn nuget People . People/RoleChanged#PersonId.": [
+   "SoftwareSolution/People/Person.cs",
+   12,
+   12
+  ],
+  "roslyn nuget People . People/RoleChanged#Role.": [
+   "SoftwareSolution/People/Person.cs",
+   12,
+   12
+  ],
+  "roslyn nuget People . People/RoleChanged#`.ctor`().": [
+   "SoftwareSolution/People/Person.cs",
+   12,
+   12
+  ]
+ }
+}

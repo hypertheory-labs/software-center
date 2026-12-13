@@ -1,0 +1,318 @@
+{
+ "indexer": "phoropter-index-roslyn",
+ "version": "0.1.0 (Microsoft.CodeAnalysis.CSharp 5.6.0-2.26263.10)",
+ "scheme": "roslyn",
+ "package": "VendorMessages",
+ "definitions": {
+  "roslyn nuget VendorMessages . VendorMessages/CreateVendor#": [
+   "SoftwareSolution/VendorMessages/CreatingVendors.cs",
+   9,
+   9
+  ],
+  "roslyn nuget VendorMessages . VendorMessages/CreateVendor#AddedBy.": [
+   "SoftwareSolution/VendorMessages/CreatingVendors.cs",
+   9,
+   9
+  ],
+  "roslyn nuget VendorMessages . VendorMessages/CreateVendor#Name.": [
+   "SoftwareSolution/VendorMessages/CreatingVendors.cs",
+   9,
+   9
+  ],
+  "roslyn nuget VendorMessages . VendorMessages/CreateVendor#Poc.": [
+   "SoftwareSolution/VendorMessages/CreatingVendors.cs",
+   9,
+   9
+  ],
+  "roslyn nuget VendorMessages . VendorMessages/CreateVendor#RequestId.": [
+   "SoftwareSolution/VendorMessages/CreatingVendors.cs",
+   9,
+   9
+  ],
+  "roslyn nuget VendorMessages . VendorMessages/CreateVendor#Url.": [
+   "SoftwareSolution/VendorMessages/CreatingVendors.cs",
+   9,
+   9
+  ],
+  "roslyn nuget VendorMessages . VendorMessages/CreateVendor#`.ctor`().": [
+   "SoftwareSolution/VendorMessages/CreatingVendors.cs",
+   9,
+   9
+  ],
+  "roslyn nuget VendorMessages . VendorMessages/PointOfContact#": [
+   "SoftwareSolution/VendorMessages/CreatingVendors.cs",
+   11,
+   11
+  ],
+  "roslyn nuget VendorMessages . VendorMessages/PointOfContact#Email.": [
+   "SoftwareSolution/VendorMessages/CreatingVendors.cs",
+   11,
+   11
+  ],
+  "roslyn nuget VendorMessages . VendorMessages/PointOfContact#Name.": [
+   "SoftwareSolution/VendorMessages/CreatingVendors.cs",
+   11,
+   11
+  ],
+  "roslyn nuget VendorMessages . VendorMessages/PointOfContact#Phone.": [
+   "SoftwareSolution/VendorMessages/CreatingVendors.cs",
+   11,
+   11
+  ],
+  "roslyn nuget VendorMessages . VendorMessages/PointOfContact#`.ctor`().": [
+   "SoftwareSolution/VendorMessages/CreatingVendors.cs",
+   11,
+   11
+  ],
+  "roslyn nuget VendorMessages . VendorMessages/RemoveVendor#": [
+   "SoftwareSolution/VendorMessages/RemovingVendors.cs",
+   5,
+   5
+  ],
+  "roslyn nuget VendorMessages . VendorMessages/RemoveVendor#RemovedBy.": [
+   "SoftwareSolution/VendorMessages/RemovingVendors.cs",
+   5,
+   5
+  ],
+  "roslyn nuget VendorMessages . VendorMessages/RemoveVendor#RequestId.": [
+   "SoftwareSolution/VendorMessages/RemovingVendors.cs",
+   5,
+   5
+  ],
+  "roslyn nuget VendorMessages . VendorMessages/RemoveVendor#VendorId.": [
+   "SoftwareSolution/VendorMessages/RemovingVendors.cs",
+   5,
+   5
+  ],
+  "roslyn nuget VendorMessages . VendorMessages/RemoveVendor#`.ctor`().": [
+   "SoftwareSolution/VendorMessages/RemovingVendors.cs",
+   5,
+   5
+  ],
+  "roslyn nuget VendorMessages . VendorMessages/VendorCreateAccepted#": [
+   "SoftwareSolution/VendorMessages/CreatingVendors.cs",
+   14,
+   14
+  ],
+  "roslyn nuget VendorMessages . VendorMessages/VendorCreateAccepted#RequestId.": [
+   "SoftwareSolution/VendorMessages/CreatingVendors.cs",
+   14,
+   14
+  ],
+  "roslyn nuget VendorMessages . VendorMessages/VendorCreateAccepted#VendorId.": [
+   "SoftwareSolution/VendorMessages/CreatingVendors.cs",
+   14,
+   14
+  ],
+  "roslyn nuget VendorMessages . VendorMessages/VendorCreateAccepted#`.ctor`().": [
+   "SoftwareSolution/VendorMessages/CreatingVendors.cs",
+   14,
+   14
+  ],
+  "roslyn nuget VendorMessages . VendorMessages/VendorCreateRejected#": [
+   "SoftwareSolution/VendorMessages/CreatingVendors.cs",
+   21,
+   21
+  ],
+  "roslyn nuget VendorMessages . VendorMessages/VendorCreateRejected#ExistingVendorId.": [
+   "SoftwareSolution/VendorMessages/CreatingVendors.cs",
+   21,
+   21
+  ],
+  "roslyn nuget VendorMessages . VendorMessages/VendorCreateRejected#Reason.": [
+   "SoftwareSolution/VendorMessages/CreatingVendors.cs",
+   21,
+   21
+  ],
+  "roslyn nuget VendorMessages . VendorMessages/VendorCreateRejected#RequestId.": [
+   "SoftwareSolution/VendorMessages/CreatingVendors.cs",
+   21,
+   21
+  ],
+  "roslyn nuget VendorMessages . VendorMessages/VendorCreateRejected#`.ctor`().": [
+   "SoftwareSolution/VendorMessages/CreatingVendors.cs",
+   21,
+   21
+  ],
+  "roslyn nuget VendorMessages . VendorMessages/VendorCreationResults#": [
+   "SoftwareSolution/VendorMessages/CreatingVendors.cs",
+   29,
+   29
+  ],
+  "roslyn nuget VendorMessages . VendorMessages/VendorCreationResults#`.ctor`().": [
+   "SoftwareSolution/VendorMessages/CreatingVendors.cs",
+   29,
+   29
+  ],
+  "roslyn nuget VendorMessages . VendorMessages/VendorGone#": [
+   "SoftwareSolution/VendorMessages/RemovingVendors.cs",
+   26,
+   26
+  ],
+  "roslyn nuget VendorMessages . VendorMessages/VendorGone#Id.": [
+   "SoftwareSolution/VendorMessages/RemovingVendors.cs",
+   26,
+   26
+  ],
+  "roslyn nuget VendorMessages . VendorMessages/VendorGone#Version.": [
+   "SoftwareSolution/VendorMessages/RemovingVendors.cs",
+   26,
+   26
+  ],
+  "roslyn nuget VendorMessages . VendorMessages/VendorGone#`.ctor`().": [
+   "SoftwareSolution/VendorMessages/RemovingVendors.cs",
+   26,
+   26
+  ],
+  "roslyn nuget VendorMessages . VendorMessages/VendorRejection#": [
+   "SoftwareSolution/VendorMessages/CreatingVendors.cs",
+   23,
+   27
+  ],
+  "roslyn nuget VendorMessages . VendorMessages/VendorRejection#DomainAlreadyTaken.": [
+   "SoftwareSolution/VendorMessages/CreatingVendors.cs",
+   26,
+   26
+  ],
+  "roslyn nuget VendorMessages . VendorMessages/VendorRejection#UrlNotUsable.": [
+   "SoftwareSolution/VendorMessages/CreatingVendors.cs",
+   25,
+   25
+  ],
+  "roslyn nuget VendorMessages . VendorMessages/VendorRemovalRejection#": [
+   "SoftwareSolution/VendorMessages/RemovingVendors.cs",
+   13,
+   22
+  ],
+  "roslyn nuget VendorMessages . VendorMessages/VendorRemovalRejection#AlreadyBeingRemoved.": [
+   "SoftwareSolution/VendorMessages/RemovingVendors.cs",
+   17,
+   17
+  ],
+  "roslyn nuget VendorMessages . VendorMessages/VendorRemovalRejection#AlreadyRemoved.": [
+   "SoftwareSolution/VendorMessages/RemovingVendors.cs",
+   16,
+   16
+  ],
+  "roslyn nuget VendorMessages . VendorMessages/VendorRemovalRejection#CatalogDidNotAnswer.": [
+   "SoftwareSolution/VendorMessages/RemovingVendors.cs",
+   21,
+   21
+  ],
+  "roslyn nuget VendorMessages . VendorMessages/VendorRemovalRejection#HasItems.": [
+   "SoftwareSolution/VendorMessages/RemovingVendors.cs",
+   18,
+   18
+  ],
+  "roslyn nuget VendorMessages . VendorMessages/VendorRemovalRejection#NoSuchVendor.": [
+   "SoftwareSolution/VendorMessages/RemovingVendors.cs",
+   15,
+   15
+  ],
+  "roslyn nuget VendorMessages . VendorMessages/VendorRemoveAccepted#": [
+   "SoftwareSolution/VendorMessages/RemovingVendors.cs",
+   8,
+   8
+  ],
+  "roslyn nuget VendorMessages . VendorMessages/VendorRemoveAccepted#RequestId.": [
+   "SoftwareSolution/VendorMessages/RemovingVendors.cs",
+   8,
+   8
+  ],
+  "roslyn nuget VendorMessages . VendorMessages/VendorRemoveAccepted#VendorId.": [
+   "SoftwareSolution/VendorMessages/RemovingVendors.cs",
+   8,
+   8
+  ],
+  "roslyn nuget VendorMessages . VendorMessages/VendorRemoveAccepted#`.ctor`().": [
+   "SoftwareSolution/VendorMessages/RemovingVendors.cs",
+   8,
+   8
+  ],
+  "roslyn nuget VendorMessages . VendorMessages/VendorRemoveRejected#": [
+   "SoftwareSolution/VendorMessages/RemovingVendors.cs",
+   11,
+   11
+  ],
+  "roslyn nuget VendorMessages . VendorMessages/VendorRemoveRejected#ItemCount.": [
+   "SoftwareSolution/VendorMessages/RemovingVendors.cs",
+   11,
+   11
+  ],
+  "roslyn nuget VendorMessages . VendorMessages/VendorRemoveRejected#Reason.": [
+   "SoftwareSolution/VendorMessages/RemovingVendors.cs",
+   11,
+   11
+  ],
+  "roslyn nuget VendorMessages . VendorMessages/VendorRemoveRejected#RequestId.": [
+   "SoftwareSolution/VendorMessages/RemovingVendors.cs",
+   11,
+   11
+  ],
+  "roslyn nuget VendorMessages . VendorMessages/VendorRemoveRejected#`.ctor`().": [
+   "SoftwareSolution/VendorMessages/RemovingVendors.cs",
+   11,
+   11
+  ],
+  "roslyn nuget VendorMessages . VendorMessages/VendorSummary#": [
+   "SoftwareSolution/VendorMessages/CreatingVendors.cs",
+   40,
+   40
+  ],
+  "roslyn nuget VendorMessages . VendorMessages/VendorSummary#CanBePaid.": [
+   "SoftwareSolution/VendorMessages/CreatingVendors.cs",
+   40,
+   40
+  ],
+  "roslyn nuget VendorMessages . VendorMessages/VendorSummary#Domain.": [
+   "SoftwareSolution/VendorMessages/CreatingVendors.cs",
+   40,
+   40
+  ],
+  "roslyn nuget VendorMessages . VendorMessages/VendorSummary#Id.": [
+   "SoftwareSolution/VendorMessages/CreatingVendors.cs",
+   40,
+   40
+  ],
+  "roslyn nuget VendorMessages . VendorMessages/VendorSummary#Name.": [
+   "SoftwareSolution/VendorMessages/CreatingVendors.cs",
+   40,
+   40
+  ],
+  "roslyn nuget VendorMessages . VendorMessages/VendorSummary#Url.": [
+   "SoftwareSolution/VendorMessages/CreatingVendors.cs",
+   40,
+   40
+  ],
+  "roslyn nuget VendorMessages . VendorMessages/VendorSummary#Version.": [
+   "SoftwareSolution/VendorMessages/CreatingVendors.cs",
+   40,
+   40
+  ],
+  "roslyn nuget VendorMessages . VendorMessages/VendorSummary#`.ctor`().": [
+   "SoftwareSolution/VendorMessages/CreatingVendors.cs",
+   40,
+   40
+  ],
+  "roslyn nuget VendorMessages . VendorMessages/WebDomain#": [
+   "SoftwareSolution/VendorMessages/WebDomain.cs",
+   12,
+   22
+  ],
+  "roslyn nuget VendorMessages . VendorMessages/WebDomain#TryFrom().": [
+   "SoftwareSolution/VendorMessages/WebDomain.cs",
+   14,
+   21
+  ],
+  "roslyn nuget VendorMessages . VendorMessages/WebDomain#Value.": [
+   "SoftwareSolution/VendorMessages/WebDomain.cs",
+   12,
+   12
+  ],
+  "roslyn nuget VendorMessages . VendorMessages/WebDomain#`.ctor`().": [
+   "SoftwareSolution/VendorMessages/WebDomain.cs",
+   12,
+   12
+  ]
+ }
+}

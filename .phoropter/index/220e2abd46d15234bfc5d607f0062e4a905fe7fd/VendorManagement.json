@@ -1,0 +1,673 @@
+{
+ "indexer": "phoropter-index-roslyn",
+ "version": "0.1.0 (Microsoft.CodeAnalysis.CSharp 5.6.0-2.26263.10)",
+ "scheme": "roslyn",
+ "package": "VendorManagement",
+ "definitions": {
+  "roslyn nuget VendorManagement . VendorManagement/AccountsPayable#": [
+   "SoftwareSolution/VendorManagement/PayingVendors.cs",
+   22,
+   38
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/AccountsPayable#Account#": [
+   "SoftwareSolution/VendorManagement/PayingVendors.cs",
+   24,
+   24
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/AccountsPayable#Account#AccountNumber.": [
+   "SoftwareSolution/VendorManagement/PayingVendors.cs",
+   24,
+   24
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/AccountsPayable#Account#`.ctor`().": [
+   "SoftwareSolution/VendorManagement/PayingVendors.cs",
+   24,
+   24
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/AccountsPayable#Open().": [
+   "SoftwareSolution/VendorManagement/PayingVendors.cs",
+   30,
+   37
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/AccountsPayable#`.ctor`().": [
+   "SoftwareSolution/VendorManagement/PayingVendors.cs",
+   22,
+   22
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/ChangeContactHandler#": [
+   "SoftwareSolution/VendorManagement/ChangingContacts.cs",
+   24,
+   51
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/ChangeContactHandler#Configure().": [
+   "SoftwareSolution/VendorManagement/ChangingContacts.cs",
+   27,
+   27
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/ChangeContactHandler#Handle().": [
+   "SoftwareSolution/VendorManagement/ChangingContacts.cs",
+   29,
+   47
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/ChangeContactHandler#No().": [
+   "SoftwareSolution/VendorManagement/ChangingContacts.cs",
+   49,
+   50
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/ContactChanged#": [
+   "SoftwareSolution/VendorManagement/Vendor.cs",
+   33,
+   33
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/ContactChanged#ChangedAt.": [
+   "SoftwareSolution/VendorManagement/Vendor.cs",
+   33,
+   33
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/ContactChanged#ChangedBy.": [
+   "SoftwareSolution/VendorManagement/Vendor.cs",
+   33,
+   33
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/ContactChanged#Poc.": [
+   "SoftwareSolution/VendorManagement/Vendor.cs",
+   33,
+   33
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/ContactChanged#RequestId.": [
+   "SoftwareSolution/VendorManagement/Vendor.cs",
+   33,
+   33
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/ContactChanged#VendorId.": [
+   "SoftwareSolution/VendorManagement/Vendor.cs",
+   33,
+   33
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/ContactChanged#`.ctor`().": [
+   "SoftwareSolution/VendorManagement/Vendor.cs",
+   33,
+   33
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/Contacts#": [
+   "SoftwareSolution/VendorManagement/Contacts.cs",
+   21,
+   38
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/Contacts#BeforeAsync().": [
+   "SoftwareSolution/VendorManagement/Contacts.cs",
+   24,
+   27
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/Contacts#Get().": [
+   "SoftwareSolution/VendorManagement/Contacts.cs",
+   29,
+   37
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/CreateVendorHandler#": [
+   "SoftwareSolution/VendorManagement/CreateVendorHandler.cs",
+   62,
+   97
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/CreateVendorHandler#Configure().": [
+   "SoftwareSolution/VendorManagement/CreateVendorHandler.cs",
+   66,
+   66
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/CreateVendorHandler#Handle().": [
+   "SoftwareSolution/VendorManagement/CreateVendorHandler.cs",
+   72,
+   96
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/CreateVendorHandler#Load().": [
+   "SoftwareSolution/VendorManagement/CreateVendorHandler.cs",
+   69,
+   70
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/DomainHolder#": [
+   "SoftwareSolution/VendorManagement/CreateVendorHandler.cs",
+   14,
+   33
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/DomainHolder#Added.": [
+   "SoftwareSolution/VendorManagement/CreateVendorHandler.cs",
+   21,
+   21
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/DomainHolder#Apply().": [
+   "SoftwareSolution/VendorManagement/CreateVendorHandler.cs",
+   24,
+   28
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/DomainHolder#Apply(+1).": [
+   "SoftwareSolution/VendorManagement/CreateVendorHandler.cs",
+   30,
+   30
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/DomainHolder#Apply(+2).": [
+   "SoftwareSolution/VendorManagement/CreateVendorHandler.cs",
+   32,
+   32
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/DomainHolder#Refused.": [
+   "SoftwareSolution/VendorManagement/CreateVendorHandler.cs",
+   22,
+   22
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/DomainHolder#VendorId.": [
+   "SoftwareSolution/VendorManagement/CreateVendorHandler.cs",
+   18,
+   18
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/OpenPayablesAccount#": [
+   "SoftwareSolution/VendorManagement/PayingVendors.cs",
+   13,
+   13
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/OpenPayablesAccount#Name.": [
+   "SoftwareSolution/VendorManagement/PayingVendors.cs",
+   13,
+   13
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/OpenPayablesAccount#VendorId.": [
+   "SoftwareSolution/VendorManagement/PayingVendors.cs",
+   13,
+   13
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/OpenPayablesAccount#`.ctor`().": [
+   "SoftwareSolution/VendorManagement/PayingVendors.cs",
+   13,
+   13
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/OpenPayablesAccountHandler#": [
+   "SoftwareSolution/VendorManagement/PayingVendors.cs",
+   41,
+   54
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/OpenPayablesAccountHandler#Configure().": [
+   "SoftwareSolution/VendorManagement/PayingVendors.cs",
+   45,
+   49
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/OpenPayablesAccountHandler#Handle().": [
+   "SoftwareSolution/VendorManagement/PayingVendors.cs",
+   51,
+   53
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/PayablesAccountIsOpen#": [
+   "SoftwareSolution/VendorManagement/PayingVendors.cs",
+   16,
+   16
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/PayablesAccountIsOpen#AccountNumber.": [
+   "SoftwareSolution/VendorManagement/PayingVendors.cs",
+   16,
+   16
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/PayablesAccountIsOpen#VendorId.": [
+   "SoftwareSolution/VendorManagement/PayingVendors.cs",
+   16,
+   16
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/PayablesAccountIsOpen#`.ctor`().": [
+   "SoftwareSolution/VendorManagement/PayingVendors.cs",
+   16,
+   16
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/PayablesAccountIsOpenHandler#": [
+   "SoftwareSolution/VendorManagement/PayingVendors.cs",
+   57,
+   72
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/PayablesAccountIsOpenHandler#Configure().": [
+   "SoftwareSolution/VendorManagement/PayingVendors.cs",
+   59,
+   59
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/PayablesAccountIsOpenHandler#Handle().": [
+   "SoftwareSolution/VendorManagement/PayingVendors.cs",
+   61,
+   71
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/PayablesAccountOpened#": [
+   "SoftwareSolution/VendorManagement/Vendor.cs",
+   20,
+   20
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/PayablesAccountOpened#AccountNumber.": [
+   "SoftwareSolution/VendorManagement/Vendor.cs",
+   20,
+   20
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/PayablesAccountOpened#OpenedAt.": [
+   "SoftwareSolution/VendorManagement/Vendor.cs",
+   20,
+   20
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/PayablesAccountOpened#VendorId.": [
+   "SoftwareSolution/VendorManagement/Vendor.cs",
+   20,
+   20
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/PayablesAccountOpened#`.ctor`().": [
+   "SoftwareSolution/VendorManagement/Vendor.cs",
+   20,
+   20
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/PayablesRefused#": [
+   "SoftwareSolution/VendorManagement/PayingVendors.cs",
+   19,
+   19
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/PayablesRefused#`.ctor`().": [
+   "SoftwareSolution/VendorManagement/PayingVendors.cs",
+   19,
+   19
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/PersonRole#": [
+   "SoftwareSolution/VendorManagement/Roles.cs",
+   7,
+   7
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/PersonRole#Id.": [
+   "SoftwareSolution/VendorManagement/Roles.cs",
+   7,
+   7
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/PersonRole#Role.": [
+   "SoftwareSolution/VendorManagement/Roles.cs",
+   7,
+   7
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/PersonRole#`.ctor`().": [
+   "SoftwareSolution/VendorManagement/Roles.cs",
+   7,
+   7
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/PersonSummaryHandler#": [
+   "SoftwareSolution/VendorManagement/Roles.cs",
+   10,
+   15
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/PersonSummaryHandler#Handle().": [
+   "SoftwareSolution/VendorManagement/Roles.cs",
+   13,
+   14
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/RemovalPatience#": [
+   "SoftwareSolution/VendorManagement/RemovingVendors.cs",
+   15,
+   15
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/RemovalPatience#Value.": [
+   "SoftwareSolution/VendorManagement/RemovingVendors.cs",
+   15,
+   15
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/RemovalPatience#`.ctor`().": [
+   "SoftwareSolution/VendorManagement/RemovingVendors.cs",
+   15,
+   15
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/RemovalTookTooLong#": [
+   "SoftwareSolution/VendorManagement/RemovingVendors.cs",
+   12,
+   12
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/RemovalTookTooLong#RemovalId.": [
+   "SoftwareSolution/VendorManagement/RemovingVendors.cs",
+   12,
+   12
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/RemovalTookTooLong#VendorId.": [
+   "SoftwareSolution/VendorManagement/RemovingVendors.cs",
+   12,
+   12
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/RemovalTookTooLong#`.ctor`().": [
+   "SoftwareSolution/VendorManagement/RemovingVendors.cs",
+   12,
+   12
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/RemoveVendorHandler#": [
+   "SoftwareSolution/VendorManagement/RemovingVendors.cs",
+   29,
+   91
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/RemoveVendorHandler#Configure().": [
+   "SoftwareSolution/VendorManagement/RemovingVendors.cs",
+   33,
+   33
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/RemoveVendorHandler#Handle().": [
+   "SoftwareSolution/VendorManagement/RemovingVendors.cs",
+   35,
+   57
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/RemoveVendorHandler#Handle(+1).": [
+   "SoftwareSolution/VendorManagement/RemovingVendors.cs",
+   59,
+   69
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/RemoveVendorHandler#Handle(+2).": [
+   "SoftwareSolution/VendorManagement/RemovingVendors.cs",
+   71,
+   75
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/RemoveVendorHandler#Handle(+3).": [
+   "SoftwareSolution/VendorManagement/RemovingVendors.cs",
+   77,
+   85
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/RemoveVendorHandler#Refuse().": [
+   "SoftwareSolution/VendorManagement/RemovingVendors.cs",
+   87,
+   90
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/Vendor#": [
+   "SoftwareSolution/VendorManagement/Vendor.cs",
+   36,
+   101
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/Vendor#AddedBy.": [
+   "SoftwareSolution/VendorManagement/Vendor.cs",
+   56,
+   56
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/Vendor#Apply().": [
+   "SoftwareSolution/VendorManagement/Vendor.cs",
+   79,
+   79
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/Vendor#Apply(+1).": [
+   "SoftwareSolution/VendorManagement/Vendor.cs",
+   81,
+   81
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/Vendor#Apply(+2).": [
+   "SoftwareSolution/VendorManagement/Vendor.cs",
+   83,
+   91
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/Vendor#Apply(+3).": [
+   "SoftwareSolution/VendorManagement/Vendor.cs",
+   93,
+   93
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/Vendor#Apply(+4).": [
+   "SoftwareSolution/VendorManagement/Vendor.cs",
+   95,
+   100
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/Vendor#ContactChanges.": [
+   "SoftwareSolution/VendorManagement/Vendor.cs",
+   54,
+   54
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/Vendor#ContactVersion.": [
+   "SoftwareSolution/VendorManagement/Vendor.cs",
+   50,
+   50
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/Vendor#Create().": [
+   "SoftwareSolution/VendorManagement/Vendor.cs",
+   69,
+   77
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/Vendor#Domain.": [
+   "SoftwareSolution/VendorManagement/Vendor.cs",
+   42,
+   42
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/Vendor#Id.": [
+   "SoftwareSolution/VendorManagement/Vendor.cs",
+   38,
+   38
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/Vendor#Name.": [
+   "SoftwareSolution/VendorManagement/Vendor.cs",
+   40,
+   40
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/Vendor#PayablesAccount.": [
+   "SoftwareSolution/VendorManagement/Vendor.cs",
+   59,
+   59
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/Vendor#Poc.": [
+   "SoftwareSolution/VendorManagement/Vendor.cs",
+   43,
+   43
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/Vendor#Refused.": [
+   "SoftwareSolution/VendorManagement/Vendor.cs",
+   67,
+   67
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/Vendor#RemovedBy.": [
+   "SoftwareSolution/VendorManagement/Vendor.cs",
+   64,
+   64
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/Vendor#Removing.": [
+   "SoftwareSolution/VendorManagement/Vendor.cs",
+   62,
+   62
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/Vendor#Url.": [
+   "SoftwareSolution/VendorManagement/Vendor.cs",
+   41,
+   41
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/Vendor#Version.": [
+   "SoftwareSolution/VendorManagement/Vendor.cs",
+   39,
+   39
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/VendorAdded#": [
+   "SoftwareSolution/VendorManagement/Vendor.cs",
+   10,
+   11
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/VendorAdded#AddedAt.": [
+   "SoftwareSolution/VendorManagement/Vendor.cs",
+   11,
+   11
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/VendorAdded#AddedBy.": [
+   "SoftwareSolution/VendorManagement/Vendor.cs",
+   11,
+   11
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/VendorAdded#Domain.": [
+   "SoftwareSolution/VendorManagement/Vendor.cs",
+   11,
+   11
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/VendorAdded#Name.": [
+   "SoftwareSolution/VendorManagement/Vendor.cs",
+   11,
+   11
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/VendorAdded#Poc.": [
+   "SoftwareSolution/VendorManagement/Vendor.cs",
+   11,
+   11
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/VendorAdded#Url.": [
+   "SoftwareSolution/VendorManagement/Vendor.cs",
+   11,
+   11
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/VendorAdded#VendorId.": [
+   "SoftwareSolution/VendorManagement/Vendor.cs",
+   11,
+   11
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/VendorAdded#`.ctor`().": [
+   "SoftwareSolution/VendorManagement/Vendor.cs",
+   10,
+   11
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/VendorContact#": [
+   "SoftwareSolution/VendorManagement/Contacts.cs",
+   13,
+   13
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/VendorContact#CanChange.": [
+   "SoftwareSolution/VendorManagement/Contacts.cs",
+   13,
+   13
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/VendorContact#Contact.": [
+   "SoftwareSolution/VendorManagement/Contacts.cs",
+   13,
+   13
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/VendorContact#Version.": [
+   "SoftwareSolution/VendorManagement/Contacts.cs",
+   13,
+   13
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/VendorContact#`.ctor`().": [
+   "SoftwareSolution/VendorManagement/Contacts.cs",
+   13,
+   13
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/VendorDecider#": [
+   "SoftwareSolution/VendorManagement/CreateVendorHandler.cs",
+   36,
+   60
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/VendorDecider#Decide().": [
+   "SoftwareSolution/VendorManagement/CreateVendorHandler.cs",
+   39,
+   59
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/VendorRefused#": [
+   "SoftwareSolution/VendorManagement/Vendor.cs",
+   17,
+   17
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/VendorRefused#Domain.": [
+   "SoftwareSolution/VendorManagement/Vendor.cs",
+   17,
+   17
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/VendorRefused#ExistingVendorId.": [
+   "SoftwareSolution/VendorManagement/Vendor.cs",
+   17,
+   17
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/VendorRefused#RefusedAt.": [
+   "SoftwareSolution/VendorManagement/Vendor.cs",
+   17,
+   17
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/VendorRefused#RequestId.": [
+   "SoftwareSolution/VendorManagement/Vendor.cs",
+   17,
+   17
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/VendorRefused#`.ctor`().": [
+   "SoftwareSolution/VendorManagement/Vendor.cs",
+   17,
+   17
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/VendorRemovalRefused#": [
+   "SoftwareSolution/VendorManagement/Vendor.cs",
+   26,
+   27
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/VendorRemovalRefused#ItemCount.": [
+   "SoftwareSolution/VendorManagement/Vendor.cs",
+   27,
+   27
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/VendorRemovalRefused#Reason.": [
+   "SoftwareSolution/VendorManagement/Vendor.cs",
+   27,
+   27
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/VendorRemovalRefused#RefusedAt.": [
+   "SoftwareSolution/VendorManagement/Vendor.cs",
+   27,
+   27
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/VendorRemovalRefused#RemovalId.": [
+   "SoftwareSolution/VendorManagement/Vendor.cs",
+   27,
+   27
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/VendorRemovalRefused#VendorId.": [
+   "SoftwareSolution/VendorManagement/Vendor.cs",
+   27,
+   27
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/VendorRemovalRefused#`.ctor`().": [
+   "SoftwareSolution/VendorManagement/Vendor.cs",
+   26,
+   27
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/VendorRemovalStarted#": [
+   "SoftwareSolution/VendorManagement/Vendor.cs",
+   24,
+   24
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/VendorRemovalStarted#RemovalId.": [
+   "SoftwareSolution/VendorManagement/Vendor.cs",
+   24,
+   24
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/VendorRemovalStarted#StartedAt.": [
+   "SoftwareSolution/VendorManagement/Vendor.cs",
+   24,
+   24
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/VendorRemovalStarted#StartedBy.": [
+   "SoftwareSolution/VendorManagement/Vendor.cs",
+   24,
+   24
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/VendorRemovalStarted#VendorId.": [
+   "SoftwareSolution/VendorManagement/Vendor.cs",
+   24,
+   24
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/VendorRemovalStarted#`.ctor`().": [
+   "SoftwareSolution/VendorManagement/Vendor.cs",
+   24,
+   24
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/VendorRemoved#": [
+   "SoftwareSolution/VendorManagement/Vendor.cs",
+   29,
+   29
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/VendorRemoved#Domain.": [
+   "SoftwareSolution/VendorManagement/Vendor.cs",
+   29,
+   29
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/VendorRemoved#RemovalId.": [
+   "SoftwareSolution/VendorManagement/Vendor.cs",
+   29,
+   29
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/VendorRemoved#RemovedAt.": [
+   "SoftwareSolution/VendorManagement/Vendor.cs",
+   29,
+   29
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/VendorRemoved#VendorId.": [
+   "SoftwareSolution/VendorManagement/Vendor.cs",
+   29,
+   29
+  ],
+  "roslyn nuget VendorManagement . VendorManagement/VendorRemoved#`.ctor`().": [
+   "SoftwareSolution/VendorManagement/Vendor.cs",
+   29,
+   29
+  ]
+ }
+}
