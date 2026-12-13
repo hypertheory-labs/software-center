@@ -11,6 +11,9 @@ the weekend.
 Work in progress, and we may be wrong about some of it. If you've come to review it, read
 [notes/start-here.md](notes/start-here.md).
 
+Every decision is recorded as a plan, with its reasons, and the plans are a site:
+[hypertheory-labs.github.io/software-center](https://hypertheory-labs.github.io/software-center/).
+
 ```mermaid
 flowchart LR
     browser["Browser (Angular)"] <--> bff["BFF: sign-in, intents, live updates"]

@@ -1,0 +1,40 @@
+# The plans, as a site, on GitHub Pages. build.yml deploys nothing, and this deploys only the site.
+name: Site
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  site:
+    name: Site
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # plans name old commits
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+      - run: go install github.com/hypertheory-labs/phoropter@latest
+      # No Roslyn indexer: its repository is private. The committed indexes answer for every plan's commits, and the
+      # symbols' own pages say "not in the index" at main.
+      - run: phoropter build --out site
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v4
