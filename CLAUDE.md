@@ -4,8 +4,8 @@ A demonstration app for Wolverine and Marten, and a place to try an idea: people
 answer comes back later. It's in `SoftwareSolution/`, whose own `CLAUDE.md` says the rest. Start with `README.md`.
 
 - The help desk is another team's app, in [`hypertheory-labs/help-desk`](https://github.com/hypertheory-labs/help-desk).
-  All either knows about the other is what it publishes: ours is `.norn/published/titles.md`, and theirs is `issues.md`,
-  which we've adopted (`.norn/externals/`). It began here, and the tag `help-desk-left-here` is where it left.
+  All either knows about the other is what it publishes: ours is `published/titles.md`, and theirs is
+  [`issues.md`](https://github.com/hypertheory-labs/help-desk/blob/8753ab3de963d0f79923eeb7c42ee9628d03c785/.norn/published/issues.md). It began here, and the tag `help-desk-left-here` is where it left.
 - GitHub issues: `gap` (not right yet), `design` (would you do it this way?), `enhancement`, and `critter-stack` (what we
   couldn't settle about Marten, Wolverine, Bobcat or Polecat, with versions, what we saw and what we did).
 
@@ -28,4 +28,4 @@ the format, and `plans/2026-12-03-hopsack.md` says how we work here. Read both b
 - **What leaves a service is immutable or carries a version** (Pat Helland, "Data on the Outside versus Data on the
   Inside").
 - **Nobody else's service joins your transaction.**
-- **Changing what's in `.norn/published/` is a plan of its own.** Others have adopted it, so it's a contract.
+- **Changing what's in `published/` is a plan of its own.** Others have adopted it, so it's a contract.

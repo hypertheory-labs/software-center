@@ -334,7 +334,7 @@ sequenceDiagram
 
 ## Telling the help desk what software there is
 
-The help desk is another team's app, and what we promised it is in [`.norn/published/titles.md`](../.norn/published/titles.md):
+The help desk is another team's app, and what we promised it is in [`published/titles.md`](../published/titles.md):
 one message for each title, on a stream that keeps only the latest. `HelpDeskBridge` keeps that promise. It listens to
 what the catalog and the vendors tell everyone, puts the vendor's name in, and nothing else of ours knows it's there.
 
@@ -393,7 +393,7 @@ sequenceDiagram
 
 ## Every subject
 
-Between the Software Center and the help desk, which is another team's, the subjects are promises: ours in [`.norn/published/titles.md`](../.norn/published/titles.md), and theirs in [`issues.md`](../.norn/externals/raw.githubusercontent.com/hypertheory-labs/help-desk/issues.md), which we adopted.
+Between the Software Center and the help desk, which is another team's, the subjects are promises: ours in [`published/titles.md`](../published/titles.md), and theirs in [`issues.md`](https://github.com/hypertheory-labs/help-desk/blob/8753ab3de963d0f79923eeb7c42ee9628d03c785/.norn/published/issues.md).
 
 | Subject | Stream | From | To |
 | --- | --- | --- | --- |
