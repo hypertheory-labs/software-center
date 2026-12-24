@@ -393,7 +393,7 @@ sequenceDiagram
 
 ## Every subject
 
-Between the Software Center and the help desk, which is another team's, the subjects are promises: ours in [`published/titles.md`](../published/titles.md), and theirs in [`issues.md`](https://github.com/hypertheory-labs/help-desk/blob/8753ab3de963d0f79923eeb7c42ee9628d03c785/.norn/published/issues.md).
+Between the Software Center and the help desk, which is another team's, the subjects are promises: ours in [`published/titles.md`](../published/titles.md), and theirs in [`issues.md`](https://github.com/hypertheory-labs/help-desk/blob/8de555ad6d615d4b62b886224845e53185699905/published/issues.md).
 
 | Subject | Stream | From | To |
 | --- | --- | --- | --- |

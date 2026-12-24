@@ -5,7 +5,7 @@ answer comes back later. It's in `SoftwareSolution/`, whose own `CLAUDE.md` says
 
 - The help desk is another team's app, in [`hypertheory-labs/help-desk`](https://github.com/hypertheory-labs/help-desk).
   All either knows about the other is what it publishes: ours is `published/titles.md`, and theirs is
-  [`issues.md`](https://github.com/hypertheory-labs/help-desk/blob/8753ab3de963d0f79923eeb7c42ee9628d03c785/.norn/published/issues.md). It began here, and the tag `help-desk-left-here` is where it left.
+  [`issues.md`](https://github.com/hypertheory-labs/help-desk/blob/8de555ad6d615d4b62b886224845e53185699905/published/issues.md). It began here, and the tag `help-desk-left-here` is where it left.
 - GitHub issues: `gap` (not right yet), `design` (would you do it this way?), `enhancement`, and `critter-stack` (what we
   couldn't settle about Marten, Wolverine, Bobcat or Polecat, with versions, what we saw and what we did).
 
