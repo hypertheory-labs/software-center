@@ -10,6 +10,9 @@
       <PackageReference Include="Aspire.Npgsql" Version="17.0.2" />
       <PackageReference Include="Wolverine.CritterWatch" Version="2.2.0" />
       <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="11.0.1" />
+      <!-- Not ours to need: JwtBearer brings 10.0.2 through IdentityModel, which has a .NET advisory (GHSA-jhxf-6qff-p2jg).
+           Remove once IdentityModel brings 10.0.16 or later. -->
+      <PackageReference Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
       <PackageReference Include="WolverineFx.Http" Version="7.4.3" />
       <PackageReference Include="WolverineFx.Marten" Version="7.4.3" />
       <PackageReference Include="WolverineFx.Nats" Version="7.4.3" />
