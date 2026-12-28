@@ -14,13 +14,13 @@
     </ItemGroup>
 
     <ItemGroup>
-      <PackageReference Include="Aspire.Npgsql" Version="17.0.0" />
+      <PackageReference Include="Aspire.Npgsql" Version="17.0.2" />
       <PackageReference Include="Wolverine.CritterWatch" Version="1.5.2" />
       <PackageReference Include="Duende.AccessTokenManagement" Version="4.3.0" />
       <PackageReference Include="Duende.AccessTokenManagement.OpenIdConnect" Version="4.3.0" />
-      <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="11.0.0" />
-      <PackageReference Include="Microsoft.AspNetCore.Authentication.OpenIdConnect" Version="11.0.0" />
-      <PackageReference Include="Microsoft.Extensions.ServiceDiscovery.Yarp" Version="11.0.1" />
+      <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="11.0.1" />
+      <PackageReference Include="Microsoft.AspNetCore.Authentication.OpenIdConnect" Version="11.0.1" />
+      <PackageReference Include="Microsoft.Extensions.ServiceDiscovery.Yarp" Version="11.1.0" />
       <PackageReference Include="WolverineFx.Http" Version="6.67.0" />
       <PackageReference Include="WolverineFx.Nats" Version="6.67.0" />
       <PackageReference Include="WolverineFx.Marten" Version="6.67.0" />

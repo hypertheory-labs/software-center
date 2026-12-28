@@ -14,7 +14,7 @@
     <!-- CritterWatch brings these itself, but older. The first has a known security hole in the version it asks for
          (GHSA-wr8v-9x5q-ggcm), and the rest keep every WolverineFx package on one version. -->
     <ItemGroup>
-      <PackageReference Include="Microsoft.AspNetCore.SignalR.StackExchangeRedis" Version="11.0.0" />
+      <PackageReference Include="Microsoft.AspNetCore.SignalR.StackExchangeRedis" Version="11.0.1" />
       <PackageReference Include="WolverineFx.AI" Version="6.67.0" />
       <PackageReference Include="WolverineFx.Http.Marten" Version="6.67.0" />
       <PackageReference Include="WolverineFx.Postgresql" Version="6.67.0" />

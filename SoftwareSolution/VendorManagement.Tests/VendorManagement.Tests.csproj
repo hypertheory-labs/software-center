@@ -24,7 +24,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Alba" Version="9.0.0" />
+        <PackageReference Include="Alba" Version="9.0.1" />
         <PackageReference Include="Bobcat.Generators" Version="1.2.4">
           <PrivateAssets>all</PrivateAssets>
           <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
@@ -41,8 +41,8 @@
         <PackageReference Include="Testcontainers.PostgreSql" Version="4.17.0" />
         <PackageReference Include="WolverineFx.Bobcat" Version="6.67.0" />
         <PackageReference Include="WolverineFx.Bobcat.EventModel" Version="6.67.0" />
-        <PackageReference Include="WireMock.Net.Minimal" Version="2.35.0" />
-        <PackageReference Include="xunit.v3.mtp-v2" Version="4.0.3"/>
+        <PackageReference Include="WireMock.Net.Minimal" Version="2.39.0" />
+        <PackageReference Include="xunit.v3.mtp-v2" Version="4.0.4"/>
     </ItemGroup>
 
     <ItemGroup>

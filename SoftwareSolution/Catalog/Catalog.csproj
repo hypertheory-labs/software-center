@@ -7,7 +7,7 @@
     </PropertyGroup>
 
     <ItemGroup>
-      <PackageReference Include="Aspire.Npgsql" Version="17.0.0" />
+      <PackageReference Include="Aspire.Npgsql" Version="17.0.2" />
       <PackageReference Include="Wolverine.CritterWatch" Version="1.5.2" />
       <PackageReference Include="Marten.AspNetCore" Version="9.64.0" />
       <PackageReference Include="WolverineFx.Http" Version="6.67.0" />
