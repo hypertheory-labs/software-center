@@ -17,6 +17,8 @@ Decisions are recorded as plans, with [phoropter](https://github.com/hypertheory
 the format, and `plans/2026-12-03-hopsack.md` says how we work here. Read both before other work.
 
 - Nearly everything goes up as a draft first (`drafts/plan.draft.md`, not committed), and then an as-built after the work.
+- A commit doing a plan's work ends with a `Plan: plans/<file>.md` trailer. A name in the subject isn't enough:
+  `phoropter hello` reads the trailer to tell planned work from unplanned.
 - `phoropter affected <file>` lists what was decided about a file. If `phoropter url` finds no server, start `phoropter`.
 - A **test double** is inside our code, in place of some of it. A **stand-in** is outside it, like Postgres in a container. Not "mock" for both.
 
