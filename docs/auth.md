@@ -34,7 +34,7 @@ sequenceDiagram
     I->>B: back to the BFF, with a code
     B->>F: the code
     F->>I: swap the code for tokens
-    F-->>P: PersonTurnedUp (a message; People may be down)
+    F-->>P: PersonTurnedUp (a message, so People may be down)
     F->>B: a cookie, never the tokens
 
     Note over B,S: 2–4. Every request after that

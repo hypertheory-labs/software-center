@@ -14,9 +14,9 @@ reasons, and this site is those plans beside the code.
 - **You've come to review it:** [Start here, if you've come to review this](https://github.com/hypertheory-labs/software-center/blob/main/notes/start-here.md)
   has a ten-minute version and an hour's reading order, and the questions we'd most like answered.
 - **You have a question about how something's done:** the docs are each a question somebody asked,
-  with what each answer costs and what we did. [About these pages](https://hypertheory-labs.github.io/software-center/guides/readme/)
+  with what each answer costs and what we did. [About these pages](../guides/README.md)
   says how they're written, and the [list of docs](https://hypertheory-labs.github.io/software-center/docs/) has them all.
-- **You want to understand sign-in:** [How auth works here](https://hypertheory-labs.github.io/software-center/docs/auth/)
+- **You want to understand sign-in:** [How auth works here](auth.md)
   walks a request from the login button to a service checking its token.
 - **You want to know why the code is the way it is:** [the plans](https://hypertheory-labs.github.io/software-center/plans/),
   oldest first, or open any file and read what rests on it.
