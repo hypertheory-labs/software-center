@@ -15,22 +15,22 @@
 
     <ItemGroup>
       <PackageReference Include="Aspire.Npgsql" Version="17.0.2" />
-      <PackageReference Include="Wolverine.CritterWatch" Version="1.5.2" />
+      <PackageReference Include="Wolverine.CritterWatch" Version="2.2.0" />
       <PackageReference Include="Duende.AccessTokenManagement" Version="4.3.0" />
       <PackageReference Include="Duende.AccessTokenManagement.OpenIdConnect" Version="4.3.0" />
       <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="11.0.1" />
       <PackageReference Include="Microsoft.AspNetCore.Authentication.OpenIdConnect" Version="11.0.1" />
       <PackageReference Include="Microsoft.Extensions.ServiceDiscovery.Yarp" Version="11.1.0" />
-      <PackageReference Include="WolverineFx.Http" Version="6.67.0" />
-      <PackageReference Include="WolverineFx.Nats" Version="6.67.0" />
-      <PackageReference Include="WolverineFx.Marten" Version="6.67.0" />
+      <PackageReference Include="WolverineFx.Http" Version="7.4.3" />
+      <PackageReference Include="WolverineFx.Nats" Version="7.4.3" />
+      <PackageReference Include="WolverineFx.Marten" Version="7.4.3" />
       <PackageReference Include="Yarp.ReverseProxy" Version="2.3.0" />
     </ItemGroup>
 
     <!-- The compiler for Wolverine's and Marten's generated code. Just having it here turns it on, so it's only here in
          Debug. A Release build needs the code written first: see build-release.sh. -->
     <ItemGroup Condition="'$(Configuration)' == 'Debug'">
-      <PackageReference Include="WolverineFx.RuntimeCompilation" Version="6.67.0" />
+      <PackageReference Include="WolverineFx.RuntimeCompilation" Version="7.4.3" />
     </ItemGroup>
 
 </Project>

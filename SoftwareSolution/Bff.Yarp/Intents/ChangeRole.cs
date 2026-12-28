@@ -55,7 +55,7 @@ public static class ChangeRoleEndpoint
     public static ChangeRole Command(Guid id, ChangeRoleAsk ask, Guid userId) =>
         new(id, ask.PersonId, Enum.Parse<Role>(ask.Role), ask.Version, userId);
 
-    public static ProblemDetails OnException(Marten.Exceptions.ExistingStreamIdCollisionException _) => Asked.AtTheSameInstant;
+    public static ProblemDetails OnException(JasperFx.Events.ExistingStreamIdCollisionException _) => Asked.AtTheSameInstant;
 }
 
 /// <summary>People's answer arrives, and the intent is decided.</summary>

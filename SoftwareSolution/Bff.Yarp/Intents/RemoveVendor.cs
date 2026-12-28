@@ -45,7 +45,7 @@ public static class RemoveVendorEndpoint
     public static RemoveVendor Command(Guid id, RemoveVendorAsk ask, Guid userId) =>
         new(id, ask.VendorId, userId);
 
-    public static ProblemDetails OnException(Marten.Exceptions.ExistingStreamIdCollisionException _) => Asked.AtTheSameInstant;
+    public static ProblemDetails OnException(JasperFx.Events.ExistingStreamIdCollisionException _) => Asked.AtTheSameInstant;
 }
 
 /// <summary>VendorManagement's answer arrives, and the intent is decided.</summary>

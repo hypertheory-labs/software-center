@@ -75,7 +75,7 @@ public static class VendorListHandler
     // first. (The other exception is the same thing, when it's the list's very first vendor.)
     public static void Configure(HandlerChain chain) => chain
         .OnException<ConcurrencyException>()
-        .Or<Marten.Exceptions.ExistingStreamIdCollisionException>()
+        .Or<JasperFx.Events.ExistingStreamIdCollisionException>()
         .RetryWithCooldown(50.Milliseconds(), 100.Milliseconds(), 250.Milliseconds(), 500.Milliseconds(), 1.Seconds());
 
     public static async Task<OutgoingMessages> Handle(VendorSummary vendor, IDocumentSession session, CancellationToken cancellation)

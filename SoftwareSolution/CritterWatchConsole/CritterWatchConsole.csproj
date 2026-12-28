@@ -7,18 +7,18 @@
     </PropertyGroup>
 
     <ItemGroup>
-      <PackageReference Include="CritterWatch" Version="1.5.2" />
-      <PackageReference Include="WolverineFx.RuntimeCompilation" Version="6.67.0" />
+      <PackageReference Include="CritterWatch" Version="2.2.0" />
+      <PackageReference Include="WolverineFx.RuntimeCompilation" Version="7.4.3" />
     </ItemGroup>
 
     <!-- CritterWatch brings these itself, but older. The first has a known security hole in the version it asks for
          (GHSA-wr8v-9x5q-ggcm), and the rest keep every WolverineFx package on one version. -->
     <ItemGroup>
       <PackageReference Include="Microsoft.AspNetCore.SignalR.StackExchangeRedis" Version="11.0.1" />
-      <PackageReference Include="WolverineFx.AI" Version="6.67.0" />
-      <PackageReference Include="WolverineFx.Http.Marten" Version="6.67.0" />
-      <PackageReference Include="WolverineFx.Postgresql" Version="6.67.0" />
-      <PackageReference Include="WolverineFx.SignalR" Version="6.67.0" />
+      <PackageReference Include="WolverineFx.AI" Version="7.4.3" />
+      <PackageReference Include="WolverineFx.Http.Marten" Version="7.4.3" />
+      <PackageReference Include="WolverineFx.Postgresql" Version="7.4.3" />
+      <PackageReference Include="WolverineFx.SignalR" Version="7.4.3" />
     </ItemGroup>
 
 </Project>

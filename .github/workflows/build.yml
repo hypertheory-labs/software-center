@@ -20,7 +20,7 @@ jobs:
         with:
           node-version: 26
       # Building the AppHost needs it.
-      - run: dotnet tool install --global Aspire.Cli --version 17.0.0
+      - run: dotnet tool install --global Aspire.Cli --version 17.0.2
       # The services talk to each other over https. It says it failed, because it can't tell every program to trust the
       # certificate. .NET is the one we need, and it looks in SSL_CERT_DIR.
       - run: |

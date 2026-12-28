@@ -56,7 +56,7 @@ public static class ProposeItemEndpoint
     public static ProposeItem Command(Guid id, ProposeItemAsk ask, Guid userId) =>
         new(id, ask.VendorId, ask.Name, ask.Release, ask.Description ?? "", userId);
 
-    public static ProblemDetails OnException(Marten.Exceptions.ExistingStreamIdCollisionException _) => Asked.AtTheSameInstant;
+    public static ProblemDetails OnException(JasperFx.Events.ExistingStreamIdCollisionException _) => Asked.AtTheSameInstant;
 
     private static (IResult, IMartenOp, OutgoingMessages) Invalid(string field, string message) =>
         (Asked.Invalid(field, message), MartenOps.Nothing(), []);
@@ -89,7 +89,7 @@ public static class ReviewItemEndpoint
     public static ReviewItem Command(Guid id, ReviewItemAsk ask, Guid userId) =>
         new(id, ask.ItemId, ask.Approve, ask.Reason, userId);
 
-    public static ProblemDetails OnException(Marten.Exceptions.ExistingStreamIdCollisionException _) => Asked.AtTheSameInstant;
+    public static ProblemDetails OnException(JasperFx.Events.ExistingStreamIdCollisionException _) => Asked.AtTheSameInstant;
 }
 
 public record RetireItemAsk(Guid ItemId, string? Name = null);
@@ -117,7 +117,7 @@ public static class RetireItemEndpoint
     public static RetireItem Command(Guid id, RetireItemAsk ask, Guid userId) =>
         new(id, ask.ItemId, userId);
 
-    public static ProblemDetails OnException(Marten.Exceptions.ExistingStreamIdCollisionException _) => Asked.AtTheSameInstant;
+    public static ProblemDetails OnException(JasperFx.Events.ExistingStreamIdCollisionException _) => Asked.AtTheSameInstant;
 }
 
 /// <summary>The catalog's answer arrives, whichever of those it was, and the intent is decided.</summary>

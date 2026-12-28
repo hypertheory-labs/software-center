@@ -82,7 +82,7 @@ public static class AddVendorEndpoint
     public static CreateVendor Command(Guid id, AddVendor ask, Guid userId) =>
         new(id, ask.Name, ask.Url, ask.Poc, userId);
 
-    public static ProblemDetails OnException(Marten.Exceptions.ExistingStreamIdCollisionException _) => Asked.AtTheSameInstant;
+    public static ProblemDetails OnException(JasperFx.Events.ExistingStreamIdCollisionException _) => Asked.AtTheSameInstant;
 
     private static string AlreadyListed(ListedVendor taken, AddVendor ask) => ask.ListVersion < taken.Since
         ? $"{taken.Name} was added at {taken.Domain} while you were filling this in."

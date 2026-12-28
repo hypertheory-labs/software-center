@@ -3,7 +3,7 @@
   "isRoot": true,
   "tools": {
     "bobcat.console": {
-      "version": "1.2.6",
+      "version": "1.5.2",
       "commands": [
         "bobcat"
       ],

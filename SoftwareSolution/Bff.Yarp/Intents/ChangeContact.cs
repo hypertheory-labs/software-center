@@ -53,7 +53,7 @@ public static class ChangeContactEndpoint
     public static ChangeContact Command(Guid id, ChangeContactAsk ask, Guid userId) =>
         new(id, ask.VendorId, ask.Poc, ask.Version, userId);
 
-    public static ProblemDetails OnException(Marten.Exceptions.ExistingStreamIdCollisionException _) => Asked.AtTheSameInstant;
+    public static ProblemDetails OnException(JasperFx.Events.ExistingStreamIdCollisionException _) => Asked.AtTheSameInstant;
 }
 
 /// <summary>VendorManagement's answer arrives, and the intent is decided.</summary>

@@ -16,7 +16,7 @@ public static class ProposeItemHandler
     // Either way, look again.
     public static void Configure(HandlerChain chain) => chain
         .OnException<DcbConcurrencyException>()
-        .Or<Marten.Exceptions.ExistingStreamIdCollisionException>()
+        .Or<JasperFx.Events.ExistingStreamIdCollisionException>()
         .RetryTimes(5);
 
     public static EventTagQuery Load(ProposeItem command) => OfVendor.Query(command.VendorId);

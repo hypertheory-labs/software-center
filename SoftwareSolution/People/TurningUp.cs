@@ -17,7 +17,7 @@ public static class PersonTurnedUpHandler
     // The same person, twice at once: the second save fails, and trying again finds them.
     public static void Configure(HandlerChain chain) => chain
         .OnException<ConcurrencyException>()
-        .Or<Marten.Exceptions.ExistingStreamIdCollisionException>()
+        .Or<JasperFx.Events.ExistingStreamIdCollisionException>()
         .RetryTimes(3);
 
     public static async Task<OutgoingMessages> Handle(

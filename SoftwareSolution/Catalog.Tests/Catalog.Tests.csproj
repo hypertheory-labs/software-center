@@ -25,16 +25,16 @@
 
     <ItemGroup>
         <PackageReference Include="Alba" Version="9.0.1" />
-        <PackageReference Include="Bobcat.Generators" Version="1.2.4">
+        <PackageReference Include="Bobcat.Generators" Version="1.5.2">
           <PrivateAssets>all</PrivateAssets>
           <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
         </PackageReference>
-        <PackageReference Include="Bobcat.Xunit" Version="1.2.4" />
-        <PackageReference Include="Marten" Version="9.64.0" />
-        <PackageReference Include="Marten.AspNetCore" Version="9.64.0" />
+        <PackageReference Include="Bobcat.Xunit" Version="1.5.2" />
+        <PackageReference Include="Marten" Version="10.7.0" />
+        <PackageReference Include="Marten.AspNetCore" Version="10.7.0" />
         <PackageReference Include="Testcontainers.PostgreSql" Version="4.17.0" />
-        <PackageReference Include="WolverineFx.Bobcat" Version="6.67.0" />
-        <PackageReference Include="WolverineFx.Bobcat.EventModel" Version="6.67.0" />
+        <PackageReference Include="WolverineFx.Bobcat" Version="7.4.3" />
+        <PackageReference Include="WolverineFx.Bobcat.EventModel" Version="7.4.3" />
         <PackageReference Include="xunit.v3.mtp-v2" Version="4.0.4"/>
     </ItemGroup>
 

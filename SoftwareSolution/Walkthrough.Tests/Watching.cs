@@ -12,11 +12,11 @@ public class Watching(RunningApp app)
         using var console = app.Http("critterwatch", "http");
         var giveUp = DateTimeOffset.UtcNow.AddMinutes(1);
         // WHY the id, and not the name: "People" is also in every message type of PeopleMessages, which other services
-        // report. Waiting for the name stopped as soon as one of them was heard, before People was.
+        // report. Waiting for the name stopped as soon as one of them was heard, before People was. Each is the AppHost's
+        // name for it, which Aspire passes on as OTEL_SERVICE_NAME, and Wolverine 7 takes.
         string[] everyone =
         [
-            "\"id\":\"Bff.Yarp\"", "\"id\":\"VendorManagement\"", "\"id\":\"Catalog\"", "\"id\":\"People\"",
-            "\"id\":\"HelpDeskBridge\"",
+            "\"id\":\"bff\"", "\"id\":\"vendors\"", "\"id\":\"catalog\"", "\"id\":\"people\"", "\"id\":\"help-desk-bridge\"",
         ];
         var heard = "";
         while (!everyone.All(heard.Contains) && DateTimeOffset.UtcNow < giveUp)
