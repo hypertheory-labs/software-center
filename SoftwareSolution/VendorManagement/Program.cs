@@ -39,6 +39,9 @@ builder.UseWolverine(opts =>
 {
     // Otherwise it guesses, and under test it can guess the test project and find no handlers.
     opts.ApplicationAssembly = typeof(Vendor).Assembly;
+    // Wolverine 7 would put the signed-in name on every message we send, and in Marten. Who asked is in the message,
+    // and nothing checks a header (guides/passing-on-who-you-are.md).
+    opts.EnableRelayOfUserName = false;
     // Wolverine writes code that makes what a handler needs, and it can't see how a typed HttpClient is made. So
     // for this one, ask the container.
     opts.CodeGeneration.AlwaysUseServiceLocationFor<AccountsPayable>();

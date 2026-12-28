@@ -29,6 +29,9 @@ builder.UseWolverine(opts =>
 {
     // Otherwise it guesses, and under test it can guess the test project and find no handlers.
     opts.ApplicationAssembly = typeof(Person).Assembly;
+    // Wolverine 7 would put the signed-in name on every message we send, and in Marten. Who asked is in the message,
+    // and nothing checks a header (guides/passing-on-who-you-are.md).
+    opts.EnableRelayOfUserName = false;
 
     opts.UseNats(builder.Configuration.GetConnectionString("nats") ?? throw new Exception("No connection string for nats"))
         .AutoProvision()
